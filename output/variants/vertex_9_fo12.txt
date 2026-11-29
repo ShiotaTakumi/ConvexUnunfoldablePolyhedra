@@ -1,0 +1,2 @@
+926 seed paths
+vertex_9 nonoverlapping-forest remaining 2291826668061820269800000 drawn 12

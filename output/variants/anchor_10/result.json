@@ -1,0 +1,61 @@
+{
+ "name": "anchor_10",
+ "removed_rows": [
+  10,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40
+ ],
+ "rows": 64,
+ "faces": 123,
+ "solid_vertices": 248,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "25254580661092237483115349670730883257",
+ "seed": {
+  "max_len": 10,
+  "nodes": 71717,
+  "paths": 643,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 135,
+  "forests_drawn": 675,
+  "paths_added": 661,
+  "remaining": "9775324762149648741307524",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 212468,
+  "seconds": 16.6708
+ },
+ "recheck": {
+  "overlapping_pairs": 0,
+  "separated_pairs": 7381,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    4,
+    45
+   ],
+   "margin_log2": -610.759072307457
+  }
+ },
+ "recheck_squeeze_log2": {
+  "squeeze_log2": -256,
+  "overlapping_pairs": 0,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    4,
+    45
+   ],
+   "margin_log2": -866.759072307457
+  }
+ },
+ "verdict": "fails: a rooted forest unfolds without overlap (two implementations agree)"
+}

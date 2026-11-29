@@ -1,0 +1,7 @@
+{
+ "rooted_forests": "450781154655071015184042386828186604506624",
+ "method_1": "matrix-tree theorem, exact integer determinant",
+ "method_2": "ZDD (CountingNonoverlappingUnfoldings spanning_tree_zdd), rim edges forced",
+ "spanning_trees_of_template_graph": "12294754097747336007316464965972204926710196",
+ "exact": true
+}

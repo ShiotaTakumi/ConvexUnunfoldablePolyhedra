@@ -1,0 +1,8 @@
+{
+ "template": "data/cells/cell1/template.json",
+ "squeeze_log2": -128,
+ "digits": 600,
+ "forests": 3,
+ "triples_tested": 2670,
+ "largest_relative_difference_log10": -404.0838552435178
+}

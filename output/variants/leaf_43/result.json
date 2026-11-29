@@ -1,0 +1,31 @@
+{
+ "name": "leaf_43",
+ "removed_rows": [
+  43
+ ],
+ "rows": 70,
+ "faces": 135,
+ "solid_vertices": 272,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "103683139142092782423870508828164998616576",
+ "seed": {
+  "max_len": 10,
+  "nodes": 78346,
+  "paths": 661,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 300,
+  "forests_drawn": 1500,
+  "paths_added": 1494,
+  "remaining": "3088165713365872497723382374",
+  "stop": "rounds",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 466465,
+  "seconds": 51.81
+ },
+ "verdict": "survives the screening (not a proof)"
+}

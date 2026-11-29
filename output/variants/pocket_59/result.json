@@ -1,0 +1,57 @@
+{
+ "name": "pocket_59",
+ "removed_rows": [
+  59,
+  60,
+  61
+ ],
+ "rows": 68,
+ "faces": 131,
+ "solid_vertices": 264,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "6563773302297402193184084717418271802368",
+ "seed": {
+  "max_len": 10,
+  "nodes": 76386,
+  "paths": 670,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 250,
+  "forests_drawn": 1246,
+  "paths_added": 1239,
+  "remaining": "345639796753018495140328308",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 410060,
+  "seconds": 38.5038
+ },
+ "recheck": {
+  "overlapping_pairs": 0,
+  "separated_pairs": 8385,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    50,
+    52
+   ],
+   "margin_log2": -610.7382479077056
+  }
+ },
+ "recheck_squeeze_log2": {
+  "squeeze_log2": -256,
+  "overlapping_pairs": 0,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    50,
+    52
+   ],
+   "margin_log2": -866.7382479077056
+  }
+ },
+ "verdict": "fails: a rooted forest unfolds without overlap (two implementations agree)"
+}

@@ -1,0 +1,42 @@
+{
+ "template": "data/cells/cell2/template.json",
+ "template_sha256": "ad7f0720c7b906974948926ec766bfebcf340d4f1aec4429c33da6974b79d33e",
+ "s0_log2": -72,
+ "interval_bits": 4096,
+ "exact_checks": [
+  "every face is counterclockwise in the plan",
+  "the faces at every vertex form one fan (closed at interior vertices, open on the rim)",
+  "the gradients of the faces around every interior vertex form a strictly convex counterclockwise polygon (so the cap is strictly convex at the vertex)"
+ ],
+ "G2": 1.0000691481350439,
+ "K_tot_log2": -28.0553,
+ "Lambda": 25.306198,
+ "eta_log2": -135.91,
+ "xi_log2": -143.41,
+ "E2_over_s2_log2": -159.3,
+ "leaves": {
+  "file": "output/small/cover984/leaves.jsonl",
+  "sha256": "da1741b89e4fe7d25e03c9c2c404d46e0ddc3d18d8f2e818581c6236e863ba74",
+  "total": 421,
+  "certified": 421,
+  "not_certified": 0,
+  "failed": [],
+  "smallest_margin_over_D_log2": -43.01,
+  "smallest_margin_index": 413,
+  "smallest_slack_over_D_log2": -44.02,
+  "smallest_slack_index": 413
+ },
+ "seeds": {
+  "file": "output/small/cover984/seeds.jsonl",
+  "sha256": "2d3a203c0f8d6f3f78db305e7d5b0f21b595d0b7313c321357d081876f31de6a",
+  "total": 563,
+  "certified": 563,
+  "not_certified": 0,
+  "failed": [],
+  "smallest_margin_over_D_log2": -71.19,
+  "smallest_margin_index": 12,
+  "smallest_slack_over_D_log2": -71.19,
+  "smallest_slack_index": 12
+ },
+ "all_certified": true
+}

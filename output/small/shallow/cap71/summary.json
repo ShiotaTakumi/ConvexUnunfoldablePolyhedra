@@ -1,0 +1,30 @@
+{
+ "same_faces": true,
+ "same_edge_numbering": true,
+ "fo_zdd": {
+  "convex": true,
+  "rooted_forests": "450781154655071015184042386828186604506624",
+  "remaining": "0",
+  "nonoverlapping_found": 0,
+  "clauses": 436,
+  "paths": 930,
+  "rounds": 128,
+  "seconds": 122.708,
+  "all_overlap": true
+ },
+ "certify": {
+  "s0_log2": -128,
+  "exit": 0,
+  "lines": [
+   "leaves: 436 / 436 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-23.49, smallest slack/|D0| = 2^-23.84",
+   "seeds: 930 / 930 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-33.47, smallest slack/|D0| = 2^-33.47"
+  ]
+ },
+ "cover": {
+  "exit": 0,
+  "remaining": "0",
+  "covered": true,
+  "leaves": 436,
+  "seed_edge_sets": 930
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "parameters": {
+  "a": 20,
+  "tilt": 5,
+  "b": 8,
+  "sf": 10,
+  "eta": 9,
+  "zeta": 6,
+  "f": 20,
+  "bf": 16,
+  "dj": 20,
+  "gap": 1
+ },
+ "interior_vertices": 41,
+ "vertices": 44,
+ "solid_vertices": 168,
+ "log2_min_distance": -73.2,
+ "log2_min_prominence": -205.5,
+ "fo_zdd": {
+  "convex": true,
+  "rooted_forests": "10460311329042987930029824",
+  "remaining": "0",
+  "nonoverlapping_found": 0,
+  "clauses": 353,
+  "paths": 546,
+  "rounds": 80
+ },
+ "certify": {
+  "s0_log2": -128,
+  "exit": 0,
+  "lines": [
+   "leaves: 353 / 353 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-38.0, smallest slack/|D0| = 2^-39.45",
+   "seeds: 546 / 546 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.22, smallest slack/|D0| = 2^-45.22"
+  ]
+ },
+ "solid": {
+  "exit": 0,
+  "lines": [
+   "PASS  cell 2: same faces, edges and edge numbering as the cap",
+   "PASS  cell 2: strictly convex across its interior edges, all bent the same way",
+   "PASS  cell 3: same faces, edges and edge numbering as the cap",
+   "PASS  cell 3: strictly convex across its interior edges, all bent the same way",
+   "cell 0: leaves: 353 / 353 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-38.0, smallest slack/|D0| = 2^-39.45 | seeds: 546 / 546 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.22, smallest slack/|D0| = 2^-45.22",
+   "cell 1: leaves: 353 / 353 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-38.0, smallest slack/|D0| = 2^-39.45 | seeds: 546 / 546 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.22, smallest slack/|D0| = 2^-45.22",
+   "cell 2: leaves: 353 / 353 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-38.0, smallest slack/|D0| = 2^-39.45 | seeds: 546 / 546 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.22, smallest slack/|D0| = 2^-45.22",
+   "cell 3: leaves: 353 / 353 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-38.0, smallest slack/|D0| = 2^-39.45 | seeds: 546 / 546 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.22, smallest slack/|D0| = 2^-45.22"
+  ]
+ },
+ "cover": {
+  "exit": 0,
+  "remaining": "0",
+  "covered": true,
+  "leaves": 353,
+  "seed_edge_sets": 546,
+  "rooted_forests": "10460311329042987930029824"
+ }
+}

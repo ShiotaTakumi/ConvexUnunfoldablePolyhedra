@@ -1,0 +1,18 @@
+{
+ "forest_file": "output/variants/c_l34_l40_5k/loop/nonoverlapping.json",
+ "squeeze_log2": -128,
+ "digits": 589,
+ "pairs_tested": 8646,
+ "overlapping_pairs": 0,
+ "separated_pairs": 8646,
+ "unsure_pairs": 0,
+ "closest_separated_pair": {
+  "faces": [
+   8,
+   47
+  ],
+  "margin_log2": -721.0950944237474
+ },
+ "overlapping_examples": [],
+ "kind": "numerical (Python decimal), independent of the C++ code"
+}

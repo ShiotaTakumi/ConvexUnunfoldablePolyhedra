@@ -1,0 +1,59 @@
+{
+ "name": "vertex_32_20k",
+ "removed_rows": [
+  32
+ ],
+ "rows": 70,
+ "faces": 135,
+ "solid_vertices": 272,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "binaries": {
+  "mope_search": "55a80741c5aa4053",
+  "survivor_loop": "9a57b43527d96859"
+ },
+ "exact_checks": "pass",
+ "rooted_forests": "104498589222094356919918501614546400174769",
+ "seed": {
+  "max_len": 10,
+  "nodes": 78361,
+  "paths": 668,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 1614,
+  "forests_drawn": 8066,
+  "paths_added": 8064,
+  "remaining": "1361018756573219402312520654",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 3241106,
+  "seconds": 1398.98
+ },
+ "recheck": {
+  "overlapping_pairs": 0,
+  "separated_pairs": 8911,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    72,
+    94
+   ],
+   "margin_log2": -679.6710328338702
+  }
+ },
+ "recheck_squeeze_log2": {
+  "squeeze_log2": -256,
+  "overlapping_pairs": 0,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    72,
+    94
+   ],
+   "margin_log2": -935.6710328338702
+  }
+ },
+ "verdict": "fails: a rooted forest unfolds without overlap (two implementations agree)"
+}

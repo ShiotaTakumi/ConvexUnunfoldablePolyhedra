@@ -1,0 +1,28 @@
+{
+ "template": "data/cells/cell0/template.json",
+ "forests": 2,
+ "squeeze_log2": -128,
+ "s0_log2": -128,
+ "digits": 400,
+ "seed": 7,
+ "overlap_certified": 506,
+ "overlap_not_certified": 10,
+ "separated_not_certified": 1906,
+ "separated_but_certified": 0,
+ "unsure_exact": 0,
+ "sharing_a_vertex": {
+  "overlap_certified": 465,
+  "overlap_not_certified": 10,
+  "separated_not_certified": 1811,
+  "separated_but_certified": 0,
+  "unsure_exact": 0
+ },
+ "sharing_an_edge": {
+  "overlap_certified": 41,
+  "overlap_not_certified": 0,
+  "separated_not_certified": 95,
+  "separated_but_certified": 0,
+  "unsure_exact": 0
+ },
+ "bad_examples": []
+}

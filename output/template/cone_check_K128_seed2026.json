@@ -1,0 +1,12 @@
+{
+ "squeeze_log2": -128,
+ "digits": 400,
+ "forests": 10,
+ "seed": 2026,
+ "pairs": 7975,
+ "agree": 7975,
+ "disagree": 0,
+ "boundary": 0,
+ "unsure_exact": 0,
+ "disagreements": []
+}

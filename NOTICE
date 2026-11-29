@@ -1,0 +1,38 @@
+ConvexUnunfoldablePolyhedra
+Copyright 2026 Takumi Shiota and Tonan Kamata
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes material from another project.
+
+1. Durer-Counterexample-Lean4 by Robert D. Barish
+   https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4
+   commit 02aa6aaba14b1159a0e1bb9f40023bb4fba7ea71, Apache License 2.0
+
+   Unmodified copies:
+     incoming/barish-02aa6aa/FlatDurer/Coordinates.lean
+     incoming/barish-02aa6aa/LICENSE
+
+   Files derived from the coordinate tables of Coordinates.lean. They were produced by the programs
+   of this repository and are not part of the original work:
+     data/template/   the template (71 rows, 137 faces) as JSON and text, with an edge numbering
+                      (python -m durer.export_template)
+     data/cells/      the four cells of the solid (276 rows, 548 faces) in the same form
+                      (python -m durer.cells export)
+   The results under output/template/, output/cells/, output/proof/, output/mechanism/ and
+   output/variants/ were computed from these data. The caps under output/small/parts/,
+   output/small/simple/ and output/small/shallow/ were written by us after studying the
+   coordinates of the template (docs/coordinates.md).
+
+   Changes with respect to the original repository: only the two files above were taken. The
+   README, the Lean proof files and the STL models of that repository are not included. No file of
+   that repository was edited.
+
+The following software is not included. `make deps` fetches it at a fixed commit and compiles
+against it:
+
+2. CountingNonoverlappingUnfoldings by Takumi Shiota
+   https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings
+   commit d77be67933149f510d3771762fdafdf9c9604a8d, MIT License
+   It contains TdZdd (https://github.com/kunisura/TdZdd, MIT License, Copyright (c) 2014 ERATO
+   MINATO Project) and frontier_basic_tdzdd.

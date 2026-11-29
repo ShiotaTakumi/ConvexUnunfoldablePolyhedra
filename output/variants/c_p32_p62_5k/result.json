@@ -1,0 +1,60 @@
+{
+ "name": "c_p32_p62_5k",
+ "removed_rows": [
+  32,
+  33,
+  34,
+  62,
+  63,
+  64
+ ],
+ "rows": 65,
+ "faces": 125,
+ "solid_vertices": 252,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "93754713615443384572328611183975458761",
+ "seed": {
+  "max_len": 10,
+  "nodes": 72355,
+  "paths": 634,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 87,
+  "forests_drawn": 435,
+  "paths_added": 424,
+  "remaining": "47893244757081506856201278",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 135749,
+  "seconds": 11.315
+ },
+ "recheck": {
+  "overlapping_pairs": 0,
+  "separated_pairs": 7626,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    50,
+    52
+   ],
+   "margin_log2": -610.7382479077056
+  }
+ },
+ "recheck_squeeze_log2": {
+  "squeeze_log2": -256,
+  "overlapping_pairs": 0,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    9,
+    52
+   ],
+   "margin_log2": -866.7382479077056
+  }
+ },
+ "verdict": "fails: a rooted forest unfolds without overlap (two implementations agree)"
+}

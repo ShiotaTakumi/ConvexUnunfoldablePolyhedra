@@ -1,0 +1,16 @@
+INFO  cap: output/small/shallow/cap71/cap/template.json; solid with 276 vertices and 548 faces
+PASS  the cap has 71 rows; its rim is the triangle (0,0), (1,0), (0,1) at height 0
+INFO  the cap has the template's edges and edge numbering
+PASS  every one of the 822 edges lies in exactly two faces (closed surface)
+PASS  V - E + F = 276 - 822 + 548 = 2 (a sphere)
+PASS  the solid is strictly convex at all 822 edges (orient3d < 0), so is every vertical squeeze
+PASS  faces of different cells meet exactly along the 6 tetrahedron edges
+PASS  in the plan, A, B, D, C are the corners of the unit square
+PASS  cell 0: same faces, edges and edge numbering as the cap
+PASS  cell 0: strictly convex across its interior edges, all bent the same way
+PASS  cell 1: same faces, edges and edge numbering as the cap
+PASS  cell 1: strictly convex across its interior edges, all bent the same way
+PASS  cell 2: same faces, edges and edge numbering as the cap
+PASS  cell 2: strictly convex across its interior edges, all bent the same way
+PASS  cell 3: same faces, edges and edge numbering as the cap
+PASS  cell 3: strictly convex across its interior edges, all bent the same way

@@ -1,0 +1,106 @@
+{
+ "squeeze_log2": 0,
+ "digits": 500,
+ "forests": 400,
+ "seed": 1,
+ "edge_tests": 27200,
+ "agree": 25565,
+ "predicted_overlap_and_overlap": 6792,
+ "predicted_no_and_no": 18773,
+ "predicted_overlap_but_no": 1073,
+ "predicted_no_but_overlap": 562,
+ "unsure": 0,
+ "disagreements": [
+  {
+   "forest": 0,
+   "edge": 24,
+   "a": 5,
+   "b": 23,
+   "subtree_size": 3,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 0,
+   "edge": 55,
+   "a": 8,
+   "b": 36,
+   "subtree_size": 2,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 0,
+   "edge": 181,
+   "a": 20,
+   "b": 63,
+   "subtree_size": 2,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 19,
+   "a": 1,
+   "b": 27,
+   "subtree_size": 3,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 119,
+   "a": 16,
+   "b": 50,
+   "subtree_size": 3,
+   "proj_sign": 1,
+   "actual": "yes"
+  },
+  {
+   "forest": 1,
+   "edge": 101,
+   "a": 13,
+   "b": 41,
+   "subtree_size": 24,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 134,
+   "a": 48,
+   "b": 49,
+   "subtree_size": 23,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 144,
+   "a": 11,
+   "b": 57,
+   "subtree_size": 2,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 132,
+   "a": 49,
+   "b": 47,
+   "subtree_size": 22,
+   "proj_sign": -1,
+   "actual": "no"
+  },
+  {
+   "forest": 1,
+   "edge": 27,
+   "a": 5,
+   "b": 24,
+   "subtree_size": 13,
+   "proj_sign": -1,
+   "actual": "no"
+  }
+ ],
+ "kind": "numerical (Python decimal); prediction from plan positions and angle defects"
+}

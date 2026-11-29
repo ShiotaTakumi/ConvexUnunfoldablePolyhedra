@@ -1,0 +1,19 @@
+{
+  "squeeze_log2": -128,
+  "prec_bits": 1280,
+  "seed": 20261128,
+  "batch": 5,
+  "per_sample": 1,
+  "rounds": 16,
+  "forests_drawn": 77,
+  "initial_lines": 659,
+  "paths_added": 74,
+  "remaining": "4778625777794654794339846402",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 73628,
+  "seconds": 3.41829,
+  "peak_rss_mb": 15,
+  "shortest_path_faces_histogram": {"11": 21, "12": 13, "13": 3, "14": 2, "15": 4, "16": 3, "17": 3, "18": 2, "19": 2, "20": 6, "21": 3, "22": 3, "23": 1, "24": 3, "28": 1, "32": 1, "34": 1, "36": 1, "39": 1, "48": 1, "50": 1}
+}

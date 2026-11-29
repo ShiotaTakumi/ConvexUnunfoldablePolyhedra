@@ -1,0 +1,16 @@
+forest 1: {'pairs': 833, 'agree': 833, 'disagree': 0, 'boundary': 0, 'unsure_exact': 0, 'sign_rule_ok': 671, 'sign_rule_bad': 0}
+forest 2: {'pairs': 1625, 'agree': 1625, 'disagree': 0, 'boundary': 0, 'unsure_exact': 0, 'sign_rule_ok': 1292, 'sign_rule_bad': 0}
+{
+ "squeeze_log2": -128,
+ "digits": 484,
+ "forests": 2,
+ "seed": 1001,
+ "pairs": 1625,
+ "agree": 1625,
+ "disagree": 0,
+ "boundary": 0,
+ "unsure_exact": 0,
+ "sign_rule_ok": 1292,
+ "sign_rule_bad": 0,
+ "disagreements": []
+}

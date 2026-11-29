@@ -1,0 +1,13 @@
+{
+ "squeeze_log2": -256,
+ "prec_bits": 1536,
+ "max_len": 12,
+ "search_complete": false,
+ "distinct_edge_sets": 902,
+ "ambiguous_tests": 0,
+ "rooted_forests": "450781154655071015184042386828186604506624",
+ "remaining_forests": "57129634811935714907138470134",
+ "zdd_ms": 3620.25,
+ "kind": "numerical (MPFR, round to nearest), not interval arithmetic",
+ "meaning": "upper bound for the number of nonoverlapping unfoldings"
+}

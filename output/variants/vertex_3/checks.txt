@@ -1,0 +1,17 @@
+PASS  V, F, E = 70, 135, 204 (a stacked triangulation has F = 2V - 5, E = 3V - 6)
+PASS  Euler characteristic of the disk: V - E + F = 1
+PASS  the 3 rim edges lie in one face each, the other 201 edges in two faces each
+PASS  faces are consistently oriented (each directed edge used at most once)
+PASS  every interior vertex has degree >= 3
+PASS  every face is counterclockwise in the plane
+PASS  the faces' areas add up to the area of the rim triangle (they tile it)
+PASS  the 70 planar points are distinct
+INFO  smallest distance between two vertices in the plane: 2^-115.16
+INFO  shortest edge in the plane: 2^-115.16
+INFO  smallest face area in the plane: 2^-282.13
+PASS  the height is 0 at the 3 rim corners
+PASS  the height is > 0 at the 67 interior vertices
+INFO  largest height h = 127314739506325643230276707781616398345509989307844093864657232192570971356689086682439179/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336 (row [3])
+PASS  the cap is strictly convex across all 201 interior edges, for every squeeze s > 0 (no two adjacent faces coplanar)
+PASS  |grad h| <= 5 on every face (face normals within arctan(5 * 2^-16 * s) of the axis)
+INFO  largest |grad h| = 4.580504

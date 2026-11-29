@@ -1,0 +1,4 @@
+c_l34_l40_5k rows 69  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 1895, remaining 1125572981039059175718666866]
+c_l34_l64_5k rows 69  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 3917, remaining 648179622097233652773303836]
+c_l40_l64_5k rows 69  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 2920, remaining 826180424959763529529032364]
+c_l34_l40_l64_5k rows 68  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 3636, remaining 272687230449204067505628584]

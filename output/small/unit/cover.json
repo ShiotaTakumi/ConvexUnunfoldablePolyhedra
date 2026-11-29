@@ -1,0 +1,25 @@
+{
+ "graph": "output/small/unit/cap/polyhedron.grh (identical for cells 0-3)",
+ "graph_sha256": "1622e910885697d58a560d019356d7448fc2a22b8ca3be85ad575d960875413b",
+ "seeds_sha256": "67bdf67edd916d88876238455aaa19cabfbd6e956b602a45b8477135f41b4ed7",
+ "leaves_sha256": "46d3cf7858efddabe182e3b3528bef0620c90a7072d84d70a8b0f8763369299d",
+ "seed_edge_sets": 546,
+ "leaves": 353,
+ "edge_set_lines_applied": 548,
+ "branch_filters_applied": 353,
+ "rooted_forests": "10460311329042987930029824",
+ "remaining": "0",
+ "cell_template_sha256": {
+  "cell0": "a9a8d5576546091fb0fef91bf8a6ddb0aca906ddf27bd0721b2690e4b020841b",
+  "cell1": "08b139a7acb8badb132e768bec34523f43f1edd127b908e226ea0f3341164946",
+  "cell2": "e088f5f10034dfc616f01625d06cf2e978fe4405c87623c8351d878b56f2287e",
+  "cell3": "4cf1e9a393281e60af566b628508a1b61884d785fbd7d20ba611f22e027cf287"
+ },
+ "checked": [
+  "the four cells and the template have the same polyhedron.grh",
+  "the edges of each cell's template.json are the lines of polyhedron.grh, rim edges first",
+  "forced_rim.jsonl forces the rim edges 0-1 and 0-2",
+  "every leaf is at an interior vertex"
+ ],
+ "covered": true
+}

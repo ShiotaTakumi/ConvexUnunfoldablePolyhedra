@@ -1,0 +1,4 @@
+893 seed paths
+vertex_59 nonoverlapping-forest remaining 8699893027175234601332000 drawn 10
+vertex_59 recheck K=128: overlapping 0 unsure 0
+vertex_59 recheck K=256: overlapping 0 unsure 0

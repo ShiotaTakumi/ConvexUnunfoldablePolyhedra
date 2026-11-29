@@ -1,0 +1,140 @@
+# Build, regenerate data, check. See README.md for what each target shows.
+PY := PYTHONPATH=python python3
+BIN := cpp/mope_search/build/mope_search
+
+# The ZDD code (TdZdd, SpanningTree, UnfoldingFilter) is taken from the public repository
+# CountingNonoverlappingUnfoldings at a fixed commit; `make deps` fetches and builds it. TdZdd and
+# frontier_basic_tdzdd are submodules of that repository, pinned by that commit; they are fetched
+# over https.
+COUNTING_URL := https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings.git
+COUNTING_COMMIT := d77be67933149f510d3771762fdafdf9c9604a8d
+COUNTING_REPO ?= $(abspath third_party/CountingNonoverlappingUnfoldings)
+export COUNTING_REPO
+
+all: build data check
+
+deps:
+	@test -d "$(COUNTING_REPO)/.git" || git clone $(COUNTING_URL) "$(COUNTING_REPO)"
+	git -C "$(COUNTING_REPO)" checkout --quiet $(COUNTING_COMMIT)
+	git -C "$(COUNTING_REPO)" -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init lib/tdzdd lib/frontier_basic_tdzdd
+	cmake -S "$(COUNTING_REPO)/cpp/spanning_tree_zdd" -B "$(COUNTING_REPO)/cpp/spanning_tree_zdd/build" -DCMAKE_BUILD_TYPE=Release > /dev/null
+	cmake --build "$(COUNTING_REPO)/cpp/spanning_tree_zdd/build" > /dev/null
+	@echo "CountingNonoverlappingUnfoldings at $$(git -C "$(COUNTING_REPO)" rev-parse HEAD)"
+
+build:
+	@test -x "$(COUNTING_REPO)/cpp/spanning_tree_zdd/build/spanning_tree_zdd" || $(MAKE) deps
+	$(MAKE) -C cpp/mope_search
+	$(MAKE) -C cpp/survivor_loop all
+	$(MAKE) -C cpp/fo_search all
+
+# Regenerate data/template/ from the originals in incoming/.
+data:
+	$(PY) -m durer.export_template
+	$(PY) -m durer.cells export
+
+# Exact checks of the template and of the counting setup, and the consistency check of the
+# unfolding code (fans around the 68 interior vertices at s = 1, 1024 bits).
+check: build
+	$(PY) -m durer.check_template --out output/template/checks.txt
+	@$(PY) -m durer.export_template --out-dir build/check_data >/dev/null; \
+	  for f in template.json mesh.txt polyhedron.grh forced_rim.jsonl; do \
+	    cmp -s build/check_data/$$f data/template/$$f || { echo "FAIL  data/template/$$f is out of date (run make data)"; exit 1; }; \
+	  done; echo "PASS  data/template/ is up to date"
+	$(PY) -m durer.count_trees --out output/template/spanning_trees.json
+	@$(BIN) --mesh data/template/mesh.txt --squeeze-log2 0 --prec 1024 --check-fans > output/template/fans_K0_P1024.json \
+	  && echo "PASS  fans: the developed turn matches the angle defect at all 68 interior vertices (s = 1, 1024 bits)" \
+	  || { echo "FAIL  fans check"; exit 1; }
+	$(PY) -m durer.cells check --out output/cells/checks.txt
+	@$(PY) -m durer.cells export --out-root build/check_cells --quiet; \
+	  for k in 0 1 2 3; do for f in template.json mesh.txt polyhedron.grh forced_rim.jsonl; do \
+	    cmp -s build/check_cells/cell$$k/$$f data/cells/cell$$k/$$f || { echo "FAIL  data/cells/cell$$k/$$f is out of date (run make data)"; exit 1; }; \
+	  done; done; echo "PASS  data/cells/ is up to date"
+
+# The first-order model (docs/small.md) against the brute force on small caps: the number of
+# first-order nonoverlapping forests of the first 8 rows (exact) and of the first 12 rows (fo_zdd).
+check-fo: build
+	@$(PY) -m durer.fo count --rows 8 | grep -q '"first_order_nonoverlapping": 187' \
+	  && echo "PASS  first-order model, exact: 187 nonoverlapping forests on the first 8 rows (as output/proof/smalltest_n8.json)" \
+	  || { echo "FAIL  first-order count on 8 rows"; exit 1; }
+	@$(PY) -m durer.fo table --rows 12 --out build/check_fo12 >/dev/null; \
+	  cpp/survivor_loop/build/fo_zdd --grh build/check_fo12/polyhedron.grh --table build/check_fo12/table.txt \
+	    --out-dir build/check_fo12 --all-valid 100000000 --quiet --batch 8 \
+	  | grep -q '"remaining": "0".*"nonoverlapping_found": 12138' \
+	  && echo "PASS  fo_zdd: 12138 nonoverlapping forests on the first 12 rows (as output/proof/smalltest_n12.json)" \
+	  || { echo "FAIL  fo_zdd count on 12 rows"; exit 1; }
+	@$(PY) -m durer.unit game | grep -q '^alive with the 5 detectors: 0$$' \
+	  && echo "PASS  frame game: the frame of the 44-vertex cap (durer.unit) has no forest left with its 5 detectors" \
+	  || { echo "FAIL  frame game on the frame of durer.unit"; exit 1; }
+
+# A second, smaller set of clauses for the computer part of the proof (docs/small.md, section 2):
+# fo_zdd finds the clauses on the template (about 1 minute), durer.certify checks them on the four
+# cells for all 0 < s <= 2^-72, and durer.cover checks that they leave no rooted forest.
+small: build
+	$(PY) -m durer.fo table --out build/fo/full
+	@mkdir -p build/fo/full/zdd output/small/cover984
+	cpp/survivor_loop/build/fo_zdd --grh build/fo/full/polyhedron.grh --table build/fo/full/table.txt \
+	  --out-dir build/fo/full/zdd --batch 8 --per-sample 3 --quiet > output/small/cover984/fo_zdd_summary.json
+	cp build/fo/full/zdd/clauses.jsonl output/small/cover984/leaves.jsonl
+	cp build/fo/full/zdd/paths.jsonl output/small/cover984/seeds.jsonl
+	@for k in 0 1 2 3; do \
+	  $(PY) -m durer.certify --template-json data/cells/cell$$k/template.json \
+	    --leaves output/small/cover984/leaves.jsonl --seeds output/small/cover984/seeds.jsonl --s0-log2 72 \
+	    --out output/small/cover984/certificate_s72_cell$$k.json || exit 1; \
+	done
+	$(PY) -m durer.cover --leaves output/small/cover984/leaves.jsonl --seeds output/small/cover984/seeds.jsonl \
+	  --work output/small/cover984/cover --out output/small/cover984/cover.json
+
+# Three solids with readable coordinates (docs/coordinates.md): the cap built from parts
+# (durer.gadget), the cap of the rule table (durer.axis) and the parts cap with coarser scales
+# (tools/small/descend.py), each rounded to the scales of the template, with fo_zdd, durer.certify and durer.cover on the cap, then the four cells of the solid
+# with the exact convexity checks and durer.certify on every cell (about 5 minutes each).
+simple: build
+	$(PY) -m durer.gadget certify --gap 1 --out output/small/parts/cap71
+	$(PY) -m durer.axis certify --rules output/small/simple/rules.json --out output/small/simple/cap71
+	$(PY) tools/small/certify_descend.py --state output/small/shallow/exponents.json --out output/small/shallow
+	@for d in parts simple shallow; do \
+	  s0=128; if [ $$d = shallow ]; then s0=40; fi; \
+	  cp output/small/$$d/cap71/fo_zdd/clauses.jsonl output/small/$$d/leaves.jsonl; \
+	  cp output/small/$$d/cap71/fo_zdd/paths.jsonl output/small/$$d/seeds.jsonl; \
+	  $(PY) -m durer.solid_of --template-json output/small/$$d/cap71/cap/template.json \
+	    --out-root output/small/$$d/solid --leaves output/small/$$d/leaves.jsonl \
+	    --seeds output/small/$$d/seeds.jsonl --s0-log2 $$s0 || exit 1; \
+	done
+
+# A smaller cap (docs/small.md, sections 6-8): 41 interior vertices, a solid with 168 vertices.
+# The cap is rounded to the scales of the template; fo_zdd, durer.certify (0 < s <= 2^-128),
+# the four cells of the solid with the exact convexity checks, and durer.cover (about 2 minutes).
+# Then the same cap with coarser exponents (0 < s <= 2^-40, about 3 minutes).
+unit: build
+	$(PY) -m durer.unit certify --out output/small/unit --s0-log2 128
+	$(PY) -m durer.certify_selftest --template-json output/small/unit/solid/cell0/template.json --forests 2 \
+	  --out output/small/unit/selftest/certify_selftest_cell0.json
+	$(PY) -m durer.unit certify --shallow --out output/small/unit_shallow --s0-log2 40
+	$(PY) -m durer.stl --template-json output/small/unit/cap/template.json --out output/small/unit/stl > /dev/null
+	$(PY) -m durer.viewer --template-json output/small/unit/cap/template.json --out output/small/unit/stl/solid.html
+
+# The 44-vertex cap without one of its interior vertices has a rooted forest without overlap in
+# the first-order model: each recorded forest is tested exactly (about three minutes).
+unit-removal:
+	$(PY) tools/small/unit_removal.py check
+
+# The computer part of the proof in docs/proof.md (about 20 minutes): the certificates of the
+# clauses for the four cells, for all 0 < s <= 2^-128, and the exact cover by the ZDD.
+proof: build
+	@for k in 0 1 2 3; do \
+	  $(PY) -m durer.certify --template-json data/cells/cell$$k/template.json \
+	    --leaves output/proof/leaves.jsonl --seeds output/proof/seeds.jsonl --s0-log2 128 \
+	    --out output/proof/certificate_cell$$k.json || exit 1; \
+	done
+	$(PY) -m durer.cover
+
+# Checks that are not part of the proof: exhaustive tests on small caps, the certificate against
+# exact unfoldings, the displacement identity, and the cover on sampled forests.
+proof-selftest: build
+	$(PY) -m durer.smalltest --rows 8 --out output/proof/smalltest_n8.json
+	$(PY) -m durer.smalltest --rows 10 --out output/proof/smalltest_n10.json
+	$(PY) -m durer.certify_selftest --template-json data/cells/cell0/template.json --forests 2 --out output/proof/selftest_cell0.json
+	$(PY) -m durer.identity_selftest --template-json data/cells/cell1/template.json --forests 3 --digits 600 --out output/proof/identity_selftest_cell1.json
+	$(PY) -m durer.cover_selftest output/proof/cover_samples/samples.jsonl --out output/proof/cover_selftest.json
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest

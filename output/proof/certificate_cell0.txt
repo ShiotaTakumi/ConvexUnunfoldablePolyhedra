@@ -1,0 +1,2 @@
+leaves: 27585 / 27585 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-45.55, smallest slack/|D0| = 2^-48.27
+seeds: 902 / 902 certified for all 0 < s <= 2^-128; smallest margin/|D0| = 2^-71.19, smallest slack/|D0| = 2^-71.19

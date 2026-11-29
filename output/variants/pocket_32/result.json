@@ -1,0 +1,33 @@
+{
+ "name": "pocket_32",
+ "removed_rows": [
+  32,
+  33,
+  34
+ ],
+ "rows": 68,
+ "faces": 131,
+ "solid_vertices": 264,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "6508102065651231014528381389053982745312",
+ "seed": {
+  "max_len": 10,
+  "nodes": 76130,
+  "paths": 659,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 300,
+  "forests_drawn": 1500,
+  "paths_added": 1499,
+  "remaining": "400291187071830251514867624",
+  "stop": "rounds",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 547483,
+  "seconds": 54.4694
+ },
+ "verdict": "survives the screening (not a proof)"
+}

@@ -1,0 +1,18 @@
+{
+ "cell": 3,
+ "squeeze_log2": -32768,
+ "prec_bits": 66560,
+ "seed_paths": 902,
+ "seed_ambiguous": 0,
+ "after_seed": "57129634811935714907138470134",
+ "split_overlap_leaves": 27585,
+ "split_min_slack_log2": -48.27,
+ "after_seed_and_split": "0",
+ "branch_filters_applied": 27585,
+ "validate": {
+  "branch_check_forests": 205,
+  "branch_check_overlap_failures": 0,
+  "branch_check_condition_failures": 0,
+  "branch_check_ambiguous": 0
+ }
+}

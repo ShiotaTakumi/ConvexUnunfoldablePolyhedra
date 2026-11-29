@@ -1,0 +1,55 @@
+{
+ "name": "leaf_58",
+ "removed_rows": [
+  58
+ ],
+ "rows": 70,
+ "faces": 135,
+ "solid_vertices": 272,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "exact_checks": "pass",
+ "rooted_forests": "104497539772015757217368180126962378106304",
+ "seed": {
+  "max_len": 10,
+  "nodes": 78304,
+  "paths": 666,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 175,
+  "forests_drawn": 871,
+  "paths_added": 867,
+  "remaining": "4919443320134614324885233670",
+  "stop": "nonoverlapping-forest",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 250712,
+  "seconds": 24.3963
+ },
+ "recheck": {
+  "overlapping_pairs": 0,
+  "separated_pairs": 8911,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    49,
+    52
+   ],
+   "margin_log2": -610.7382479077056
+  }
+ },
+ "recheck_squeeze_log2": {
+  "squeeze_log2": -256,
+  "overlapping_pairs": 0,
+  "unsure_pairs": 0,
+  "closest_separated_pair": {
+   "faces": [
+    49,
+    52
+   ],
+   "margin_log2": -866.7382479077056
+  }
+ },
+ "verdict": "fails: a rooted forest unfolds without overlap (two implementations agree)"
+}

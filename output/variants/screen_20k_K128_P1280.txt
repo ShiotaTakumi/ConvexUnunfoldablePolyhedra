@@ -1,0 +1,3 @@
+leaf_34_20k  rows 70  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 7879, remaining 1358155085884365874694952480]
+leaf_40_20k  rows 70  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 11971, remaining 1355392407481257328066610018]
+leaf_64_20k  rows 70  fails: a rooted forest unfolds without overlap (two implementations agree)  [nonoverlapping-forest, drawn 5085, remaining 1570805060615893508038677986]

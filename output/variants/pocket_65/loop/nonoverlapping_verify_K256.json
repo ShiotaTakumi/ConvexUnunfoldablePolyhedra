@@ -1,0 +1,18 @@
+{
+ "forest_file": "output/variants/pocket_65/loop/nonoverlapping.json",
+ "squeeze_log2": -256,
+ "digits": 679,
+ "pairs_tested": 8385,
+ "overlapping_pairs": 0,
+ "separated_pairs": 8385,
+ "unsure_pairs": 0,
+ "closest_separated_pair": {
+  "faces": [
+   47,
+   51
+  ],
+  "margin_log2": -905.9056660539057
+ },
+ "overlapping_examples": [],
+ "kind": "numerical (Python decimal), independent of the C++ code"
+}

@@ -1,0 +1,2 @@
+891 seed paths
+leaf_40 nonoverlapping-forest remaining 3980177369257110981120000 drawn 2

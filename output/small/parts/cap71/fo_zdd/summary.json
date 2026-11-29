@@ -1,0 +1,1 @@
+{"vertices": 71, "edges": 207, "rooted_forests": "450781154655071015184042386828186604506624", "remaining": "0", "rounds": 79, "drawn": 632, "clauses": 469, "paths": 567, "removed_one_by_one": 0, "nonoverlapping_found": 0, "stopped_at_nonoverlapping": false, "tol": 0, "max_tracked": 16, "seconds": 56.2418}

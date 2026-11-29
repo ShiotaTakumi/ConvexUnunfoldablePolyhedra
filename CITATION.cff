@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+type: software
+title: "Convex Ununfoldable Polyhedra: a check of Barish's counterexample to Dürer's conjecture without Lean, and a 168-vertex candidate (proof draft)"
+abstract: >-
+  Dürer's conjecture says that every convex polyhedron has an edge unfolding without overlap.
+  This repository contains (1) a check, without Lean, of the solid with 276 vertices published
+  by R. D. Barish as a counterexample: a proof draft, by ZDD counting and exact rational and
+  interval arithmetic, that the solid squeezed vertically by any factor 0 < s <= 2^-128 has no
+  net; and (2) a smaller candidate with 168 vertices and 332 faces, with its own coordinates,
+  for which the same computer checks pass. Status: the computer part passes; the lemmas have
+  not yet been checked by a person.
+authors:
+  - family-names: Shiota
+    given-names: Takumi
+    affiliation: "University of Hyogo"
+    orcid: "https://orcid.org/0009-0002-5181-324X"
+  - family-names: Kamata
+    given-names: Tonan
+    affiliation: "Japan Advanced Institute of Science and Technology"
+    orcid: "https://orcid.org/0009-0001-9786-9751"
+repository-code: "https://github.com/ShiotaTakumi/ConvexUnunfoldablePolyhedra"
+license: Apache-2.0
+version: "0.1.0"
+keywords:
+  - "Dürer's conjecture"
+  - edge unfolding
+  - convex polyhedron
+  - net
+  - ZDD
+  - interval arithmetic
+references:
+  - type: software
+    title: "Durer-Counterexample-Lean4"
+    authors:
+      - family-names: Barish
+        given-names: "Robert D."
+    repository-code: "https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4"
+    commit: 02aa6aaba14b1159a0e1bb9f40023bb4fba7ea71
+    notes: "Source of the coordinates of the 276-vertex solid."
+  - type: software
+    title: "CountingNonoverlappingUnfoldings"
+    authors:
+      - family-names: Shiota
+        given-names: Takumi
+    repository-code: "https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings"
+    commit: d77be67933149f510d3771762fdafdf9c9604a8d
+    notes: "ZDD code used for the count of forests and for the cover."

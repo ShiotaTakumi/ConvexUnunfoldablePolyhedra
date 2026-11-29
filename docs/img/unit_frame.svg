@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="560" height="500" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <!-- rim -->
+  <polygon points="60,440 460,440 60,40" fill="#f7f7f7" stroke="#222" stroke-width="1.5"/>
+  <!-- edges to the rim -->
+  <g stroke="#bbb" stroke-width="1">
+    <line x1="140" y1="270" x2="60" y2="440"/>
+    <line x1="140" y1="270" x2="460" y2="440"/>
+    <line x1="140" y1="270" x2="60" y2="40"/>
+    <line x1="200" y1="299" x2="460" y2="440"/>
+    <line x1="200" y1="299" x2="60" y2="40"/>
+    <line x1="237" y1="266" x2="460" y2="440"/>
+    <line x1="237" y1="266" x2="60" y2="40"/>
+  </g>
+  <!-- the branch r - s - F -->
+  <g stroke="#1f5fbf" stroke-width="3" fill="none">
+    <line x1="140" y1="270" x2="200" y2="299"/>
+    <line x1="200" y1="299" x2="237" y2="266"/>
+  </g>
+  <!-- moment of the branch seen from r -->
+  <line x1="140" y1="270" x2="205" y2="212" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="210" y="208" fill="#c0392b">M</text>
+  <!-- sealing vertices -->
+  <g fill="#fff" stroke="#222" stroke-width="1.5">
+    <circle cx="189" cy="279" r="4"/>
+    <circle cx="221" cy="311" r="4"/>
+    <circle cx="253" cy="252" r="4"/>
+  </g>
+  <!-- detectors (each: 7 vertices) -->
+  <g fill="#e6a700" stroke="#7a5900" stroke-width="1">
+    <rect x="163" y="266" width="9" height="9"/>
+    <rect x="178" y="301" width="9" height="9"/>
+    <rect x="240" y="312" width="9" height="9"/>
+    <rect x="234" y="246" width="9" height="9"/>
+    <rect x="248" y="262" width="9" height="9"/>
+  </g>
+  <!-- frame vertices -->
+  <g fill="#222">
+    <circle cx="140" cy="270" r="5"/>
+    <circle cx="200" cy="299" r="5"/>
+    <circle cx="237" cy="266" r="5"/>
+    <circle cx="60" cy="440" r="4"/>
+    <circle cx="460" cy="440" r="4"/>
+    <circle cx="60" cy="40" r="4"/>
+  </g>
+  <!-- labels -->
+  <g fill="#222">
+    <text x="40" y="460">X</text>
+    <text x="468" y="458">U</text>
+    <text x="40" y="34">Y</text>
+    <text x="122" y="268">r</text>
+    <text x="196" y="322">s</text>
+    <text x="218" y="262">F</text>
+    <text x="260" y="246" font-size="12">S_F</text>
+    <text x="180" y="266" font-size="12">S_r</text>
+    <text x="216" y="332" font-size="12">S_s</text>
+  </g>
+  <g fill="#7a5900" font-size="12">
+    <text x="146" y="256">D_r</text>
+    <text x="150" y="318">D_q</text>
+    <text x="254" y="324">G_s</text>
+    <text x="204" y="242">D_F1</text>
+    <text x="262" y="276">D_F2</text>
+  </g>
+  <g font-size="12" fill="#555">
+    <text x="300" y="56">not to scale:</text>
+    <text x="300" y="72">s is 2^-20 from r, F is 2^-8 from s,</text>
+    <text x="300" y="88">the sealing vertices (circles) lie on</text>
+    <text x="300" y="104">the edges s-Y, s-U and beyond F</text>
+  </g>
+</svg>

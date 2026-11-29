@@ -1,0 +1,9 @@
+{
+ "samples": 2000,
+ "rooted_forest": 2000,
+ "satisfies_no_seed": 2000,
+ "satisfies_a_leaf": 2000,
+ "distinct_samples": 2000,
+ "uncovered_examples": [],
+ "pass": true
+}

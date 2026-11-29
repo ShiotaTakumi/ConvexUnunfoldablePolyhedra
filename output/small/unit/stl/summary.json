@@ -1,0 +1,28 @@
+{
+ "cap": "output/small/unit/cap/template.json",
+ "vertices": 168,
+ "facets": 332,
+ "solid.stl": {
+  "note": "exact coordinates rounded to doubles; not the solid itself",
+  "squeeze_log2": 0,
+  "strictly_convex_in_exact_coordinates": true,
+  "largest_height_of_a_cap_log2": -16.0,
+  "as_doubles": {
+   "distinct_vertices": 123,
+   "facets_with_three_distinct_corners": 242
+  },
+  "as_single_precision": {
+   "distinct_vertices": 45,
+   "facets_with_three_distinct_corners": 94
+  }
+ },
+ "solid_schematic.stl": {
+  "note": "a drawing with the same stacked triangulation; not the solid, not a counterexample",
+  "strictly_convex_in_exact_coordinates": true,
+  "height_factor": "1",
+  "as_single_precision": {
+   "distinct_vertices": 168,
+   "facets_with_three_distinct_corners": 332
+  }
+ }
+}

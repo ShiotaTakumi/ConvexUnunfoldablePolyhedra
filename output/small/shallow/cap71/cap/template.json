@@ -1,0 +1,6358 @@
+{
+ "schema_version": 1,
+ "source": {
+  "repository": "https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4",
+  "commit": "02aa6aaba14b1159a0e1bb9f40023bb4fba7ea71",
+  "file": "FlatDurer/Coordinates.lean"
+ },
+ "scale": {
+  "plane": "x = X / 2^168",
+  "height": "h = H / 2^296",
+  "cap": "(x, y, -s * h / 2^16) at vertical squeeze s"
+ },
+ "rim": [
+  0,
+  1,
+  2
+ ],
+ "birth": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   1,
+   3,
+   4
+  ],
+  [
+   1,
+   5,
+   4
+  ],
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   0,
+   1,
+   7
+  ],
+  [
+   0,
+   8,
+   7
+  ],
+  [
+   1,
+   7,
+   8
+  ],
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   1,
+   2,
+   11
+  ],
+  [
+   2,
+   11,
+   12
+  ],
+  [
+   2,
+   3,
+   11
+  ],
+  [
+   2,
+   3,
+   14
+  ],
+  [
+   2,
+   3,
+   15
+  ],
+  [
+   3,
+   11,
+   14
+  ],
+  [
+   11,
+   14,
+   17
+  ],
+  [
+   2,
+   14,
+   11
+  ],
+  [
+   2,
+   19,
+   11
+  ],
+  [
+   2,
+   19,
+   20
+  ],
+  [
+   11,
+   20,
+   19
+  ],
+  [
+   4,
+   6,
+   5
+  ],
+  [
+   4,
+   23,
+   5
+  ],
+  [
+   4,
+   23,
+   24
+  ],
+  [
+   1,
+   6,
+   4
+  ],
+  [
+   1,
+   26,
+   4
+  ],
+  [
+   4,
+   27,
+   26
+  ],
+  [
+   0,
+   9,
+   7
+  ],
+  [
+   0,
+   29,
+   7
+  ],
+  [
+   7,
+   30,
+   29
+  ],
+  [
+   7,
+   9,
+   8
+  ],
+  [
+   7,
+   32,
+   8
+  ],
+  [
+   7,
+   32,
+   33
+  ],
+  [
+   7,
+   8,
+   10
+  ],
+  [
+   7,
+   8,
+   35
+  ],
+  [
+   7,
+   36,
+   35
+  ],
+  [
+   1,
+   7,
+   10
+  ],
+  [
+   1,
+   7,
+   38
+  ],
+  [
+   7,
+   38,
+   39
+  ],
+  [
+   11,
+   12,
+   13
+  ],
+  [
+   11,
+   12,
+   41
+  ],
+  [
+   11,
+   42,
+   41
+  ],
+  [
+   2,
+   11,
+   13
+  ],
+  [
+   2,
+   11,
+   44
+  ],
+  [
+   11,
+   44,
+   45
+  ],
+  [
+   3,
+   15,
+   16
+  ],
+  [
+   3,
+   15,
+   47
+  ],
+  [
+   3,
+   48,
+   47
+  ],
+  [
+   2,
+   3,
+   16
+  ],
+  [
+   2,
+   3,
+   50
+  ],
+  [
+   3,
+   50,
+   51
+  ],
+  [
+   14,
+   17,
+   18
+  ],
+  [
+   14,
+   17,
+   53
+  ],
+  [
+   14,
+   54,
+   53
+  ],
+  [
+   11,
+   14,
+   18
+  ],
+  [
+   11,
+   14,
+   56
+  ],
+  [
+   14,
+   56,
+   57
+  ],
+  [
+   2,
+   19,
+   21
+  ],
+  [
+   2,
+   19,
+   59
+  ],
+  [
+   19,
+   59,
+   60
+  ],
+  [
+   19,
+   20,
+   21
+  ],
+  [
+   19,
+   20,
+   62
+  ],
+  [
+   19,
+   63,
+   62
+  ],
+  [
+   19,
+   22,
+   20
+  ],
+  [
+   19,
+   65,
+   20
+  ],
+  [
+   19,
+   65,
+   66
+  ],
+  [
+   11,
+   22,
+   19
+  ],
+  [
+   11,
+   68,
+   19
+  ],
+  [
+   19,
+   69,
+   68
+  ]
+ ],
+ "vertices": [
+  {
+   "id": 0,
+   "name": "X = (0",
+   "X": "0x0",
+   "Y": "0x0",
+   "H": "0x0"
+  },
+  {
+   "id": 1,
+   "name": "U = (1",
+   "X": "0x1000000000000000000000000000000000000000000",
+   "Y": "0x0",
+   "H": "0x0"
+  },
+  {
+   "id": 2,
+   "name": "Y = (0",
+   "X": "0x0",
+   "Y": "0x1000000000000000000000000000000000000000000",
+   "H": "0x0"
+  },
+  {
+   "id": 3,
+   "name": "r",
+   "X": "0x380000000000000000000000000000000000000000",
+   "Y": "0x700000000000000000000000000000000000000000",
+   "H": "0x100000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "id": 4,
+   "name": "upper_s",
+   "X": "0x380006240000000000000000000000000000000000",
+   "Y": "0x6ffffc480000000000000000000000000000000000",
+   "H": "0xfffff79745d1745d1745d1745d1745d1745d1745d1745d1745d1745d1745d1745d1745d174"
+  },
+  {
+   "id": 5,
+   "name": "upper_G_s",
+   "X": "0x510004fd4000000000000000000000000000000000",
+   "Y": "0x61fffcfa8000000000000000000000000000000000",
+   "H": "0xdffff92ba2ba34b8a31d38b049d6378ae2a990e3b895611552d07b1160732af9a461a70c84"
+  },
+  {
+   "id": 6,
+   "name": "upper_G_y",
+   "X": "0x501f050aaec0000000000000000000000000000000",
+   "Y": "0x627dfcf25d80000000000000000000000000000000",
+   "H": "0xe11ff9193430ee96e5bd76fde1b93f7303b29770e26456ca2656135d21760bf982ab9a4b10"
+  },
+  {
+   "id": 7,
+   "name": "upper_F_s",
+   "X": "0x379c861755c0000000000000000000000000000000",
+   "Y": "0x6f18fc4fab80000000000000000000000000000000",
+   "H": "0xfdf00eee6f45d1745d1745d1745d1745d1745d1745d1745d1745d1745d1745d1745d174574"
+  },
+  {
+   "id": 8,
+   "name": "upper_F_v",
+   "X": "0x40a8f5546b08000000000000000000000000000000",
+   "Y": "0x6135dcc5b610000000000000000000000000000000",
+   "H": "0xde326a27e72e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2cc5"
+  },
+  {
+   "id": 9,
+   "name": "upper_F_y1",
+   "X": "0x37dfa1e69b12000000000000000000000000000000",
+   "Y": "0x6ba0346d2e24000000000000000000000000000000",
+   "H": "0xf600a5bccd3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff48"
+  },
+  {
+   "id": 10,
+   "name": "upper_F_y0",
+   "X": "0x3bdfa1e69b12000000000000000000000000000000",
+   "Y": "0x6ba0346d2e24000000000000000000000000000000",
+   "H": "0xf6009f9c4e1409af403b365f737cfc897bb60f09f7b3492346313b9e1cbff0c69ca33e74d2"
+  },
+  {
+   "id": 11,
+   "name": "V",
+   "X": "0x480000000000000000000000000000000000000000",
+   "Y": "0x780000000000000000000000000000000000000000",
+   "H": "0xced4c77b03531dec0d4c77b03531dec0d4c77b03531dec0d4c77b03531dec0d4c77b00cc0d"
+  },
+  {
+   "id": 12,
+   "name": "outer_s",
+   "X": "0x26e000000000000000000000000000000000000000",
+   "Y": "0xba2000000000000000000000000000000000000000",
+   "H": "0x658122545657525738ab70875bae578c71be682f8add0aee9a848e67535ad6ef7106bc1ed6"
+  },
+  {
+   "id": 13,
+   "name": "outer_y",
+   "X": "0x2db800000000000000000000000000000000000000",
+   "Y": "0xaa8800000000000000000000000000000000000000",
+   "H": "0x80f4ee892f56c586f11864cbb1c1cb38682910a0ca198a55520c4e561fac74574c0c14653c"
+  },
+  {
+   "id": 14,
+   "name": "lower_s",
+   "X": "0x380001f90000000000000000000000000000000000",
+   "Y": "0x700001120000000000000000000000000000000000",
+   "H": "0xfffff9c32b3884fcace213f2b3884fcace213f2b3884fcace213f2b3884fcace213f2b3885"
+  },
+  {
+   "id": 15,
+   "name": "lower_H_s",
+   "X": "0x380001cd37ff038000000000000000000000000000",
+   "Y": "0x700001516fff770000000000000000000000000000",
+   "H": "0xfffff975230673af06eb57930fd857b023ed07ce964b01ce085acf93e04fc1a3ee39febcb7"
+  },
+  {
+   "id": 16,
+   "name": "lower_H_y",
+   "X": "0x380001cd37fe0ee4000af2003f2000000000000000",
+   "Y": "0x700001516ffef247fff02400224000000000000000",
+   "H": "0xfffff97523097921ce795344e9f572061f6d5b22a3091279ab56ebb0e7e92f5ca167f0cb24"
+  },
+  {
+   "id": 17,
+   "name": "lower_G_s",
+   "X": "0x3c00015b3000000000000000000000000000000000",
+   "Y": "0x720000bc6000000000000000000000000000000000",
+   "H": "0xf3b52d95330cd013b91e2329de30473da70b3585a881c982cb1318b1cc1f8b958ffd137048"
+  },
+  {
+   "id": 18,
+   "name": "lower_G_y",
+   "X": "0x3bb001697d40000000000000000000000000000000",
+   "Y": "0x71d800c42280000000000000000000000000000000",
+   "H": "0xf4ab05828b77695190ded75149e2ff72e8c5fbab0a1397787cdd01fe59cc1851343d654af2"
+  },
+  {
+   "id": 19,
+   "name": "lower_F_s",
+   "X": "0x37d001f60a80000000000000000000000000000000",
+   "Y": "0x709401106500000000000000000000000000000000",
+   "H": "0xfee77554d6427e567109f959c427e567109f959c427e567109f959c427e567109f959c5cb9"
+  },
+  {
+   "id": 20,
+   "name": "lower_F_v",
+   "X": "0x37bc31f41475800000000000000000000000000000",
+   "Y": "0x70df6d0f549b000000000000000000000000000000",
+   "H": "0xfe4ffc8c63802e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8ba2e8d9eb"
+  },
+  {
+   "id": 21,
+   "name": "lower_F_y1",
+   "X": "0x37c16f757d4d0c0000000000000000000000000000",
+   "Y": "0x70ba37701863980000000000000000000000000000",
+   "H": "0xfea2ffe4ab2db6a63bd81a98ef606a63bd81a98ef606a63bd81a98ef606a63bd81a98f10b9"
+  },
+  {
+   "id": 22,
+   "name": "lower_F_y0",
+   "X": "0x37d36f757d4d0c0000000000000000000000000000",
+   "Y": "0x709837701863980000000000000000000000000000",
+   "H": "0xfed6b4f440c9f924924924924924924924924924924924924924924924924924924924ac23"
+  },
+  {
+   "id": 23,
+   "name": "upper_G_gsj",
+   "X": "0x502d1509d8b92f1f6d627961a86b29ab2ceed12fdb",
+   "Y": "0x62761cf2e14141deae57ad2fbc6ac2d49140aa93fe",
+   "H": "0xe10df91a5e4a440def9293bd5acede1d789a215e1800446e71c654560bd381a05de86c0d98"
+  },
+  {
+   "id": 24,
+   "name": "upper_G_gsk",
+   "X": "0x502d1509defd78fbccc7e2d599a10208cb0b8dea47",
+   "Y": "0x62761cf2ec720ef53c06a41e967c24bb45711e7ea6",
+   "H": "0xe10df91a745b3d7f66ce7aa37a2910d95c1e3eab025521506359dc118e890a456f2d681f27"
+  },
+  {
+   "id": 25,
+   "name": "upper_G_gsm",
+   "X": "0x502d1509dbdb540d84a8282b3e79e5c4a56c7324a1",
+   "Y": "0x62761cf2e6d9a86a02dcda02057d57fa4a9a04e5cd",
+   "H": "0xe10df91a6952c0c6ca7465ba7e6135ef53ad5632a66ef42406ebc4165c477d9c722075da01"
+  },
+  {
+   "id": 26,
+   "name": "upper_G_gPj",
+   "X": "0x5b1d14b9e915209317893dd6b57a2621915c87c45d",
+   "Y": "0x5c561d2307e570ea203b77d66bb3b653e415a9b239",
+   "H": "0xd30df9873efc5e5ec408d7db71aed6f15342e9ab7d13312d038bd9941d210679c998f46867"
+  },
+  {
+   "id": 27,
+   "name": "upper_G_gPk",
+   "X": "0x5b1d14b92ddd049a700e44630936a1d3ba8dd95eeb",
+   "Y": "0x5c561d21b99387500dd43321899ba3749ad3e3f8f2",
+   "H": "0xd30df98489247d004779955db51cfe1840ce8ad096ef819bf8299b8865cf07e8fe182afd47"
+  },
+  {
+   "id": 28,
+   "name": "upper_G_gPm",
+   "X": "0x5b1d14b98b79129656daabacb2fdf88b957c8e371a",
+   "Y": "0x5c561d2260bc7c1d5409b857ceb89050699557d5aa",
+   "H": "0xd30df985e4106db011333d33656363b3ad698f90f435c74eae923b4dc81553ca757b064e72"
+  },
+  {
+   "id": 29,
+   "name": "upper_F_p11j",
+   "X": "0x29d4acb75368440805ab84cd08fed264a80202a8fb",
+   "Y": "0x50c20b0bfd45c4d8ad9ecf11d1060ea4155eaae2b6",
+   "H": "0xb8971655aadf0f45566435d0d910d1817692f3a6f13d62d97e618f9dec4e19a84edb048354"
+  },
+  {
+   "id": 30,
+   "name": "upper_F_p11k",
+   "X": "0x294f0a3b2fcf0e7c30094b3b12701a08e886fcbc78",
+   "Y": "0x5106b7857d276fefc22e6b39d1df210411c6ea68eb",
+   "H": "0xb93406a0f439d3e55b71707d19d8a6e9105a015ecb4dfae61e88498257d1ed72e764dc59ce"
+  },
+  {
+   "id": 31,
+   "name": "upper_F_p11m",
+   "X": "0x2991dc59ec458a84604646566737355b50e1132e72",
+   "Y": "0x50e4632c06e70948ce4059a767a03abcea15896ca4",
+   "H": "0xb8e592cbf79571dfdbbb03f0638bb4c1c2f931ab42fc5521231ff29ebc8c4c83e2ae0842e4"
+  },
+  {
+   "id": 32,
+   "name": "upper_F_p10j",
+   "X": "0x3a2173794774ba787d4e9d7d905b8e8bc3250fa44d",
+   "Y": "0x6912af25730559b36ad773ce3beabaa508818efa90",
+   "H": "0xf02af3a65bc95be7b727a6b4e0c4e3865c42a71860269e26c6cfde312841af52d1430085b4"
+  },
+  {
+   "id": 33,
+   "name": "upper_F_p10k",
+   "X": "0x3a910c6a6a97910f2cffbb493428e9d4784eadc131",
+   "Y": "0x696a5c6081f743a7753740428af5be8a2ab0ef1f41",
+   "H": "0xf0f358c73e3471ed23233dce2b253ec58ca691333e651cdc5299c797605d80b237667f6e4c"
+  },
+  {
+   "id": 34,
+   "name": "upper_F_p10m",
+   "X": "0x3a593fc60d687d8f72caef10ef7c060bf9f6dcd721",
+   "Y": "0x693e8620a1e719bd8b1c8307edcfb66095cfc57355",
+   "H": "0xf08f270cdb8ce3c067b44c6a027c31ff281c2a02f8735a261e8dee718da60b2bb837062e58"
+  },
+  {
+   "id": 35,
+   "name": "upper_F_p01j",
+   "X": "0x3cff7e8ba55ad5e59e8b65a7509349ff9c650df110",
+   "Y": "0x68fd21a5f344794e5cf221572bfb4a609d2988bffd",
+   "H": "0xeff9ac4e78cf36fe38b7cbf6173377c19ace0c012dd0f119f0cb0c32d5f258f8e8501fd460"
+  },
+  {
+   "id": 36,
+   "name": "upper_F_p01k",
+   "X": "0x3c80ad36403cedf90d29de61316bbb12060c5c75c5",
+   "Y": "0x68bc5802af7d04dcbe94c0422d60a3dc89b131898e",
+   "H": "0xef6599f052191ec4b2c536606fb268921b1a4f61478d5c17fba9c1916830848d74c6bf7416"
+  },
+  {
+   "id": 37,
+   "name": "upper_F_p01m",
+   "X": "0x3cc0158eb9cf481e97bbaca696df3e78d910281fdf",
+   "Y": "0x68dcbd38155874b781d217f075a12c53b3fb73edf0",
+   "H": "0xefafa4036c329179f20b50b1d97a09b8186d53b12f5292634d2725c4ab3ae6dbd3af6a7138"
+  },
+  {
+   "id": 38,
+   "name": "upper_F_p00j",
+   "X": "0x6ced52a00c1ec6fe7174622864f75a5a0e8c701da8",
+   "Y": "0x50c25b09e659575182e18f0617556ce44699adbea6",
+   "H": "0xb897c8b3c9a372a4d4cfd85287dc0b14e4e8327dc6d4ab42d40b3ec41962f73fa8394a93ee"
+  },
+  {
+   "id": 39,
+   "name": "upper_F_p00k",
+   "X": "0x6d14994f9f84aaf665f99da52381e1f1ae036481e4",
+   "Y": "0x5109b8d6d5b6f3f1ea920375bdd6f83eab680b6620",
+   "H": "0xb93ae2a5a329626812be957277e99d55bcf6cb3b7e63c619b95128d63ff31920c7ecfe6011"
+  },
+  {
+   "id": 40,
+   "name": "upper_F_p00m",
+   "X": "0x6d00f2a18ed3b0f95027592b543e31e214658c6b47",
+   "Y": "0x50e60bd38d2e1a79345fadd24e0253e815d7c50255",
+   "H": "0xb8e959fd21fb60ca4900ccb8f09838c672ae461deabecf77222668cbce85bfffb02c7a6e85"
+  },
+  {
+   "id": 41,
+   "name": "outer_gsj",
+   "X": "0x2c0b8567c2c07fb61ee834859eb6577c9cc897965c",
+   "Y": "0xae722db914d4bd6fbc819cf3550bcb13cdc96a0804",
+   "H": "0x79f26a799f43c1ede0fa8e9f672fe7f2968d079e71c735afbec73a56c95fa28c3e177a9f01"
+  },
+  {
+   "id": 42,
+   "name": "outer_gsk",
+   "X": "0x2c4dc0161026a717b0dc6ee398ecb9c5226712de74",
+   "Y": "0xae9061f19472ff2145535d8347275c4a2b69c9dcd2",
+   "H": "0x78e6ab812c020b2e9c0a5baaddcc8aec586921db8f3982d53693749d04face671b0d1ce07a"
+  },
+  {
+   "id": 43,
+   "name": "outer_gsm",
+   "X": "0x2c2ca47c1f47a4cfaeabe33676b63ee3c70dc740eb",
+   "Y": "0xae81446d402688fe4305f52ca645decd635eaa28d1",
+   "H": "0x796c905407fca58f24b0760bab95445e22ebb558d5c0d55471b58b2876ee7e85f9f0d9824d"
+  },
+  {
+   "id": 44,
+   "name": "outer_gPj",
+   "X": "0x22459965c0c0c75e9887dd77a31ca77ae18b2b4703",
+   "Y": "0xbfe3a55c3e93dcbf18c67a1e04c9e017e43203964f",
+   "H": "0x60c8d577402121f85a6761f2ce7d2cef8192e5e4395c5f050aecdec56ce5c56d64884d0e22"
+  },
+  {
+   "id": 45,
+   "name": "outer_gPk",
+   "X": "0x2226c616c3f7bd96c5be092f2706ea189748800011",
+   "Y": "0xbfd33466539676ec35ab258711aa32d8fcefa918c7",
+   "H": "0x6137fb230ca535324ae2eab077a77dc91b9751bc09811c951eac0bc89995a81cd952417913"
+  },
+  {
+   "id": 46,
+   "name": "outer_gPm",
+   "X": "0x223630ffc7360b391e0a54071fa7b97f5269ea071a",
+   "Y": "0xbfdb6a7de51c8714bf226936dc167044fd0b00fa54",
+   "H": "0x61006bf3ab52b5c0c31392e865c1d49b91becb400788bfed93356e1eb85c7e27d6f3a04c18"
+  },
+  {
+   "id": 47,
+   "name": "lower_H_gsj",
+   "X": "0x380001cd37fe0ee4004922703c8337eff380000000",
+   "Y": "0x700001516ffef248000f68c8264ce3f7ee40000000",
+   "H": "0xfffff97523097921cdbad3bf886c4b53dd715d4e15506ae15285f96cef0909737746cb7c26"
+  },
+  {
+   "id": 48,
+   "name": "lower_H_gsk",
+   "X": "0x380001cd37fe0ee4005064803dd9a4b62cb615e71c",
+   "Y": "0x700001516ffef248000208402727728b7a22ebf52d",
+   "H": "0xfffff97523097921cdcedf31a3e346ec1877d9d304913422d592cebbefe1129d118b257422"
+  },
+  {
+   "id": 49,
+   "name": "lower_H_gsm",
+   "X": "0x380001cd37fe0ee4004cc3783d128ae29e652d5761",
+   "Y": "0x700001516ffef2480008b88426a5c3e3e165b46f13",
+   "H": "0xfffff97523097921cdc4d978968d0f321ab2d70d741c9bf33dfe2ce981c942597404cb17ff"
+  },
+  {
+   "id": 50,
+   "name": "lower_H_gQj",
+   "X": "0x380001be17fd9e38e0851d903c43c7f07c80000000",
+   "Y": "0x70000174fffe9a519037743826211bf6f1c0000000",
+   "H": "0xfffff93843c331f4fa6e4f35223f2e913912f7483b9e4b7990914401ca80b08d9e29bc5db3"
+  },
+  {
+   "id": 51,
+   "name": "lower_H_gQk",
+   "X": "0x380001b637fdb0917075739aac1ff25685297ceb39",
+   "Y": "0x70000171effe815f60520f6305e7893b9db899f713",
+   "H": "0xfffff94e28bb0f3f89ee5023dc345e6afc22103fea04865fd995292fb7522d9aa366ab560f"
+  },
+  {
+   "id": 52,
+   "name": "lower_H_gQm",
+   "X": "0x380001ba27fda737f3f504c77a0a2f561feae73de6",
+   "Y": "0x7000017377fe8db27dd61857884980f022eb65025a",
+   "H": "0xfffff943363f214a98f95439d1fc008a9ee0cb95b46e1f2c63fda48f2c05cb6dafb30869c8"
+  },
+  {
+   "id": 53,
+   "name": "lower_G_gsj",
+   "X": "0x3bba0167b4106677ce1cd35bf43798092ba1c370c6",
+   "Y": "0x71dd00c3293f330cb967071c95d3f767fe7f504f1b",
+   "H": "0xf48c4a84e19496699d8b42e4de134c146d07f427ad377c5cccf5d520d82bf2da4f6db50523"
+  },
+  {
+   "id": 54,
+   "name": "lower_G_gsk",
+   "X": "0x3bba0167b75b33bed6d3e43207087a008aa3b82906",
+   "Y": "0x71dd00c322a99865fe2edcc747fed3c4fb54b9313c",
+   "H": "0xf48c4a84e983c4ebb296b938ed780327ad9c07cfdbf07798626d63bc3e44073753fd001360"
+  },
+  {
+   "id": 55,
+   "name": "lower_G_gsm",
+   "X": "0x3bba0167b5b5cd1b38fd0975468b8c683115022b07",
+   "Y": "0x71dd00c325f465b94f0d48f38414a55943c0e11a6b",
+   "H": "0xf48c4a84e58c2daaf65f7f3f71932c2df513aeb5fbbc0d437842a3244b0dd3cf7562c04a03"
+  },
+  {
+   "id": 56,
+   "name": "lower_G_gPj",
+   "X": "0x3d3a013c47207f3d59416fd4f59817b54d358aa803",
+   "Y": "0x729d00abab1f01a5a2c1b932fc964631210c332cdd",
+   "H": "0xeff03dc1898d74497f818eb8d97d76a418a9dbd7f86b7499135a87a2ebaaaefddc245c7e2a"
+  },
+  {
+   "id": 57,
+   "name": "lower_G_gPk",
+   "X": "0x3d3a013c19dbf9ecb324f15d943e84a32b184b8e19",
+   "Y": "0x729d00ac05a80d2e0a9a808f7d52bdf6f08c0a872f",
+   "H": "0xeff03dc110c9c8cd3b544b94e422df34b3a552a3ea3b8384f1f886b8f8dc219e9ec68681f5"
+  },
+  {
+   "id": 58,
+   "name": "lower_G_gPm",
+   "X": "0x3d3a013c307e3c948becd3e068dd7d7d9f5f76e4e2",
+   "Y": "0x729d00abd8638769998aef3a1b2955c3e032caec9a",
+   "H": "0xeff03dc14d2b9e8cd52cb4a64e45fb3ae8fa1129dadb24e6fc6ed04fb620ac357f56001eb7"
+  },
+  {
+   "id": 59,
+   "name": "lower_F_p11j",
+   "X": "0x29d1107ce9264544607ae988afac681c8d5f5d7601",
+   "Y": "0x948ba85e9c651179604909c9e0328565f6133c332d",
+   "H": "0xbefa4899128f02526095df692aed8f45bd85777c885462f7657b34cc620f8144b918923979"
+  },
+  {
+   "id": 60,
+   "name": "lower_F_p11k",
+   "X": "0x29d0fabe7643dff15069cea8fb4c92794f11b68844",
+   "Y": "0x948b9fe865f1ca86e7e50690718b5dc5df67d70bf1",
+   "H": "0xbefa854f0d0a5617191aa00e1c10aebe8f85a758ae98b93dc7b80419081523c752119ad4c1"
+  },
+  {
+   "id": 61,
+   "name": "lower_F_p11m",
+   "X": "0x29d1059daffb845fbeba1d5bc9170faa6b91cbb428",
+   "Y": "0x948ba4238076666a9d1e1e15783315d0d6678106df",
+   "H": "0xbefa66f4110e6c4885249647ff3e9d481370646415e2ddd0fb35bd38a546c107d15724e851"
+  },
+  {
+   "id": 62,
+   "name": "lower_F_p10j",
+   "X": "0x37c0548d82f9a93d4f05f96a92a02dd72cb8ebf0b7",
+   "Y": "0x70c38c3b9a3f357cc6f3e237ef4ac25e58ca2cc9d5",
+   "H": "0xfe8dcccec2fe37bb5bf31106b7064ff19b6ad284d39b4dc7f9c57809fafde292dcd02ebbd5"
+  },
+  {
+   "id": 63,
+   "name": "lower_F_p10k",
+   "X": "0x37c1c2227d618b443ae48f562e15e173bd8284de64",
+   "Y": "0x70c3cc1910fa87bf7808dd4dd4a11b6cb531a60e1c",
+   "H": "0xfe8a91f6d2d19ca781a2f61c71b95ab003f6ee0db13d935e68af1b8f020e26a6bba563cfc5"
+  },
+  {
+   "id": 64,
+   "name": "lower_F_p10m",
+   "X": "0x37c10b58ef977ae5eb5138110c15019fc4a36115b2",
+   "Y": "0x70c3ac275aeb3f9451947dcafbf9c0c6280f90fc1a",
+   "H": "0xfe8c2f687f471a67a4487c936de87afffc32075937c1e4f96d479df19361c9b348a10c0998"
+  },
+  {
+   "id": 65,
+   "name": "lower_F_p01j",
+   "X": "0x37cd6df7bb375c10364aa2d1a46e5e5e6fca2a8880",
+   "Y": "0x70a9f47cd6b12d04fb52bce4920a7d2ed6b03e8545",
+   "H": "0xfeb58b337a1224a5e5c4d24b3da971db92204931e3f4e516011f8392dab38c8275ceb2ee92"
+  },
+  {
+   "id": 66,
+   "name": "lower_F_p01k",
+   "X": "0x37cc0d4671ed3d460cc76817bd5a5610f709fd7256",
+   "Y": "0x70a987c8afbca0aa3a3c1d9abf5b73cc87ea74f25c",
+   "H": "0xfeb91eae7615e110e36200d4977eb23a8118cb7bd792af1a142dd1ded695e1a8156a53ea0b"
+  },
+  {
+   "id": 67,
+   "name": "lower_F_p01m",
+   "X": "0x37ccbd9f4ad7bbe9fcbe535c208d0f296dc698c6ca",
+   "Y": "0x70a9be216765c0f42c59f39331defdf27fc57ec6fb",
+   "H": "0xfeb754f3fa1a4332fc0a3a6026e34761c5319701091a390cd4fff36d1c0ddd4f5396e746c9"
+  },
+  {
+   "id": 68,
+   "name": "lower_F_p00j",
+   "X": "0x3bde9f960c4f0ebdcd278e94308d5501c9d3ae82fd",
+   "Y": "0x72720f630fa4acb3d2b2f421c9984f4b15026aad54",
+   "H": "0xf2d664d660837229e6dfc62bbaf6118eb6bc8683f8ba8f62d92bf79eb1f73cbf24035786f1"
+  },
+  {
+   "id": 69,
+   "name": "lower_F_p00k",
+   "X": "0x3bdef38e85fcf0b10dca3a889781b0135a569171dc",
+   "Y": "0x7271580f2cb46be7e42adbe921d1b5d3e1fe950f55",
+   "H": "0xf2d79381c2e9ee08d66c6cadc6b90406057a5047bd72d65a39ef5c1abc9e6186a2d3eaa0db"
+  },
+  {
+   "id": 70,
+   "name": "lower_F_p00m",
+   "X": "0x3bdec9908c26590e03ab32447660bbe55f090019ac",
+   "Y": "0x7271b3b85188f2c67010235972d495406c3c033531",
+   "H": "0xf2d6fc313cc5ad2cdd58db740b74851aadcc06cc37134885fffbcd6144d3a5473536a9dcd5"
+  }
+ ],
+ "faces": [
+  {
+   "face_id": 0,
+   "vertices": [
+    0,
+    1,
+    8
+   ],
+   "neighbors": [
+    {
+     "edge_id": 0,
+     "face_id": null
+    },
+    {
+     "edge_id": 37,
+     "face_id": 16
+    },
+    {
+     "edge_id": 36,
+     "face_id": 12
+    }
+   ]
+  },
+  {
+   "face_id": 1,
+   "vertices": [
+    1,
+    2,
+    12
+   ],
+   "neighbors": [
+    {
+     "edge_id": 1,
+     "face_id": null
+    },
+    {
+     "edge_id": 85,
+     "face_id": 22
+    },
+    {
+     "edge_id": 84,
+     "face_id": 20
+    }
+   ]
+  },
+  {
+   "face_id": 2,
+   "vertices": [
+    2,
+    0,
+    3
+   ],
+   "neighbors": [
+    {
+     "edge_id": 2,
+     "face_id": null
+    },
+    {
+     "edge_id": 3,
+     "face_id": 4
+    },
+    {
+     "edge_id": 5,
+     "face_id": 17
+    }
+   ]
+  },
+  {
+   "face_id": 3,
+   "vertices": [
+    1,
+    3,
+    5
+   ],
+   "neighbors": [
+    {
+     "edge_id": 4,
+     "face_id": 18
+    },
+    {
+     "edge_id": 10,
+     "face_id": 5
+    },
+    {
+     "edge_id": 9,
+     "face_id": 6
+    }
+   ]
+  },
+  {
+   "face_id": 4,
+   "vertices": [
+    3,
+    0,
+    4
+   ],
+   "neighbors": [
+    {
+     "edge_id": 3,
+     "face_id": 2
+    },
+    {
+     "edge_id": 6,
+     "face_id": 10
+    },
+    {
+     "edge_id": 8,
+     "face_id": 5
+    }
+   ]
+  },
+  {
+   "face_id": 5,
+   "vertices": [
+    3,
+    4,
+    5
+   ],
+   "neighbors": [
+    {
+     "edge_id": 8,
+     "face_id": 4
+    },
+    {
+     "edge_id": 11,
+     "face_id": 44
+    },
+    {
+     "edge_id": 10,
+     "face_id": 3
+    }
+   ]
+  },
+  {
+   "face_id": 6,
+   "vertices": [
+    1,
+    5,
+    6
+   ],
+   "neighbors": [
+    {
+     "edge_id": 9,
+     "face_id": 3
+    },
+    {
+     "edge_id": 14,
+     "face_id": 41
+    },
+    {
+     "edge_id": 13,
+     "face_id": 8
+    }
+   ]
+  },
+  {
+   "face_id": 7,
+   "vertices": [
+    4,
+    6,
+    23
+   ],
+   "neighbors": [
+    {
+     "edge_id": 12,
+     "face_id": 47
+    },
+    {
+     "edge_id": 26,
+     "face_id": 41
+    },
+    {
+     "edge_id": 25,
+     "face_id": 42
+    }
+   ]
+  },
+  {
+   "face_id": 8,
+   "vertices": [
+    1,
+    6,
+    26
+   ],
+   "neighbors": [
+    {
+     "edge_id": 13,
+     "face_id": 6
+    },
+    {
+     "edge_id": 17,
+     "face_id": 47
+    },
+    {
+     "edge_id": 16,
+     "face_id": 48
+    }
+   ]
+  },
+  {
+   "face_id": 9,
+   "vertices": [
+    1,
+    4,
+    7
+   ],
+   "neighbors": [
+    {
+     "edge_id": 7,
+     "face_id": 50
+    },
+    {
+     "edge_id": 35,
+     "face_id": 10
+    },
+    {
+     "edge_id": 34,
+     "face_id": 11
+    }
+   ]
+  },
+  {
+   "face_id": 10,
+   "vertices": [
+    4,
+    0,
+    7
+   ],
+   "neighbors": [
+    {
+     "edge_id": 6,
+     "face_id": 4
+    },
+    {
+     "edge_id": 33,
+     "face_id": 56
+    },
+    {
+     "edge_id": 35,
+     "face_id": 9
+    }
+   ]
+  },
+  {
+   "face_id": 11,
+   "vertices": [
+    1,
+    7,
+    39
+   ],
+   "neighbors": [
+    {
+     "edge_id": 34,
+     "face_id": 9
+    },
+    {
+     "edge_id": 46,
+     "face_id": 76
+    },
+    {
+     "edge_id": 45,
+     "face_id": 74
+    }
+   ]
+  },
+  {
+   "face_id": 12,
+   "vertices": [
+    0,
+    8,
+    9
+   ],
+   "neighbors": [
+    {
+     "edge_id": 36,
+     "face_id": 0
+    },
+    {
+     "edge_id": 62,
+     "face_id": 59
+    },
+    {
+     "edge_id": 61,
+     "face_id": 14
+    }
+   ]
+  },
+  {
+   "face_id": 13,
+   "vertices": [
+    7,
+    9,
+    32
+   ],
+   "neighbors": [
+    {
+     "edge_id": 60,
+     "face_id": 53
+    },
+    {
+     "edge_id": 74,
+     "face_id": 59
+    },
+    {
+     "edge_id": 73,
+     "face_id": 60
+    }
+   ]
+  },
+  {
+   "face_id": 14,
+   "vertices": [
+    0,
+    9,
+    29
+   ],
+   "neighbors": [
+    {
+     "edge_id": 61,
+     "face_id": 12
+    },
+    {
+     "edge_id": 65,
+     "face_id": 53
+    },
+    {
+     "edge_id": 64,
+     "face_id": 54
+    }
+   ]
+  },
+  {
+   "face_id": 15,
+   "vertices": [
+    7,
+    8,
+    36
+   ],
+   "neighbors": [
+    {
+     "edge_id": 38,
+     "face_id": 62
+    },
+    {
+     "edge_id": 55,
+     "face_id": 67
+    },
+    {
+     "edge_id": 54,
+     "face_id": 68
+    }
+   ]
+  },
+  {
+   "face_id": 16,
+   "vertices": [
+    8,
+    1,
+    10
+   ],
+   "neighbors": [
+    {
+     "edge_id": 37,
+     "face_id": 0
+    },
+    {
+     "edge_id": 39,
+     "face_id": 72
+    },
+    {
+     "edge_id": 41,
+     "face_id": 65
+    }
+   ]
+  },
+  {
+   "face_id": 17,
+   "vertices": [
+    2,
+    3,
+    51
+   ],
+   "neighbors": [
+    {
+     "edge_id": 5,
+     "face_id": 2
+    },
+    {
+     "edge_id": 121,
+     "face_id": 100
+    },
+    {
+     "edge_id": 120,
+     "face_id": 98
+    }
+   ]
+  },
+  {
+   "face_id": 18,
+   "vertices": [
+    3,
+    1,
+    11
+   ],
+   "neighbors": [
+    {
+     "edge_id": 4,
+     "face_id": 3
+    },
+    {
+     "edge_id": 81,
+     "face_id": 20
+    },
+    {
+     "edge_id": 83,
+     "face_id": 23
+    }
+   ]
+  },
+  {
+   "face_id": 19,
+   "vertices": [
+    2,
+    11,
+    45
+   ],
+   "neighbors": [
+    {
+     "edge_id": 82,
+     "face_id": 36
+    },
+    {
+     "edge_id": 94,
+     "face_id": 88
+    },
+    {
+     "edge_id": 93,
+     "face_id": 86
+    }
+   ]
+  },
+  {
+   "face_id": 20,
+   "vertices": [
+    11,
+    1,
+    12
+   ],
+   "neighbors": [
+    {
+     "edge_id": 81,
+     "face_id": 18
+    },
+    {
+     "edge_id": 84,
+     "face_id": 1
+    },
+    {
+     "edge_id": 86,
+     "face_id": 21
+    }
+   ]
+  },
+  {
+   "face_id": 21,
+   "vertices": [
+    11,
+    12,
+    42
+   ],
+   "neighbors": [
+    {
+     "edge_id": 86,
+     "face_id": 20
+    },
+    {
+     "edge_id": 103,
+     "face_id": 79
+    },
+    {
+     "edge_id": 102,
+     "face_id": 80
+    }
+   ]
+  },
+  {
+   "face_id": 22,
+   "vertices": [
+    12,
+    2,
+    13
+   ],
+   "neighbors": [
+    {
+     "edge_id": 85,
+     "face_id": 1
+    },
+    {
+     "edge_id": 87,
+     "face_id": 84
+    },
+    {
+     "edge_id": 89,
+     "face_id": 77
+    }
+   ]
+  },
+  {
+   "face_id": 23,
+   "vertices": [
+    3,
+    11,
+    17
+   ],
+   "neighbors": [
+    {
+     "edge_id": 83,
+     "face_id": 18
+    },
+    {
+     "edge_id": 136,
+     "face_id": 32
+    },
+    {
+     "edge_id": 135,
+     "face_id": 30
+    }
+   ]
+  },
+  {
+   "face_id": 24,
+   "vertices": [
+    2,
+    14,
+    19
+   ],
+   "neighbors": [
+    {
+     "edge_id": 108,
+     "face_id": 26
+    },
+    {
+     "edge_id": 161,
+     "face_id": 33
+    },
+    {
+     "edge_id": 160,
+     "face_id": 34
+    }
+   ]
+  },
+  {
+   "face_id": 25,
+   "vertices": [
+    3,
+    14,
+    15
+   ],
+   "neighbors": [
+    {
+     "edge_id": 109,
+     "face_id": 30
+    },
+    {
+     "edge_id": 113,
+     "face_id": 26
+    },
+    {
+     "edge_id": 112,
+     "face_id": 27
+    }
+   ]
+  },
+  {
+   "face_id": 26,
+   "vertices": [
+    14,
+    2,
+    15
+   ],
+   "neighbors": [
+    {
+     "edge_id": 108,
+     "face_id": 24
+    },
+    {
+     "edge_id": 111,
+     "face_id": 28
+    },
+    {
+     "edge_id": 113,
+     "face_id": 25
+    }
+   ]
+  },
+  {
+   "face_id": 27,
+   "vertices": [
+    3,
+    15,
+    48
+   ],
+   "neighbors": [
+    {
+     "edge_id": 112,
+     "face_id": 25
+    },
+    {
+     "edge_id": 130,
+     "face_id": 91
+    },
+    {
+     "edge_id": 129,
+     "face_id": 92
+    }
+   ]
+  },
+  {
+   "face_id": 28,
+   "vertices": [
+    15,
+    2,
+    16
+   ],
+   "neighbors": [
+    {
+     "edge_id": 111,
+     "face_id": 26
+    },
+    {
+     "edge_id": 114,
+     "face_id": 96
+    },
+    {
+     "edge_id": 116,
+     "face_id": 89
+    }
+   ]
+  },
+  {
+   "face_id": 29,
+   "vertices": [
+    11,
+    14,
+    57
+   ],
+   "neighbors": [
+    {
+     "edge_id": 110,
+     "face_id": 33
+    },
+    {
+     "edge_id": 145,
+     "face_id": 112
+    },
+    {
+     "edge_id": 144,
+     "face_id": 110
+    }
+   ]
+  },
+  {
+   "face_id": 30,
+   "vertices": [
+    14,
+    3,
+    17
+   ],
+   "neighbors": [
+    {
+     "edge_id": 109,
+     "face_id": 25
+    },
+    {
+     "edge_id": 135,
+     "face_id": 23
+    },
+    {
+     "edge_id": 137,
+     "face_id": 31
+    }
+   ]
+  },
+  {
+   "face_id": 31,
+   "vertices": [
+    14,
+    17,
+    54
+   ],
+   "neighbors": [
+    {
+     "edge_id": 137,
+     "face_id": 30
+    },
+    {
+     "edge_id": 154,
+     "face_id": 103
+    },
+    {
+     "edge_id": 153,
+     "face_id": 104
+    }
+   ]
+  },
+  {
+   "face_id": 32,
+   "vertices": [
+    17,
+    11,
+    18
+   ],
+   "neighbors": [
+    {
+     "edge_id": 136,
+     "face_id": 23
+    },
+    {
+     "edge_id": 138,
+     "face_id": 108
+    },
+    {
+     "edge_id": 140,
+     "face_id": 101
+    }
+   ]
+  },
+  {
+   "face_id": 33,
+   "vertices": [
+    14,
+    11,
+    19
+   ],
+   "neighbors": [
+    {
+     "edge_id": 110,
+     "face_id": 29
+    },
+    {
+     "edge_id": 159,
+     "face_id": 134
+    },
+    {
+     "edge_id": 161,
+     "face_id": 24
+    }
+   ]
+  },
+  {
+   "face_id": 34,
+   "vertices": [
+    2,
+    19,
+    60
+   ],
+   "neighbors": [
+    {
+     "edge_id": 160,
+     "face_id": 24
+    },
+    {
+     "edge_id": 172,
+     "face_id": 118
+    },
+    {
+     "edge_id": 171,
+     "face_id": 116
+    }
+   ]
+  },
+  {
+   "face_id": 35,
+   "vertices": [
+    11,
+    20,
+    22
+   ],
+   "neighbors": [
+    {
+     "edge_id": 162,
+     "face_id": 36
+    },
+    {
+     "edge_id": 188,
+     "face_id": 125
+    },
+    {
+     "edge_id": 187,
+     "face_id": 40
+    }
+   ]
+  },
+  {
+   "face_id": 36,
+   "vertices": [
+    11,
+    2,
+    20
+   ],
+   "neighbors": [
+    {
+     "edge_id": 82,
+     "face_id": 19
+    },
+    {
+     "edge_id": 163,
+     "face_id": 38
+    },
+    {
+     "edge_id": 162,
+     "face_id": 35
+    }
+   ]
+  },
+  {
+   "face_id": 37,
+   "vertices": [
+    19,
+    20,
+    63
+   ],
+   "neighbors": [
+    {
+     "edge_id": 164,
+     "face_id": 128
+    },
+    {
+     "edge_id": 181,
+     "face_id": 121
+    },
+    {
+     "edge_id": 180,
+     "face_id": 122
+    }
+   ]
+  },
+  {
+   "face_id": 38,
+   "vertices": [
+    20,
+    2,
+    21
+   ],
+   "neighbors": [
+    {
+     "edge_id": 163,
+     "face_id": 36
+    },
+    {
+     "edge_id": 165,
+     "face_id": 114
+    },
+    {
+     "edge_id": 167,
+     "face_id": 119
+    }
+   ]
+  },
+  {
+   "face_id": 39,
+   "vertices": [
+    19,
+    22,
+    65
+   ],
+   "neighbors": [
+    {
+     "edge_id": 186,
+     "face_id": 131
+    },
+    {
+     "edge_id": 200,
+     "face_id": 125
+    },
+    {
+     "edge_id": 199,
+     "face_id": 126
+    }
+   ]
+  },
+  {
+   "face_id": 40,
+   "vertices": [
+    11,
+    22,
+    68
+   ],
+   "neighbors": [
+    {
+     "edge_id": 187,
+     "face_id": 35
+    },
+    {
+     "edge_id": 191,
+     "face_id": 131
+    },
+    {
+     "edge_id": 190,
+     "face_id": 132
+    }
+   ]
+  },
+  {
+   "face_id": 41,
+   "vertices": [
+    6,
+    5,
+    23
+   ],
+   "neighbors": [
+    {
+     "edge_id": 14,
+     "face_id": 6
+    },
+    {
+     "edge_id": 24,
+     "face_id": 43
+    },
+    {
+     "edge_id": 26,
+     "face_id": 7
+    }
+   ]
+  },
+  {
+   "face_id": 42,
+   "vertices": [
+    4,
+    23,
+    25
+   ],
+   "neighbors": [
+    {
+     "edge_id": 25,
+     "face_id": 7
+    },
+    {
+     "edge_id": 31,
+     "face_id": 45
+    },
+    {
+     "edge_id": 30,
+     "face_id": 46
+    }
+   ]
+  },
+  {
+   "face_id": 43,
+   "vertices": [
+    23,
+    5,
+    24
+   ],
+   "neighbors": [
+    {
+     "edge_id": 24,
+     "face_id": 41
+    },
+    {
+     "edge_id": 27,
+     "face_id": 44
+    },
+    {
+     "edge_id": 29,
+     "face_id": 45
+    }
+   ]
+  },
+  {
+   "face_id": 44,
+   "vertices": [
+    5,
+    4,
+    24
+   ],
+   "neighbors": [
+    {
+     "edge_id": 11,
+     "face_id": 5
+    },
+    {
+     "edge_id": 28,
+     "face_id": 46
+    },
+    {
+     "edge_id": 27,
+     "face_id": 43
+    }
+   ]
+  },
+  {
+   "face_id": 45,
+   "vertices": [
+    23,
+    24,
+    25
+   ],
+   "neighbors": [
+    {
+     "edge_id": 29,
+     "face_id": 43
+    },
+    {
+     "edge_id": 32,
+     "face_id": 46
+    },
+    {
+     "edge_id": 31,
+     "face_id": 42
+    }
+   ]
+  },
+  {
+   "face_id": 46,
+   "vertices": [
+    24,
+    4,
+    25
+   ],
+   "neighbors": [
+    {
+     "edge_id": 28,
+     "face_id": 44
+    },
+    {
+     "edge_id": 30,
+     "face_id": 42
+    },
+    {
+     "edge_id": 32,
+     "face_id": 45
+    }
+   ]
+  },
+  {
+   "face_id": 47,
+   "vertices": [
+    6,
+    4,
+    26
+   ],
+   "neighbors": [
+    {
+     "edge_id": 12,
+     "face_id": 7
+    },
+    {
+     "edge_id": 15,
+     "face_id": 52
+    },
+    {
+     "edge_id": 17,
+     "face_id": 8
+    }
+   ]
+  },
+  {
+   "face_id": 48,
+   "vertices": [
+    1,
+    26,
+    27
+   ],
+   "neighbors": [
+    {
+     "edge_id": 16,
+     "face_id": 8
+    },
+    {
+     "edge_id": 20,
+     "face_id": 51
+    },
+    {
+     "edge_id": 19,
+     "face_id": 50
+    }
+   ]
+  },
+  {
+   "face_id": 49,
+   "vertices": [
+    4,
+    27,
+    28
+   ],
+   "neighbors": [
+    {
+     "edge_id": 18,
+     "face_id": 50
+    },
+    {
+     "edge_id": 23,
+     "face_id": 51
+    },
+    {
+     "edge_id": 22,
+     "face_id": 52
+    }
+   ]
+  },
+  {
+   "face_id": 50,
+   "vertices": [
+    4,
+    1,
+    27
+   ],
+   "neighbors": [
+    {
+     "edge_id": 7,
+     "face_id": 9
+    },
+    {
+     "edge_id": 19,
+     "face_id": 48
+    },
+    {
+     "edge_id": 18,
+     "face_id": 49
+    }
+   ]
+  },
+  {
+   "face_id": 51,
+   "vertices": [
+    27,
+    26,
+    28
+   ],
+   "neighbors": [
+    {
+     "edge_id": 20,
+     "face_id": 48
+    },
+    {
+     "edge_id": 21,
+     "face_id": 52
+    },
+    {
+     "edge_id": 23,
+     "face_id": 49
+    }
+   ]
+  },
+  {
+   "face_id": 52,
+   "vertices": [
+    26,
+    4,
+    28
+   ],
+   "neighbors": [
+    {
+     "edge_id": 15,
+     "face_id": 47
+    },
+    {
+     "edge_id": 22,
+     "face_id": 49
+    },
+    {
+     "edge_id": 21,
+     "face_id": 51
+    }
+   ]
+  },
+  {
+   "face_id": 53,
+   "vertices": [
+    9,
+    7,
+    29
+   ],
+   "neighbors": [
+    {
+     "edge_id": 60,
+     "face_id": 13
+    },
+    {
+     "edge_id": 63,
+     "face_id": 58
+    },
+    {
+     "edge_id": 65,
+     "face_id": 14
+    }
+   ]
+  },
+  {
+   "face_id": 54,
+   "vertices": [
+    0,
+    29,
+    30
+   ],
+   "neighbors": [
+    {
+     "edge_id": 64,
+     "face_id": 14
+    },
+    {
+     "edge_id": 68,
+     "face_id": 57
+    },
+    {
+     "edge_id": 67,
+     "face_id": 56
+    }
+   ]
+  },
+  {
+   "face_id": 55,
+   "vertices": [
+    7,
+    30,
+    31
+   ],
+   "neighbors": [
+    {
+     "edge_id": 66,
+     "face_id": 56
+    },
+    {
+     "edge_id": 71,
+     "face_id": 57
+    },
+    {
+     "edge_id": 70,
+     "face_id": 58
+    }
+   ]
+  },
+  {
+   "face_id": 56,
+   "vertices": [
+    7,
+    0,
+    30
+   ],
+   "neighbors": [
+    {
+     "edge_id": 33,
+     "face_id": 10
+    },
+    {
+     "edge_id": 67,
+     "face_id": 54
+    },
+    {
+     "edge_id": 66,
+     "face_id": 55
+    }
+   ]
+  },
+  {
+   "face_id": 57,
+   "vertices": [
+    30,
+    29,
+    31
+   ],
+   "neighbors": [
+    {
+     "edge_id": 68,
+     "face_id": 54
+    },
+    {
+     "edge_id": 69,
+     "face_id": 58
+    },
+    {
+     "edge_id": 71,
+     "face_id": 55
+    }
+   ]
+  },
+  {
+   "face_id": 58,
+   "vertices": [
+    29,
+    7,
+    31
+   ],
+   "neighbors": [
+    {
+     "edge_id": 63,
+     "face_id": 53
+    },
+    {
+     "edge_id": 70,
+     "face_id": 55
+    },
+    {
+     "edge_id": 69,
+     "face_id": 57
+    }
+   ]
+  },
+  {
+   "face_id": 59,
+   "vertices": [
+    9,
+    8,
+    32
+   ],
+   "neighbors": [
+    {
+     "edge_id": 62,
+     "face_id": 12
+    },
+    {
+     "edge_id": 72,
+     "face_id": 61
+    },
+    {
+     "edge_id": 74,
+     "face_id": 13
+    }
+   ]
+  },
+  {
+   "face_id": 60,
+   "vertices": [
+    7,
+    32,
+    34
+   ],
+   "neighbors": [
+    {
+     "edge_id": 73,
+     "face_id": 13
+    },
+    {
+     "edge_id": 79,
+     "face_id": 63
+    },
+    {
+     "edge_id": 78,
+     "face_id": 64
+    }
+   ]
+  },
+  {
+   "face_id": 61,
+   "vertices": [
+    32,
+    8,
+    33
+   ],
+   "neighbors": [
+    {
+     "edge_id": 72,
+     "face_id": 59
+    },
+    {
+     "edge_id": 75,
+     "face_id": 62
+    },
+    {
+     "edge_id": 77,
+     "face_id": 63
+    }
+   ]
+  },
+  {
+   "face_id": 62,
+   "vertices": [
+    8,
+    7,
+    33
+   ],
+   "neighbors": [
+    {
+     "edge_id": 38,
+     "face_id": 15
+    },
+    {
+     "edge_id": 76,
+     "face_id": 64
+    },
+    {
+     "edge_id": 75,
+     "face_id": 61
+    }
+   ]
+  },
+  {
+   "face_id": 63,
+   "vertices": [
+    32,
+    33,
+    34
+   ],
+   "neighbors": [
+    {
+     "edge_id": 77,
+     "face_id": 61
+    },
+    {
+     "edge_id": 80,
+     "face_id": 64
+    },
+    {
+     "edge_id": 79,
+     "face_id": 60
+    }
+   ]
+  },
+  {
+   "face_id": 64,
+   "vertices": [
+    33,
+    7,
+    34
+   ],
+   "neighbors": [
+    {
+     "edge_id": 76,
+     "face_id": 62
+    },
+    {
+     "edge_id": 78,
+     "face_id": 60
+    },
+    {
+     "edge_id": 80,
+     "face_id": 63
+    }
+   ]
+  },
+  {
+   "face_id": 65,
+   "vertices": [
+    8,
+    10,
+    35
+   ],
+   "neighbors": [
+    {
+     "edge_id": 41,
+     "face_id": 16
+    },
+    {
+     "edge_id": 53,
+     "face_id": 66
+    },
+    {
+     "edge_id": 52,
+     "face_id": 67
+    }
+   ]
+  },
+  {
+   "face_id": 66,
+   "vertices": [
+    10,
+    7,
+    35
+   ],
+   "neighbors": [
+    {
+     "edge_id": 40,
+     "face_id": 71
+    },
+    {
+     "edge_id": 51,
+     "face_id": 70
+    },
+    {
+     "edge_id": 53,
+     "face_id": 65
+    }
+   ]
+  },
+  {
+   "face_id": 67,
+   "vertices": [
+    8,
+    35,
+    36
+   ],
+   "neighbors": [
+    {
+     "edge_id": 52,
+     "face_id": 65
+    },
+    {
+     "edge_id": 56,
+     "face_id": 69
+    },
+    {
+     "edge_id": 55,
+     "face_id": 15
+    }
+   ]
+  },
+  {
+   "face_id": 68,
+   "vertices": [
+    7,
+    36,
+    37
+   ],
+   "neighbors": [
+    {
+     "edge_id": 54,
+     "face_id": 15
+    },
+    {
+     "edge_id": 59,
+     "face_id": 69
+    },
+    {
+     "edge_id": 58,
+     "face_id": 70
+    }
+   ]
+  },
+  {
+   "face_id": 69,
+   "vertices": [
+    36,
+    35,
+    37
+   ],
+   "neighbors": [
+    {
+     "edge_id": 56,
+     "face_id": 67
+    },
+    {
+     "edge_id": 57,
+     "face_id": 70
+    },
+    {
+     "edge_id": 59,
+     "face_id": 68
+    }
+   ]
+  },
+  {
+   "face_id": 70,
+   "vertices": [
+    35,
+    7,
+    37
+   ],
+   "neighbors": [
+    {
+     "edge_id": 51,
+     "face_id": 66
+    },
+    {
+     "edge_id": 58,
+     "face_id": 68
+    },
+    {
+     "edge_id": 57,
+     "face_id": 69
+    }
+   ]
+  },
+  {
+   "face_id": 71,
+   "vertices": [
+    7,
+    10,
+    38
+   ],
+   "neighbors": [
+    {
+     "edge_id": 40,
+     "face_id": 66
+    },
+    {
+     "edge_id": 44,
+     "face_id": 72
+    },
+    {
+     "edge_id": 43,
+     "face_id": 73
+    }
+   ]
+  },
+  {
+   "face_id": 72,
+   "vertices": [
+    10,
+    1,
+    38
+   ],
+   "neighbors": [
+    {
+     "edge_id": 39,
+     "face_id": 16
+    },
+    {
+     "edge_id": 42,
+     "face_id": 74
+    },
+    {
+     "edge_id": 44,
+     "face_id": 71
+    }
+   ]
+  },
+  {
+   "face_id": 73,
+   "vertices": [
+    7,
+    38,
+    40
+   ],
+   "neighbors": [
+    {
+     "edge_id": 43,
+     "face_id": 71
+    },
+    {
+     "edge_id": 49,
+     "face_id": 75
+    },
+    {
+     "edge_id": 48,
+     "face_id": 76
+    }
+   ]
+  },
+  {
+   "face_id": 74,
+   "vertices": [
+    38,
+    1,
+    39
+   ],
+   "neighbors": [
+    {
+     "edge_id": 42,
+     "face_id": 72
+    },
+    {
+     "edge_id": 45,
+     "face_id": 11
+    },
+    {
+     "edge_id": 47,
+     "face_id": 75
+    }
+   ]
+  },
+  {
+   "face_id": 75,
+   "vertices": [
+    38,
+    39,
+    40
+   ],
+   "neighbors": [
+    {
+     "edge_id": 47,
+     "face_id": 74
+    },
+    {
+     "edge_id": 50,
+     "face_id": 76
+    },
+    {
+     "edge_id": 49,
+     "face_id": 73
+    }
+   ]
+  },
+  {
+   "face_id": 76,
+   "vertices": [
+    39,
+    7,
+    40
+   ],
+   "neighbors": [
+    {
+     "edge_id": 46,
+     "face_id": 11
+    },
+    {
+     "edge_id": 48,
+     "face_id": 73
+    },
+    {
+     "edge_id": 50,
+     "face_id": 75
+    }
+   ]
+  },
+  {
+   "face_id": 77,
+   "vertices": [
+    12,
+    13,
+    41
+   ],
+   "neighbors": [
+    {
+     "edge_id": 89,
+     "face_id": 22
+    },
+    {
+     "edge_id": 101,
+     "face_id": 78
+    },
+    {
+     "edge_id": 100,
+     "face_id": 79
+    }
+   ]
+  },
+  {
+   "face_id": 78,
+   "vertices": [
+    13,
+    11,
+    41
+   ],
+   "neighbors": [
+    {
+     "edge_id": 88,
+     "face_id": 83
+    },
+    {
+     "edge_id": 99,
+     "face_id": 82
+    },
+    {
+     "edge_id": 101,
+     "face_id": 77
+    }
+   ]
+  },
+  {
+   "face_id": 79,
+   "vertices": [
+    12,
+    41,
+    42
+   ],
+   "neighbors": [
+    {
+     "edge_id": 100,
+     "face_id": 77
+    },
+    {
+     "edge_id": 104,
+     "face_id": 81
+    },
+    {
+     "edge_id": 103,
+     "face_id": 21
+    }
+   ]
+  },
+  {
+   "face_id": 80,
+   "vertices": [
+    11,
+    42,
+    43
+   ],
+   "neighbors": [
+    {
+     "edge_id": 102,
+     "face_id": 21
+    },
+    {
+     "edge_id": 107,
+     "face_id": 81
+    },
+    {
+     "edge_id": 106,
+     "face_id": 82
+    }
+   ]
+  },
+  {
+   "face_id": 81,
+   "vertices": [
+    42,
+    41,
+    43
+   ],
+   "neighbors": [
+    {
+     "edge_id": 104,
+     "face_id": 79
+    },
+    {
+     "edge_id": 105,
+     "face_id": 82
+    },
+    {
+     "edge_id": 107,
+     "face_id": 80
+    }
+   ]
+  },
+  {
+   "face_id": 82,
+   "vertices": [
+    41,
+    11,
+    43
+   ],
+   "neighbors": [
+    {
+     "edge_id": 99,
+     "face_id": 78
+    },
+    {
+     "edge_id": 106,
+     "face_id": 80
+    },
+    {
+     "edge_id": 105,
+     "face_id": 81
+    }
+   ]
+  },
+  {
+   "face_id": 83,
+   "vertices": [
+    11,
+    13,
+    44
+   ],
+   "neighbors": [
+    {
+     "edge_id": 88,
+     "face_id": 78
+    },
+    {
+     "edge_id": 92,
+     "face_id": 84
+    },
+    {
+     "edge_id": 91,
+     "face_id": 85
+    }
+   ]
+  },
+  {
+   "face_id": 84,
+   "vertices": [
+    13,
+    2,
+    44
+   ],
+   "neighbors": [
+    {
+     "edge_id": 87,
+     "face_id": 22
+    },
+    {
+     "edge_id": 90,
+     "face_id": 86
+    },
+    {
+     "edge_id": 92,
+     "face_id": 83
+    }
+   ]
+  },
+  {
+   "face_id": 85,
+   "vertices": [
+    11,
+    44,
+    46
+   ],
+   "neighbors": [
+    {
+     "edge_id": 91,
+     "face_id": 83
+    },
+    {
+     "edge_id": 97,
+     "face_id": 87
+    },
+    {
+     "edge_id": 96,
+     "face_id": 88
+    }
+   ]
+  },
+  {
+   "face_id": 86,
+   "vertices": [
+    44,
+    2,
+    45
+   ],
+   "neighbors": [
+    {
+     "edge_id": 90,
+     "face_id": 84
+    },
+    {
+     "edge_id": 93,
+     "face_id": 19
+    },
+    {
+     "edge_id": 95,
+     "face_id": 87
+    }
+   ]
+  },
+  {
+   "face_id": 87,
+   "vertices": [
+    44,
+    45,
+    46
+   ],
+   "neighbors": [
+    {
+     "edge_id": 95,
+     "face_id": 86
+    },
+    {
+     "edge_id": 98,
+     "face_id": 88
+    },
+    {
+     "edge_id": 97,
+     "face_id": 85
+    }
+   ]
+  },
+  {
+   "face_id": 88,
+   "vertices": [
+    45,
+    11,
+    46
+   ],
+   "neighbors": [
+    {
+     "edge_id": 94,
+     "face_id": 19
+    },
+    {
+     "edge_id": 96,
+     "face_id": 85
+    },
+    {
+     "edge_id": 98,
+     "face_id": 87
+    }
+   ]
+  },
+  {
+   "face_id": 89,
+   "vertices": [
+    15,
+    16,
+    47
+   ],
+   "neighbors": [
+    {
+     "edge_id": 116,
+     "face_id": 28
+    },
+    {
+     "edge_id": 128,
+     "face_id": 90
+    },
+    {
+     "edge_id": 127,
+     "face_id": 91
+    }
+   ]
+  },
+  {
+   "face_id": 90,
+   "vertices": [
+    16,
+    3,
+    47
+   ],
+   "neighbors": [
+    {
+     "edge_id": 115,
+     "face_id": 95
+    },
+    {
+     "edge_id": 126,
+     "face_id": 94
+    },
+    {
+     "edge_id": 128,
+     "face_id": 89
+    }
+   ]
+  },
+  {
+   "face_id": 91,
+   "vertices": [
+    15,
+    47,
+    48
+   ],
+   "neighbors": [
+    {
+     "edge_id": 127,
+     "face_id": 89
+    },
+    {
+     "edge_id": 131,
+     "face_id": 93
+    },
+    {
+     "edge_id": 130,
+     "face_id": 27
+    }
+   ]
+  },
+  {
+   "face_id": 92,
+   "vertices": [
+    3,
+    48,
+    49
+   ],
+   "neighbors": [
+    {
+     "edge_id": 129,
+     "face_id": 27
+    },
+    {
+     "edge_id": 134,
+     "face_id": 93
+    },
+    {
+     "edge_id": 133,
+     "face_id": 94
+    }
+   ]
+  },
+  {
+   "face_id": 93,
+   "vertices": [
+    48,
+    47,
+    49
+   ],
+   "neighbors": [
+    {
+     "edge_id": 131,
+     "face_id": 91
+    },
+    {
+     "edge_id": 132,
+     "face_id": 94
+    },
+    {
+     "edge_id": 134,
+     "face_id": 92
+    }
+   ]
+  },
+  {
+   "face_id": 94,
+   "vertices": [
+    47,
+    3,
+    49
+   ],
+   "neighbors": [
+    {
+     "edge_id": 126,
+     "face_id": 90
+    },
+    {
+     "edge_id": 133,
+     "face_id": 92
+    },
+    {
+     "edge_id": 132,
+     "face_id": 93
+    }
+   ]
+  },
+  {
+   "face_id": 95,
+   "vertices": [
+    3,
+    16,
+    50
+   ],
+   "neighbors": [
+    {
+     "edge_id": 115,
+     "face_id": 90
+    },
+    {
+     "edge_id": 119,
+     "face_id": 96
+    },
+    {
+     "edge_id": 118,
+     "face_id": 97
+    }
+   ]
+  },
+  {
+   "face_id": 96,
+   "vertices": [
+    16,
+    2,
+    50
+   ],
+   "neighbors": [
+    {
+     "edge_id": 114,
+     "face_id": 28
+    },
+    {
+     "edge_id": 117,
+     "face_id": 98
+    },
+    {
+     "edge_id": 119,
+     "face_id": 95
+    }
+   ]
+  },
+  {
+   "face_id": 97,
+   "vertices": [
+    3,
+    50,
+    52
+   ],
+   "neighbors": [
+    {
+     "edge_id": 118,
+     "face_id": 95
+    },
+    {
+     "edge_id": 124,
+     "face_id": 99
+    },
+    {
+     "edge_id": 123,
+     "face_id": 100
+    }
+   ]
+  },
+  {
+   "face_id": 98,
+   "vertices": [
+    50,
+    2,
+    51
+   ],
+   "neighbors": [
+    {
+     "edge_id": 117,
+     "face_id": 96
+    },
+    {
+     "edge_id": 120,
+     "face_id": 17
+    },
+    {
+     "edge_id": 122,
+     "face_id": 99
+    }
+   ]
+  },
+  {
+   "face_id": 99,
+   "vertices": [
+    50,
+    51,
+    52
+   ],
+   "neighbors": [
+    {
+     "edge_id": 122,
+     "face_id": 98
+    },
+    {
+     "edge_id": 125,
+     "face_id": 100
+    },
+    {
+     "edge_id": 124,
+     "face_id": 97
+    }
+   ]
+  },
+  {
+   "face_id": 100,
+   "vertices": [
+    51,
+    3,
+    52
+   ],
+   "neighbors": [
+    {
+     "edge_id": 121,
+     "face_id": 17
+    },
+    {
+     "edge_id": 123,
+     "face_id": 97
+    },
+    {
+     "edge_id": 125,
+     "face_id": 99
+    }
+   ]
+  },
+  {
+   "face_id": 101,
+   "vertices": [
+    17,
+    18,
+    53
+   ],
+   "neighbors": [
+    {
+     "edge_id": 140,
+     "face_id": 32
+    },
+    {
+     "edge_id": 152,
+     "face_id": 102
+    },
+    {
+     "edge_id": 151,
+     "face_id": 103
+    }
+   ]
+  },
+  {
+   "face_id": 102,
+   "vertices": [
+    18,
+    14,
+    53
+   ],
+   "neighbors": [
+    {
+     "edge_id": 139,
+     "face_id": 107
+    },
+    {
+     "edge_id": 150,
+     "face_id": 106
+    },
+    {
+     "edge_id": 152,
+     "face_id": 101
+    }
+   ]
+  },
+  {
+   "face_id": 103,
+   "vertices": [
+    17,
+    53,
+    54
+   ],
+   "neighbors": [
+    {
+     "edge_id": 151,
+     "face_id": 101
+    },
+    {
+     "edge_id": 155,
+     "face_id": 105
+    },
+    {
+     "edge_id": 154,
+     "face_id": 31
+    }
+   ]
+  },
+  {
+   "face_id": 104,
+   "vertices": [
+    14,
+    54,
+    55
+   ],
+   "neighbors": [
+    {
+     "edge_id": 153,
+     "face_id": 31
+    },
+    {
+     "edge_id": 158,
+     "face_id": 105
+    },
+    {
+     "edge_id": 157,
+     "face_id": 106
+    }
+   ]
+  },
+  {
+   "face_id": 105,
+   "vertices": [
+    54,
+    53,
+    55
+   ],
+   "neighbors": [
+    {
+     "edge_id": 155,
+     "face_id": 103
+    },
+    {
+     "edge_id": 156,
+     "face_id": 106
+    },
+    {
+     "edge_id": 158,
+     "face_id": 104
+    }
+   ]
+  },
+  {
+   "face_id": 106,
+   "vertices": [
+    53,
+    14,
+    55
+   ],
+   "neighbors": [
+    {
+     "edge_id": 150,
+     "face_id": 102
+    },
+    {
+     "edge_id": 157,
+     "face_id": 104
+    },
+    {
+     "edge_id": 156,
+     "face_id": 105
+    }
+   ]
+  },
+  {
+   "face_id": 107,
+   "vertices": [
+    14,
+    18,
+    56
+   ],
+   "neighbors": [
+    {
+     "edge_id": 139,
+     "face_id": 102
+    },
+    {
+     "edge_id": 143,
+     "face_id": 108
+    },
+    {
+     "edge_id": 142,
+     "face_id": 109
+    }
+   ]
+  },
+  {
+   "face_id": 108,
+   "vertices": [
+    18,
+    11,
+    56
+   ],
+   "neighbors": [
+    {
+     "edge_id": 138,
+     "face_id": 32
+    },
+    {
+     "edge_id": 141,
+     "face_id": 110
+    },
+    {
+     "edge_id": 143,
+     "face_id": 107
+    }
+   ]
+  },
+  {
+   "face_id": 109,
+   "vertices": [
+    14,
+    56,
+    58
+   ],
+   "neighbors": [
+    {
+     "edge_id": 142,
+     "face_id": 107
+    },
+    {
+     "edge_id": 148,
+     "face_id": 111
+    },
+    {
+     "edge_id": 147,
+     "face_id": 112
+    }
+   ]
+  },
+  {
+   "face_id": 110,
+   "vertices": [
+    56,
+    11,
+    57
+   ],
+   "neighbors": [
+    {
+     "edge_id": 141,
+     "face_id": 108
+    },
+    {
+     "edge_id": 144,
+     "face_id": 29
+    },
+    {
+     "edge_id": 146,
+     "face_id": 111
+    }
+   ]
+  },
+  {
+   "face_id": 111,
+   "vertices": [
+    56,
+    57,
+    58
+   ],
+   "neighbors": [
+    {
+     "edge_id": 146,
+     "face_id": 110
+    },
+    {
+     "edge_id": 149,
+     "face_id": 112
+    },
+    {
+     "edge_id": 148,
+     "face_id": 109
+    }
+   ]
+  },
+  {
+   "face_id": 112,
+   "vertices": [
+    57,
+    14,
+    58
+   ],
+   "neighbors": [
+    {
+     "edge_id": 145,
+     "face_id": 29
+    },
+    {
+     "edge_id": 147,
+     "face_id": 109
+    },
+    {
+     "edge_id": 149,
+     "face_id": 111
+    }
+   ]
+  },
+  {
+   "face_id": 113,
+   "vertices": [
+    19,
+    21,
+    59
+   ],
+   "neighbors": [
+    {
+     "edge_id": 166,
+     "face_id": 120
+    },
+    {
+     "edge_id": 170,
+     "face_id": 114
+    },
+    {
+     "edge_id": 169,
+     "face_id": 115
+    }
+   ]
+  },
+  {
+   "face_id": 114,
+   "vertices": [
+    21,
+    2,
+    59
+   ],
+   "neighbors": [
+    {
+     "edge_id": 165,
+     "face_id": 38
+    },
+    {
+     "edge_id": 168,
+     "face_id": 116
+    },
+    {
+     "edge_id": 170,
+     "face_id": 113
+    }
+   ]
+  },
+  {
+   "face_id": 115,
+   "vertices": [
+    19,
+    59,
+    61
+   ],
+   "neighbors": [
+    {
+     "edge_id": 169,
+     "face_id": 113
+    },
+    {
+     "edge_id": 175,
+     "face_id": 117
+    },
+    {
+     "edge_id": 174,
+     "face_id": 118
+    }
+   ]
+  },
+  {
+   "face_id": 116,
+   "vertices": [
+    59,
+    2,
+    60
+   ],
+   "neighbors": [
+    {
+     "edge_id": 168,
+     "face_id": 114
+    },
+    {
+     "edge_id": 171,
+     "face_id": 34
+    },
+    {
+     "edge_id": 173,
+     "face_id": 117
+    }
+   ]
+  },
+  {
+   "face_id": 117,
+   "vertices": [
+    59,
+    60,
+    61
+   ],
+   "neighbors": [
+    {
+     "edge_id": 173,
+     "face_id": 116
+    },
+    {
+     "edge_id": 176,
+     "face_id": 118
+    },
+    {
+     "edge_id": 175,
+     "face_id": 115
+    }
+   ]
+  },
+  {
+   "face_id": 118,
+   "vertices": [
+    60,
+    19,
+    61
+   ],
+   "neighbors": [
+    {
+     "edge_id": 172,
+     "face_id": 34
+    },
+    {
+     "edge_id": 174,
+     "face_id": 115
+    },
+    {
+     "edge_id": 176,
+     "face_id": 117
+    }
+   ]
+  },
+  {
+   "face_id": 119,
+   "vertices": [
+    20,
+    21,
+    62
+   ],
+   "neighbors": [
+    {
+     "edge_id": 167,
+     "face_id": 38
+    },
+    {
+     "edge_id": 179,
+     "face_id": 120
+    },
+    {
+     "edge_id": 178,
+     "face_id": 121
+    }
+   ]
+  },
+  {
+   "face_id": 120,
+   "vertices": [
+    21,
+    19,
+    62
+   ],
+   "neighbors": [
+    {
+     "edge_id": 166,
+     "face_id": 113
+    },
+    {
+     "edge_id": 177,
+     "face_id": 124
+    },
+    {
+     "edge_id": 179,
+     "face_id": 119
+    }
+   ]
+  },
+  {
+   "face_id": 121,
+   "vertices": [
+    20,
+    62,
+    63
+   ],
+   "neighbors": [
+    {
+     "edge_id": 178,
+     "face_id": 119
+    },
+    {
+     "edge_id": 182,
+     "face_id": 123
+    },
+    {
+     "edge_id": 181,
+     "face_id": 37
+    }
+   ]
+  },
+  {
+   "face_id": 122,
+   "vertices": [
+    19,
+    63,
+    64
+   ],
+   "neighbors": [
+    {
+     "edge_id": 180,
+     "face_id": 37
+    },
+    {
+     "edge_id": 185,
+     "face_id": 123
+    },
+    {
+     "edge_id": 184,
+     "face_id": 124
+    }
+   ]
+  },
+  {
+   "face_id": 123,
+   "vertices": [
+    63,
+    62,
+    64
+   ],
+   "neighbors": [
+    {
+     "edge_id": 182,
+     "face_id": 121
+    },
+    {
+     "edge_id": 183,
+     "face_id": 124
+    },
+    {
+     "edge_id": 185,
+     "face_id": 122
+    }
+   ]
+  },
+  {
+   "face_id": 124,
+   "vertices": [
+    62,
+    19,
+    64
+   ],
+   "neighbors": [
+    {
+     "edge_id": 177,
+     "face_id": 120
+    },
+    {
+     "edge_id": 184,
+     "face_id": 122
+    },
+    {
+     "edge_id": 183,
+     "face_id": 123
+    }
+   ]
+  },
+  {
+   "face_id": 125,
+   "vertices": [
+    22,
+    20,
+    65
+   ],
+   "neighbors": [
+    {
+     "edge_id": 188,
+     "face_id": 35
+    },
+    {
+     "edge_id": 198,
+     "face_id": 127
+    },
+    {
+     "edge_id": 200,
+     "face_id": 39
+    }
+   ]
+  },
+  {
+   "face_id": 126,
+   "vertices": [
+    19,
+    65,
+    67
+   ],
+   "neighbors": [
+    {
+     "edge_id": 199,
+     "face_id": 39
+    },
+    {
+     "edge_id": 205,
+     "face_id": 129
+    },
+    {
+     "edge_id": 204,
+     "face_id": 130
+    }
+   ]
+  },
+  {
+   "face_id": 127,
+   "vertices": [
+    65,
+    20,
+    66
+   ],
+   "neighbors": [
+    {
+     "edge_id": 198,
+     "face_id": 125
+    },
+    {
+     "edge_id": 201,
+     "face_id": 128
+    },
+    {
+     "edge_id": 203,
+     "face_id": 129
+    }
+   ]
+  },
+  {
+   "face_id": 128,
+   "vertices": [
+    20,
+    19,
+    66
+   ],
+   "neighbors": [
+    {
+     "edge_id": 164,
+     "face_id": 37
+    },
+    {
+     "edge_id": 202,
+     "face_id": 130
+    },
+    {
+     "edge_id": 201,
+     "face_id": 127
+    }
+   ]
+  },
+  {
+   "face_id": 129,
+   "vertices": [
+    65,
+    66,
+    67
+   ],
+   "neighbors": [
+    {
+     "edge_id": 203,
+     "face_id": 127
+    },
+    {
+     "edge_id": 206,
+     "face_id": 130
+    },
+    {
+     "edge_id": 205,
+     "face_id": 126
+    }
+   ]
+  },
+  {
+   "face_id": 130,
+   "vertices": [
+    66,
+    19,
+    67
+   ],
+   "neighbors": [
+    {
+     "edge_id": 202,
+     "face_id": 128
+    },
+    {
+     "edge_id": 204,
+     "face_id": 126
+    },
+    {
+     "edge_id": 206,
+     "face_id": 129
+    }
+   ]
+  },
+  {
+   "face_id": 131,
+   "vertices": [
+    22,
+    19,
+    68
+   ],
+   "neighbors": [
+    {
+     "edge_id": 186,
+     "face_id": 39
+    },
+    {
+     "edge_id": 189,
+     "face_id": 136
+    },
+    {
+     "edge_id": 191,
+     "face_id": 40
+    }
+   ]
+  },
+  {
+   "face_id": 132,
+   "vertices": [
+    11,
+    68,
+    69
+   ],
+   "neighbors": [
+    {
+     "edge_id": 190,
+     "face_id": 40
+    },
+    {
+     "edge_id": 194,
+     "face_id": 135
+    },
+    {
+     "edge_id": 193,
+     "face_id": 134
+    }
+   ]
+  },
+  {
+   "face_id": 133,
+   "vertices": [
+    19,
+    69,
+    70
+   ],
+   "neighbors": [
+    {
+     "edge_id": 192,
+     "face_id": 134
+    },
+    {
+     "edge_id": 197,
+     "face_id": 135
+    },
+    {
+     "edge_id": 196,
+     "face_id": 136
+    }
+   ]
+  },
+  {
+   "face_id": 134,
+   "vertices": [
+    19,
+    11,
+    69
+   ],
+   "neighbors": [
+    {
+     "edge_id": 159,
+     "face_id": 33
+    },
+    {
+     "edge_id": 193,
+     "face_id": 132
+    },
+    {
+     "edge_id": 192,
+     "face_id": 133
+    }
+   ]
+  },
+  {
+   "face_id": 135,
+   "vertices": [
+    69,
+    68,
+    70
+   ],
+   "neighbors": [
+    {
+     "edge_id": 194,
+     "face_id": 132
+    },
+    {
+     "edge_id": 195,
+     "face_id": 136
+    },
+    {
+     "edge_id": 197,
+     "face_id": 133
+    }
+   ]
+  },
+  {
+   "face_id": 136,
+   "vertices": [
+    68,
+    19,
+    70
+   ],
+   "neighbors": [
+    {
+     "edge_id": 189,
+     "face_id": 131
+    },
+    {
+     "edge_id": 196,
+     "face_id": 133
+    },
+    {
+     "edge_id": 195,
+     "face_id": 135
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": 0,
+   "vertices": [
+    0,
+    1
+   ],
+   "faces": [
+    0
+   ],
+   "rim": true
+  },
+  {
+   "edge_id": 1,
+   "vertices": [
+    1,
+    2
+   ],
+   "faces": [
+    1
+   ],
+   "rim": true
+  },
+  {
+   "edge_id": 2,
+   "vertices": [
+    0,
+    2
+   ],
+   "faces": [
+    2
+   ],
+   "rim": true
+  },
+  {
+   "edge_id": 3,
+   "vertices": [
+    0,
+    3
+   ],
+   "faces": [
+    2,
+    4
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 4,
+   "vertices": [
+    1,
+    3
+   ],
+   "faces": [
+    3,
+    18
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 5,
+   "vertices": [
+    2,
+    3
+   ],
+   "faces": [
+    2,
+    17
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 6,
+   "vertices": [
+    0,
+    4
+   ],
+   "faces": [
+    4,
+    10
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 7,
+   "vertices": [
+    1,
+    4
+   ],
+   "faces": [
+    9,
+    50
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 8,
+   "vertices": [
+    3,
+    4
+   ],
+   "faces": [
+    4,
+    5
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 9,
+   "vertices": [
+    1,
+    5
+   ],
+   "faces": [
+    3,
+    6
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 10,
+   "vertices": [
+    3,
+    5
+   ],
+   "faces": [
+    3,
+    5
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 11,
+   "vertices": [
+    4,
+    5
+   ],
+   "faces": [
+    5,
+    44
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 12,
+   "vertices": [
+    4,
+    6
+   ],
+   "faces": [
+    7,
+    47
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 13,
+   "vertices": [
+    1,
+    6
+   ],
+   "faces": [
+    6,
+    8
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 14,
+   "vertices": [
+    5,
+    6
+   ],
+   "faces": [
+    6,
+    41
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 15,
+   "vertices": [
+    4,
+    26
+   ],
+   "faces": [
+    47,
+    52
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 16,
+   "vertices": [
+    1,
+    26
+   ],
+   "faces": [
+    8,
+    48
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 17,
+   "vertices": [
+    6,
+    26
+   ],
+   "faces": [
+    8,
+    47
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 18,
+   "vertices": [
+    4,
+    27
+   ],
+   "faces": [
+    49,
+    50
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 19,
+   "vertices": [
+    1,
+    27
+   ],
+   "faces": [
+    48,
+    50
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 20,
+   "vertices": [
+    26,
+    27
+   ],
+   "faces": [
+    48,
+    51
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 21,
+   "vertices": [
+    26,
+    28
+   ],
+   "faces": [
+    51,
+    52
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 22,
+   "vertices": [
+    4,
+    28
+   ],
+   "faces": [
+    49,
+    52
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 23,
+   "vertices": [
+    27,
+    28
+   ],
+   "faces": [
+    49,
+    51
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 24,
+   "vertices": [
+    5,
+    23
+   ],
+   "faces": [
+    41,
+    43
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 25,
+   "vertices": [
+    4,
+    23
+   ],
+   "faces": [
+    7,
+    42
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 26,
+   "vertices": [
+    6,
+    23
+   ],
+   "faces": [
+    7,
+    41
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 27,
+   "vertices": [
+    5,
+    24
+   ],
+   "faces": [
+    43,
+    44
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 28,
+   "vertices": [
+    4,
+    24
+   ],
+   "faces": [
+    44,
+    46
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 29,
+   "vertices": [
+    23,
+    24
+   ],
+   "faces": [
+    43,
+    45
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 30,
+   "vertices": [
+    4,
+    25
+   ],
+   "faces": [
+    42,
+    46
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 31,
+   "vertices": [
+    23,
+    25
+   ],
+   "faces": [
+    42,
+    45
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 32,
+   "vertices": [
+    24,
+    25
+   ],
+   "faces": [
+    45,
+    46
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 33,
+   "vertices": [
+    0,
+    7
+   ],
+   "faces": [
+    10,
+    56
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 34,
+   "vertices": [
+    1,
+    7
+   ],
+   "faces": [
+    9,
+    11
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 35,
+   "vertices": [
+    4,
+    7
+   ],
+   "faces": [
+    9,
+    10
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 36,
+   "vertices": [
+    0,
+    8
+   ],
+   "faces": [
+    0,
+    12
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 37,
+   "vertices": [
+    1,
+    8
+   ],
+   "faces": [
+    0,
+    16
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 38,
+   "vertices": [
+    7,
+    8
+   ],
+   "faces": [
+    15,
+    62
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 39,
+   "vertices": [
+    1,
+    10
+   ],
+   "faces": [
+    16,
+    72
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 40,
+   "vertices": [
+    7,
+    10
+   ],
+   "faces": [
+    66,
+    71
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 41,
+   "vertices": [
+    8,
+    10
+   ],
+   "faces": [
+    16,
+    65
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 42,
+   "vertices": [
+    1,
+    38
+   ],
+   "faces": [
+    72,
+    74
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 43,
+   "vertices": [
+    7,
+    38
+   ],
+   "faces": [
+    71,
+    73
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 44,
+   "vertices": [
+    10,
+    38
+   ],
+   "faces": [
+    71,
+    72
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 45,
+   "vertices": [
+    1,
+    39
+   ],
+   "faces": [
+    11,
+    74
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 46,
+   "vertices": [
+    7,
+    39
+   ],
+   "faces": [
+    11,
+    76
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 47,
+   "vertices": [
+    38,
+    39
+   ],
+   "faces": [
+    74,
+    75
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 48,
+   "vertices": [
+    7,
+    40
+   ],
+   "faces": [
+    73,
+    76
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 49,
+   "vertices": [
+    38,
+    40
+   ],
+   "faces": [
+    73,
+    75
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 50,
+   "vertices": [
+    39,
+    40
+   ],
+   "faces": [
+    75,
+    76
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 51,
+   "vertices": [
+    7,
+    35
+   ],
+   "faces": [
+    66,
+    70
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 52,
+   "vertices": [
+    8,
+    35
+   ],
+   "faces": [
+    65,
+    67
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 53,
+   "vertices": [
+    10,
+    35
+   ],
+   "faces": [
+    65,
+    66
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 54,
+   "vertices": [
+    7,
+    36
+   ],
+   "faces": [
+    15,
+    68
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 55,
+   "vertices": [
+    8,
+    36
+   ],
+   "faces": [
+    15,
+    67
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 56,
+   "vertices": [
+    35,
+    36
+   ],
+   "faces": [
+    67,
+    69
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 57,
+   "vertices": [
+    35,
+    37
+   ],
+   "faces": [
+    69,
+    70
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 58,
+   "vertices": [
+    7,
+    37
+   ],
+   "faces": [
+    68,
+    70
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 59,
+   "vertices": [
+    36,
+    37
+   ],
+   "faces": [
+    68,
+    69
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 60,
+   "vertices": [
+    7,
+    9
+   ],
+   "faces": [
+    13,
+    53
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 61,
+   "vertices": [
+    0,
+    9
+   ],
+   "faces": [
+    12,
+    14
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 62,
+   "vertices": [
+    8,
+    9
+   ],
+   "faces": [
+    12,
+    59
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 63,
+   "vertices": [
+    7,
+    29
+   ],
+   "faces": [
+    53,
+    58
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 64,
+   "vertices": [
+    0,
+    29
+   ],
+   "faces": [
+    14,
+    54
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 65,
+   "vertices": [
+    9,
+    29
+   ],
+   "faces": [
+    14,
+    53
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 66,
+   "vertices": [
+    7,
+    30
+   ],
+   "faces": [
+    55,
+    56
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 67,
+   "vertices": [
+    0,
+    30
+   ],
+   "faces": [
+    54,
+    56
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 68,
+   "vertices": [
+    29,
+    30
+   ],
+   "faces": [
+    54,
+    57
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 69,
+   "vertices": [
+    29,
+    31
+   ],
+   "faces": [
+    57,
+    58
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 70,
+   "vertices": [
+    7,
+    31
+   ],
+   "faces": [
+    55,
+    58
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 71,
+   "vertices": [
+    30,
+    31
+   ],
+   "faces": [
+    55,
+    57
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 72,
+   "vertices": [
+    8,
+    32
+   ],
+   "faces": [
+    59,
+    61
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 73,
+   "vertices": [
+    7,
+    32
+   ],
+   "faces": [
+    13,
+    60
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 74,
+   "vertices": [
+    9,
+    32
+   ],
+   "faces": [
+    13,
+    59
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 75,
+   "vertices": [
+    8,
+    33
+   ],
+   "faces": [
+    61,
+    62
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 76,
+   "vertices": [
+    7,
+    33
+   ],
+   "faces": [
+    62,
+    64
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 77,
+   "vertices": [
+    32,
+    33
+   ],
+   "faces": [
+    61,
+    63
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 78,
+   "vertices": [
+    7,
+    34
+   ],
+   "faces": [
+    60,
+    64
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 79,
+   "vertices": [
+    32,
+    34
+   ],
+   "faces": [
+    60,
+    63
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 80,
+   "vertices": [
+    33,
+    34
+   ],
+   "faces": [
+    63,
+    64
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 81,
+   "vertices": [
+    1,
+    11
+   ],
+   "faces": [
+    18,
+    20
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 82,
+   "vertices": [
+    2,
+    11
+   ],
+   "faces": [
+    19,
+    36
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 83,
+   "vertices": [
+    3,
+    11
+   ],
+   "faces": [
+    18,
+    23
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 84,
+   "vertices": [
+    1,
+    12
+   ],
+   "faces": [
+    1,
+    20
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 85,
+   "vertices": [
+    2,
+    12
+   ],
+   "faces": [
+    1,
+    22
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 86,
+   "vertices": [
+    11,
+    12
+   ],
+   "faces": [
+    20,
+    21
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 87,
+   "vertices": [
+    2,
+    13
+   ],
+   "faces": [
+    22,
+    84
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 88,
+   "vertices": [
+    11,
+    13
+   ],
+   "faces": [
+    78,
+    83
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 89,
+   "vertices": [
+    12,
+    13
+   ],
+   "faces": [
+    22,
+    77
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 90,
+   "vertices": [
+    2,
+    44
+   ],
+   "faces": [
+    84,
+    86
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 91,
+   "vertices": [
+    11,
+    44
+   ],
+   "faces": [
+    83,
+    85
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 92,
+   "vertices": [
+    13,
+    44
+   ],
+   "faces": [
+    83,
+    84
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 93,
+   "vertices": [
+    2,
+    45
+   ],
+   "faces": [
+    19,
+    86
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 94,
+   "vertices": [
+    11,
+    45
+   ],
+   "faces": [
+    19,
+    88
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 95,
+   "vertices": [
+    44,
+    45
+   ],
+   "faces": [
+    86,
+    87
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 96,
+   "vertices": [
+    11,
+    46
+   ],
+   "faces": [
+    85,
+    88
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 97,
+   "vertices": [
+    44,
+    46
+   ],
+   "faces": [
+    85,
+    87
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 98,
+   "vertices": [
+    45,
+    46
+   ],
+   "faces": [
+    87,
+    88
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 99,
+   "vertices": [
+    11,
+    41
+   ],
+   "faces": [
+    78,
+    82
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 100,
+   "vertices": [
+    12,
+    41
+   ],
+   "faces": [
+    77,
+    79
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 101,
+   "vertices": [
+    13,
+    41
+   ],
+   "faces": [
+    77,
+    78
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 102,
+   "vertices": [
+    11,
+    42
+   ],
+   "faces": [
+    21,
+    80
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 103,
+   "vertices": [
+    12,
+    42
+   ],
+   "faces": [
+    21,
+    79
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 104,
+   "vertices": [
+    41,
+    42
+   ],
+   "faces": [
+    79,
+    81
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 105,
+   "vertices": [
+    41,
+    43
+   ],
+   "faces": [
+    81,
+    82
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 106,
+   "vertices": [
+    11,
+    43
+   ],
+   "faces": [
+    80,
+    82
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 107,
+   "vertices": [
+    42,
+    43
+   ],
+   "faces": [
+    80,
+    81
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 108,
+   "vertices": [
+    2,
+    14
+   ],
+   "faces": [
+    24,
+    26
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 109,
+   "vertices": [
+    3,
+    14
+   ],
+   "faces": [
+    25,
+    30
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 110,
+   "vertices": [
+    11,
+    14
+   ],
+   "faces": [
+    29,
+    33
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 111,
+   "vertices": [
+    2,
+    15
+   ],
+   "faces": [
+    26,
+    28
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 112,
+   "vertices": [
+    3,
+    15
+   ],
+   "faces": [
+    25,
+    27
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 113,
+   "vertices": [
+    14,
+    15
+   ],
+   "faces": [
+    25,
+    26
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 114,
+   "vertices": [
+    2,
+    16
+   ],
+   "faces": [
+    28,
+    96
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 115,
+   "vertices": [
+    3,
+    16
+   ],
+   "faces": [
+    90,
+    95
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 116,
+   "vertices": [
+    15,
+    16
+   ],
+   "faces": [
+    28,
+    89
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 117,
+   "vertices": [
+    2,
+    50
+   ],
+   "faces": [
+    96,
+    98
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 118,
+   "vertices": [
+    3,
+    50
+   ],
+   "faces": [
+    95,
+    97
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 119,
+   "vertices": [
+    16,
+    50
+   ],
+   "faces": [
+    95,
+    96
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 120,
+   "vertices": [
+    2,
+    51
+   ],
+   "faces": [
+    17,
+    98
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 121,
+   "vertices": [
+    3,
+    51
+   ],
+   "faces": [
+    17,
+    100
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 122,
+   "vertices": [
+    50,
+    51
+   ],
+   "faces": [
+    98,
+    99
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 123,
+   "vertices": [
+    3,
+    52
+   ],
+   "faces": [
+    97,
+    100
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 124,
+   "vertices": [
+    50,
+    52
+   ],
+   "faces": [
+    97,
+    99
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 125,
+   "vertices": [
+    51,
+    52
+   ],
+   "faces": [
+    99,
+    100
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 126,
+   "vertices": [
+    3,
+    47
+   ],
+   "faces": [
+    90,
+    94
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 127,
+   "vertices": [
+    15,
+    47
+   ],
+   "faces": [
+    89,
+    91
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 128,
+   "vertices": [
+    16,
+    47
+   ],
+   "faces": [
+    89,
+    90
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 129,
+   "vertices": [
+    3,
+    48
+   ],
+   "faces": [
+    27,
+    92
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 130,
+   "vertices": [
+    15,
+    48
+   ],
+   "faces": [
+    27,
+    91
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 131,
+   "vertices": [
+    47,
+    48
+   ],
+   "faces": [
+    91,
+    93
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 132,
+   "vertices": [
+    47,
+    49
+   ],
+   "faces": [
+    93,
+    94
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 133,
+   "vertices": [
+    3,
+    49
+   ],
+   "faces": [
+    92,
+    94
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 134,
+   "vertices": [
+    48,
+    49
+   ],
+   "faces": [
+    92,
+    93
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 135,
+   "vertices": [
+    3,
+    17
+   ],
+   "faces": [
+    23,
+    30
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 136,
+   "vertices": [
+    11,
+    17
+   ],
+   "faces": [
+    23,
+    32
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 137,
+   "vertices": [
+    14,
+    17
+   ],
+   "faces": [
+    30,
+    31
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 138,
+   "vertices": [
+    11,
+    18
+   ],
+   "faces": [
+    32,
+    108
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 139,
+   "vertices": [
+    14,
+    18
+   ],
+   "faces": [
+    102,
+    107
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 140,
+   "vertices": [
+    17,
+    18
+   ],
+   "faces": [
+    32,
+    101
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 141,
+   "vertices": [
+    11,
+    56
+   ],
+   "faces": [
+    108,
+    110
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 142,
+   "vertices": [
+    14,
+    56
+   ],
+   "faces": [
+    107,
+    109
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 143,
+   "vertices": [
+    18,
+    56
+   ],
+   "faces": [
+    107,
+    108
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 144,
+   "vertices": [
+    11,
+    57
+   ],
+   "faces": [
+    29,
+    110
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 145,
+   "vertices": [
+    14,
+    57
+   ],
+   "faces": [
+    29,
+    112
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 146,
+   "vertices": [
+    56,
+    57
+   ],
+   "faces": [
+    110,
+    111
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 147,
+   "vertices": [
+    14,
+    58
+   ],
+   "faces": [
+    109,
+    112
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 148,
+   "vertices": [
+    56,
+    58
+   ],
+   "faces": [
+    109,
+    111
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 149,
+   "vertices": [
+    57,
+    58
+   ],
+   "faces": [
+    111,
+    112
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 150,
+   "vertices": [
+    14,
+    53
+   ],
+   "faces": [
+    102,
+    106
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 151,
+   "vertices": [
+    17,
+    53
+   ],
+   "faces": [
+    101,
+    103
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 152,
+   "vertices": [
+    18,
+    53
+   ],
+   "faces": [
+    101,
+    102
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 153,
+   "vertices": [
+    14,
+    54
+   ],
+   "faces": [
+    31,
+    104
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 154,
+   "vertices": [
+    17,
+    54
+   ],
+   "faces": [
+    31,
+    103
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 155,
+   "vertices": [
+    53,
+    54
+   ],
+   "faces": [
+    103,
+    105
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 156,
+   "vertices": [
+    53,
+    55
+   ],
+   "faces": [
+    105,
+    106
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 157,
+   "vertices": [
+    14,
+    55
+   ],
+   "faces": [
+    104,
+    106
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 158,
+   "vertices": [
+    54,
+    55
+   ],
+   "faces": [
+    104,
+    105
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 159,
+   "vertices": [
+    11,
+    19
+   ],
+   "faces": [
+    33,
+    134
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 160,
+   "vertices": [
+    2,
+    19
+   ],
+   "faces": [
+    24,
+    34
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 161,
+   "vertices": [
+    14,
+    19
+   ],
+   "faces": [
+    24,
+    33
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 162,
+   "vertices": [
+    11,
+    20
+   ],
+   "faces": [
+    35,
+    36
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 163,
+   "vertices": [
+    2,
+    20
+   ],
+   "faces": [
+    36,
+    38
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 164,
+   "vertices": [
+    19,
+    20
+   ],
+   "faces": [
+    37,
+    128
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 165,
+   "vertices": [
+    2,
+    21
+   ],
+   "faces": [
+    38,
+    114
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 166,
+   "vertices": [
+    19,
+    21
+   ],
+   "faces": [
+    113,
+    120
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 167,
+   "vertices": [
+    20,
+    21
+   ],
+   "faces": [
+    38,
+    119
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 168,
+   "vertices": [
+    2,
+    59
+   ],
+   "faces": [
+    114,
+    116
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 169,
+   "vertices": [
+    19,
+    59
+   ],
+   "faces": [
+    113,
+    115
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 170,
+   "vertices": [
+    21,
+    59
+   ],
+   "faces": [
+    113,
+    114
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 171,
+   "vertices": [
+    2,
+    60
+   ],
+   "faces": [
+    34,
+    116
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 172,
+   "vertices": [
+    19,
+    60
+   ],
+   "faces": [
+    34,
+    118
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 173,
+   "vertices": [
+    59,
+    60
+   ],
+   "faces": [
+    116,
+    117
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 174,
+   "vertices": [
+    19,
+    61
+   ],
+   "faces": [
+    115,
+    118
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 175,
+   "vertices": [
+    59,
+    61
+   ],
+   "faces": [
+    115,
+    117
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 176,
+   "vertices": [
+    60,
+    61
+   ],
+   "faces": [
+    117,
+    118
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 177,
+   "vertices": [
+    19,
+    62
+   ],
+   "faces": [
+    120,
+    124
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 178,
+   "vertices": [
+    20,
+    62
+   ],
+   "faces": [
+    119,
+    121
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 179,
+   "vertices": [
+    21,
+    62
+   ],
+   "faces": [
+    119,
+    120
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 180,
+   "vertices": [
+    19,
+    63
+   ],
+   "faces": [
+    37,
+    122
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 181,
+   "vertices": [
+    20,
+    63
+   ],
+   "faces": [
+    37,
+    121
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 182,
+   "vertices": [
+    62,
+    63
+   ],
+   "faces": [
+    121,
+    123
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 183,
+   "vertices": [
+    62,
+    64
+   ],
+   "faces": [
+    123,
+    124
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 184,
+   "vertices": [
+    19,
+    64
+   ],
+   "faces": [
+    122,
+    124
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 185,
+   "vertices": [
+    63,
+    64
+   ],
+   "faces": [
+    122,
+    123
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 186,
+   "vertices": [
+    19,
+    22
+   ],
+   "faces": [
+    39,
+    131
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 187,
+   "vertices": [
+    11,
+    22
+   ],
+   "faces": [
+    35,
+    40
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 188,
+   "vertices": [
+    20,
+    22
+   ],
+   "faces": [
+    35,
+    125
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 189,
+   "vertices": [
+    19,
+    68
+   ],
+   "faces": [
+    131,
+    136
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 190,
+   "vertices": [
+    11,
+    68
+   ],
+   "faces": [
+    40,
+    132
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 191,
+   "vertices": [
+    22,
+    68
+   ],
+   "faces": [
+    40,
+    131
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 192,
+   "vertices": [
+    19,
+    69
+   ],
+   "faces": [
+    133,
+    134
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 193,
+   "vertices": [
+    11,
+    69
+   ],
+   "faces": [
+    132,
+    134
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 194,
+   "vertices": [
+    68,
+    69
+   ],
+   "faces": [
+    132,
+    135
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 195,
+   "vertices": [
+    68,
+    70
+   ],
+   "faces": [
+    135,
+    136
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 196,
+   "vertices": [
+    19,
+    70
+   ],
+   "faces": [
+    133,
+    136
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 197,
+   "vertices": [
+    69,
+    70
+   ],
+   "faces": [
+    133,
+    135
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 198,
+   "vertices": [
+    20,
+    65
+   ],
+   "faces": [
+    125,
+    127
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 199,
+   "vertices": [
+    19,
+    65
+   ],
+   "faces": [
+    39,
+    126
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 200,
+   "vertices": [
+    22,
+    65
+   ],
+   "faces": [
+    39,
+    125
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 201,
+   "vertices": [
+    20,
+    66
+   ],
+   "faces": [
+    127,
+    128
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 202,
+   "vertices": [
+    19,
+    66
+   ],
+   "faces": [
+    128,
+    130
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 203,
+   "vertices": [
+    65,
+    66
+   ],
+   "faces": [
+    127,
+    129
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 204,
+   "vertices": [
+    19,
+    67
+   ],
+   "faces": [
+    126,
+    130
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 205,
+   "vertices": [
+    65,
+    67
+   ],
+   "faces": [
+    126,
+    129
+   ],
+   "rim": false
+  },
+  {
+   "edge_id": 206,
+   "vertices": [
+    66,
+    67
+   ],
+   "faces": [
+    129,
+    130
+   ],
+   "rim": false
+  }
+ ]
+}

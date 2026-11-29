@@ -1,0 +1,28 @@
+{
+ "what": "survivor_loop on the rounded cap and on cell 1 of the solid, started with no clauses (real unfoldings, no first-order model); stopped by hand, not converged",
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "batch": 8,
+ "per_sample": 2,
+ "command": "cpp/survivor_loop/build/survivor_loop --mesh <dir>/mesh.txt --grh <dir>/polyhedron.grh --edge-sets <dir>/forced_rim.jsonl --squeeze-log2 128 --prec 1280 --out-dir <work> --rounds 4000 --batch 8 --per-sample 2 --seed <seed>",
+ "runs": {
+  "cap": {
+   "seed": 1,
+   "rounds": 2558,
+   "forests_drawn": 20464,
+   "forests_without_overlap": 0,
+   "ambiguous_pairs": 0,
+   "paths_learned": 40884,
+   "remaining_upper_bound": "139645218989786020"
+  },
+  "solid/cell1": {
+   "seed": 2,
+   "rounds": 2568,
+   "forests_drawn": 20544,
+   "forests_without_overlap": 0,
+   "ambiguous_pairs": 0,
+   "paths_learned": 41041,
+   "remaining_upper_bound": "139101728359009872"
+  }
+ }
+}

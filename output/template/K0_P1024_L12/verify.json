@@ -1,0 +1,11 @@
+{
+ "paths_file": "output/template/K0_P1024_L12/paths.jsonl",
+ "records": 794,
+ "digits": 500,
+ "squeeze_log2": 0,
+ "overlap_confirmed": 794,
+ "no_overlap": 0,
+ "unsure": 0,
+ "largest_difference_of_depth_log2": 0.0004992292983274638,
+ "kind": "numerical (Python decimal), independent of mope_search"
+}

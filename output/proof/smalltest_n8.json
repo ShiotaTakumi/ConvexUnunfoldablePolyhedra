@@ -1,0 +1,46 @@
+{
+ "rows": 8,
+ "faces": 11,
+ "edges": 18,
+ "squeeze_log2": -128,
+ "s0_log2": -128,
+ "rooted_forests": 695,
+ "matrix_tree_count": 695,
+ "branch_filter_selftest": {
+  "selftest": "branch filter",
+  "forests": 695,
+  "filters": 3000,
+  "filters_with_forests": 1694,
+  "mismatches": 0
+ },
+ "brute_force": {
+  "yes": 508,
+  "no": 187,
+  "unsure": 0
+ },
+ "complete_search": {
+  "complete": true,
+  "ambiguous_tests": 0,
+  "paths": 32,
+  "left_by_zdd": 187,
+  "equals_nonoverlapping": true
+ },
+ "certified_clauses": {
+  "seeds": "32/32",
+  "leaves": "71/71",
+  "removed_by_seeds": 508,
+  "removed_by_leaves": 412,
+  "removed_by_both": 508,
+  "nonoverlapping_removed_by_seeds": 0,
+  "nonoverlapping_removed_by_leaves": 0,
+  "nonoverlapping_removed_by_both": 0,
+  "overlapping_left_by_both": 0
+ },
+ "pass": true,
+ "checks": {
+  "forest_count": true,
+  "branch_filter": true,
+  "complete_search": true,
+  "certified_sound": true
+ }
+}

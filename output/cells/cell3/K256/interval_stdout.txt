@@ -1,0 +1,10 @@
+{
+ "paths_file": "output/cells/cell3/K256/K256_P1536_L12/paths.jsonl",
+ "squeeze_log2": -256,
+ "digits": 571,
+ "paths": 902,
+ "certified": 902,
+ "not_certified": 0,
+ "not_certified_examples": [],
+ "kind": "interval arithmetic (outward rounding, python decimal): rigorous for the certified paths"
+}

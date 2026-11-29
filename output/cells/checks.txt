@@ -1,0 +1,22 @@
+INFO  source: RBarish-UTokyo/Durer-Counterexample-Lean4 @ 02aa6aaba14b1159a0e1bb9f40023bb4fba7ea71
+PASS  solidTable (276 rows) is cellRow of the template rows
+PASS  solidFaces (548 faces) is cellIndex of the template faces
+PASS  every one of the 822 edges lies in exactly two faces (closed surface)
+PASS  V - E + F = 276 - 822 + 548 = 2 (a sphere)
+PASS  the solid is strictly convex at all 822 edges (orient3d < 0 for every edge), so is every vertical squeeze, and no two adjacent faces are coplanar
+PASS  faces of different cells meet exactly along the 6 tetrahedron edges, each a single edge of the solid
+PASS  so a net has at most 6 glued edges between cells and at most 7 pieces of cells; one of the 4 cells is unfolded in one piece (counting argument in the module doc)
+PASS  in the plan, A, B, D, C are the corners (0,0), (1,0), (0,1), (1,1) of the unit square
+PASS  cells 0, 1 lie over the triangles ABD, BCD and cells 2, 3 over ABC, ADC: the two lower cells and the two upper cells each cover the unit square, and they agree on its boundary (the four sides AB, BC, CD, DA are tetrahedron edges)
+PASS  cell 0: same faces, edges and edge numbering as the template
+PASS  cell 0: its faces use exactly its 71 rows
+PASS  cell 0: strictly convex across its 204 interior edges, all bent the same way (up in its plan orientation)
+PASS  cell 1: same faces, edges and edge numbering as the template
+PASS  cell 1: its faces use exactly its 71 rows
+PASS  cell 1: strictly convex across its 204 interior edges, all bent the same way (up in its plan orientation)
+PASS  cell 2: same faces, edges and edge numbering as the template
+PASS  cell 2: its faces use exactly its 71 rows
+PASS  cell 2: strictly convex across its 204 interior edges, all bent the same way (down in its plan orientation)
+PASS  cell 3: same faces, edges and edge numbering as the template
+PASS  cell 3: its faces use exactly its 71 rows
+PASS  cell 3: strictly convex across its 204 interior edges, all bent the same way (down in its plan orientation)

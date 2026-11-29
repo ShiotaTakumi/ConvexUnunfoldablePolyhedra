@@ -1,0 +1,116 @@
+# Convex Ununfoldable Polyhedra
+
+Dürer's conjecture says that every convex polyhedron has an edge unfolding without overlap (a net). On 2026-11-27 Robert D. Barish published a claimed counterexample, with a formalization in Lean 4: <https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4>.
+
+> **Status: a proof draft, not a proof.** Everything that a computer checks here passes. The lemmas that connect those checks to the claims **have not yet been checked by a person** (they were written with an AI assistant, Claude). Until they are checked, nothing here should be cited as proved.
+
+This repository, by Takumi Shiota (University of Hyogo) and Tonan Kamata (Japan Advanced Institute of Science and Technology), contains two things.
+
+1. **A check of Barish's solid that does not use Lean.** The solid has 276 vertices and 548 faces. With ZDD counting and exact rational and interval arithmetic we obtain a proof draft that the solid, squeezed vertically by any factor 0 < s ≤ 2^-128, has no net. The computer part passes. Barish states his claim for 0 < s ≤ 2^-32768, which lies inside this range.
+2. **A smaller candidate.** A solid with 168 vertices and 332 faces: a tetrahedron with a cap of 41 interior vertices on each face, where Barish's cap has 68. Its coordinates are ours. The same computer checks pass for 0 < s ≤ 2^-128.
+
+## How independent this is
+
+- From Barish's repository we used only the coordinate tables: `incoming/barish-02aa6aa/FlatDurer/Coordinates.lean` (Apache License 2.0), read as data.
+- We read the overview in his README. We did not read his Lean proofs, and we did not run them. Lean is not used anywhere in this repository.
+- The 168-vertex candidate is not his template with vertices removed. It is built from formulas ([docs/coordinates.md](docs/coordinates.md), section 9; `python/durer/unit.py`).
+
+## The argument
+
+Both solids are a tetrahedron with the same *cap* glued onto each of its four faces (four *cells*). The solid is squeezed vertically by a factor s.
+
+1. In any edge unfolding of the solid, at least one of the four cells unfolds in one piece, and the edges cut inside it form a *rim-rooted forest* of the cap (exact, integers).
+2. Every rim-rooted forest of the cap satisfies at least one *clause* of a finite list (exact, counted with ZDDs; nothing is left).
+3. For every clause, two fixed faces overlap in the unfolding along any forest that satisfies it, for every 0 < s ≤ 2^-128. This follows from four inequalities per clause, checked with rationals and intervals on each of the four cells.
+
+Steps 1 to 3 rest on lemmas 0 to 7 and theorems A and B of [docs/proof.md](docs/proof.md). The lemmas are the part that a person has not yet checked.
+
+| | Barish's solid | 168-vertex candidate |
+|---|---|---|
+| Vertices, faces | 276, 548 | 168, 332 |
+| Interior vertices of the cap | 68 | 41 |
+| Rim-rooted forests of the cap | 450781154655071015184042386828186604506624 (about 4.5 × 10^41) | 10460311329042987930029824 (about 1.0 × 10^25) |
+| Clauses (seeds + leaves) | 902 + 27,585 | 546 + 353 |
+| Inequalities (C1) to (C4), all four cells | pass for all 0 < s ≤ 2^-128 | pass for all 0 < s ≤ 2^-128 |
+| Forests left by the cover | 0 | 0 |
+| Written up in | [docs/proof.md](docs/proof.md) | [docs/small.md](docs/small.md), section 8 |
+| Results | `output/proof/` | `output/small/unit/` |
+
+## What is not done
+
+- The lemmas ([docs/proof.md](docs/proof.md), sections 2 to 8) have not been checked by a person. An AI agent that had not seen them before reviewed them once; that does not replace a person.
+- The code of the checker (`python/durer/certify.py`) and of the ZDD filter (`cpp/survivor_loop/src/branch_filter.hpp`) has not been read by a person.
+- We have not compared our argument with Barish's proof.
+- We do not know whether a candidate with fewer than 168 vertices exists. What we computed: if any one of the 41 interior vertices of our cap is removed, a rim-rooted forest without overlap appears in the first-order model (`make unit-removal`). That says this cap cannot lose a vertex; it says nothing about other designs.
+
+## Looking at the candidate
+
+- `output/small/unit/stl/solid.html`: a page to turn the solid around (one file, no library; open it in a browser). It also has a plan of the real cap that can be magnified exactly, because the page keeps the coordinates as integers.
+- `output/small/unit/stl/solid.stl`: the real coordinates rounded to floating point. The details of the solid are far too small for that (the two nearest vertices are 2^-73.2 apart), so a viewer shows a tetrahedron.
+- `output/small/unit/stl/solid_schematic.stl`: a drawing with the same faces, redrawn so that they can be seen. It is not the candidate itself.
+
+## Running the checks
+
+Needed: Python 3 (standard library only; tested with 3.12), a C++17 compiler, MPFR and GMP, CMake, git, make. On macOS: `brew install mpfr cmake`.
+
+```bash
+make deps
+```
+
+```bash
+make build
+```
+
+```bash
+make check
+```
+
+| Command | What it does | Time here |
+|---|---|---|
+| `make deps` | Fetches CountingNonoverlappingUnfoldings (with TdZdd) at a fixed commit into `third_party/` and builds its ZDD tool | not timed |
+| `make build` | Builds the C++ tools of this repository | not timed |
+| `make check` | Exact checks of the template and of Barish's solid: the data, strict convexity, how the cells meet, the count of forests | 2 s |
+| `make check-fo` | The first-order model against exhaustive results on small caps | 3 s |
+| `make proof` | Barish's solid: the inequalities of all clauses on the four cells for 0 < s ≤ 2^-128, and the cover | 14 min |
+| `make unit` | The 168-vertex candidate: builds the cap, finds clauses, checks the inequalities on the four cells for 0 < s ≤ 2^-128, checks the solid exactly, runs the cover; writes the STL files and the viewer page | 2 min |
+| `make unit-removal` | The cap without one interior vertex: each recorded forest is checked again exactly | 3 min |
+| `make proof-selftest` | Checks that are not part of the argument: exhaustive tests on small caps, the certificates against real unfoldings, the displacement identity, the cover on sampled forests | 2 min |
+| `make small`, `make simple` | A second, smaller list of clauses for Barish's solid, and three caps with readable coordinates | 2 min, 7 min |
+
+### What was run here
+
+On 2026-11-29 every target of the table was run inside this repository alone (macOS 26.5 on arm64, Apple clang 17, Python 3.12, CMake 4.2; the ZDD code fetched by `make deps`). All of them finished without error:
+
+- `make check`: 40 PASS, 0 FAIL. `make check-fo`: 3 PASS.
+- `make proof`: on each of the four cells, leaves 27,585 / 27,585 and seeds 902 / 902; the cover leaves 0 forests. The four certificates and `output/proof/cover.json` came out identical, byte for byte, to the ones made in the private working repository.
+- `make unit`: 0 forests left in the first-order model, leaves 353 / 353 and seeds 546 / 546 on each of the four cells, the cover leaves 0 forests. The cap, the clause lists, the summary and the cover result came out identical, byte for byte.
+- `make unit-removal`: 45 PASS, 0 FAIL. `make proof-selftest`, `make small`, `make simple`: no error.
+
+Not run here:
+
+- The searches that produced the clause lists of Barish's solid (`output/proof/seeds.jsonl`, `output/proof/leaves.jsonl`; see [docs/search.md](docs/search.md)). The lists are taken as given; `make proof` checks them.
+- The screening of the variants of the template ([docs/variants.md](docs/variants.md)) and the runs at fixed s of [docs/solid.md](docs/solid.md), section 5. Their summaries under `output/` are the ones made in the private working repository.
+- `tools/small/mma_colors.wls` (it needs Wolfram Engine). The table `python/durer/mma_colors.txt` was made earlier with Mathematica.
+- A build on Linux, or with another compiler.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `docs/proof.md` | The proof draft for Barish's solid: the claim, the lemmas, the inequalities of the certificates, what the computer checks, what is trusted |
+| `docs/small.md` | The first-order model, the structure of the template, the rules by which forests die, and the cap with 41 interior vertices |
+| `docs/coordinates.md` | Caps written by formulas; the formulas of the 41-vertex cap |
+| `docs/template.md`, `docs/solid.md` | The template and the solid: data, edge numbering, exact checks, the four cells |
+| `docs/search.md`, `docs/mechanism.md`, `docs/variants.md` | How the clauses were found; why the overlaps occur; the template with vertices removed (numerical) |
+| `incoming/` | The coordinate file of Barish's repository, unchanged, with its licence |
+| `python/durer/` | Reading the data, the exact checks, the checker of the certificates (`certify.py`), the cover (`cover.py`), the caps (`unit.py`, `gadget.py`), the solid of a cap (`solid_of.py`), the STL files and the viewer |
+| `cpp/` | The search for overlapping paths (`mope_search`), the ZDD loop and the clause filter (`survivor_loop`), the first-order tools (`fo_search`) |
+| `data/` | The template and the four cells in the form the tools read (generated; `make data`) |
+| `output/` | Results: clause lists, certificates, covers, summaries |
+| `tools/small/` | One-off scripts of the exploration |
+
+## Licence, sources, citation
+
+- Licence: Apache License 2.0 ([LICENSE](LICENSE)). Material from other projects and the changes made to it are listed in [NOTICE](NOTICE).
+- Where the files come from, what was left out and what was changed for publication: [PROVENANCE.md](PROVENANCE.md).
+- To cite this repository: [CITATION.cff](CITATION.cff).

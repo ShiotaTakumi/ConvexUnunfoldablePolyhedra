@@ -1,0 +1,536 @@
+<title>A {{V}}-vertex solid for Dürer's problem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working surface (the stage) with its controls right under it; the facts sit in a
+   narrow column beside it on a wide screen and under it on a phone. */
+:root {
+  --paper: #f2f4f8;
+  --surface: #ffffff;
+  --stage: #e6eaf1;
+  --ink: #1a2230;
+  --ink-2: #566175;
+  --line: #cdd5e1;
+  --accent: #2a4a9a;
+  --accent-ink: #ffffff;
+  --warm: #ad4e18;
+  --plan-face: #fbfcfe;
+  --font-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111620; --surface: #19202d; --stage: #0c1119; --ink: #e7ebf3; --ink-2: #9ba6ba;
+    --line: #2b3446; --accent: #93b2ff; --accent-ink: #0c1119; --warm: #f2a374; --plan-face: #161d29;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111620; --surface: #19202d; --stage: #0c1119; --ink: #e7ebf3; --ink-2: #9ba6ba;
+  --line: #2b3446; --accent: #93b2ff; --accent-ink: #0c1119; --warm: #f2a374; --plan-face: #161d29;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 1.75; }
+.page {
+  max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px;
+}
+.head { display: flex; flex-direction: column; gap: 6px; }
+.status { font-size: 12.5px; color: var(--ink-2); letter-spacing: 0.04em; }
+h1 { margin: 0; font-size: clamp(24px, 4.4vw, 34px); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.lede { margin: 0; max-width: 38em; color: var(--ink-2); }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.viewer { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button, .controls button {
+  font: inherit; font-size: 13.5px; line-height: 1.3; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.tabs button:hover, .controls button:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, canvas:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 8px; aspect-ratio: 4 / 3; max-height: 72vh; width: 100%; max-width: 100%; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.hud { position: absolute; left: 10px; top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); pointer-events: none; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink); }
+.controls select { font: inherit; font-size: 13.5px; font-family: var(--font-mono); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+.controls .spacer { flex: 1 1 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--dot); }
+.caption { margin: 0; color: var(--ink-2); font-size: 13.5px; max-width: 46em; }
+.facts { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.facts h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-2); }
+.facts p { margin: 0; font-size: 13.5px; }
+.counts { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.counts div { padding: 10px 0; }
+.counts dt { font-size: 12px; color: var(--ink-2); }
+.counts dd { margin: 0; font-family: var(--font-mono); font-size: 24px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.scales { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13.5px; }
+.scales dt { color: var(--ink-2); }
+.scales dd { margin: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+sup { font-size: 0.72em; line-height: 0; }
+@media (max-width: 860px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .stage { aspect-ratio: 1 / 1; }
+}
+</style>
+<!--BODY-->
+<div class="page">
+  <header class="head">
+    <div class="status">Proof draft: the computer part passes; the lemmas have not yet been checked by a person</div>
+    <h1>A {{V}}-vertex solid for Dürer's problem</h1>
+    <p class="lede">A convex polyhedron: a tetrahedron with a cap of {{INNER}} interior vertices on each of its four faces. It turns by itself; drag to turn it any way you like.</p>
+  </header>
+  <div class="work">
+    <section class="viewer" aria-label="The solid">
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-schematic" data-mode="schematic" aria-selected="true">Solid (redrawn to be seen)</button>
+        <button type="button" role="tab" id="tab-real" data-mode="real" aria-selected="false">Solid (real coordinates)</button>
+        <button type="button" role="tab" id="tab-plan" data-mode="plan" aria-selected="false">Plan of a cap (real, magnified)</button>
+      </div>
+      <div class="stage">
+        <canvas id="cv" tabindex="0" aria-label="Picture of the solid. It turns by itself. Drag to turn, wheel or pinch to zoom; the arrow keys work too"></canvas>
+        <div class="hud" id="hud"></div>
+      </div>
+      <div class="controls">
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">＋</button>
+        <button type="button" id="reset">Back to the first view</button>
+        <label id="spin-wrap"><input type="checkbox" id="spin" checked> Turn automatically</label>
+        <label id="edges-wrap"><input type="checkbox" id="edges" checked> Draw the edges inside the caps</label>
+        <label id="jump-wrap" hidden>Go to vertex <select id="jump"></select></label>
+      </div>
+      <div class="legend" id="legend" hidden>
+        <span style="--dot: var(--accent)">Frame (r, s, F)</span>
+        <span style="--dot: var(--warm)">Sealing vertices (S_r, S_s, S_F)</span>
+        <span style="--dot: var(--ink-2)">Five detectors (an anchor _y and two pockets _gs, _gP of three vertices each)</span>
+      </div>
+      <p class="caption" id="caption"></p>
+    </section>
+    <aside class="facts">
+      <dl class="counts">
+        <div><dt>Vertices</dt><dd id="n-v"></dd></div>
+        <div><dt>Edges</dt><dd id="n-e"></dd></div>
+        <div><dt>Faces</dt><dd id="n-f"></dd></div>
+      </dl>
+      <div>
+        <h2>Sizes of the real solid</h2>
+        <dl class="scales">
+          <dt>Edges of the tetrahedron</dt><dd>1 to √3</dd>
+          <dt>Height of a cap (largest)</dt><dd>2<sup id="s-height"></sup></dd>
+          <dt>Two nearest vertices</dt><dd>2<sup id="s-dist"></sup></dd>
+          <dt>Squeeze covered by the proof draft</dt><dd>s ≤ 2<sup>−128</sup></dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Three views</h2>
+        <p>The details of the real solid are far too small: drawn as it is, it looks like a tetrahedron. So the page also shows a solid redrawn with the same faces, and a plan of the real cap that can be magnified exactly up to 2<sup>84</sup> times.</p>
+      </div>
+      <div>
+        <h2>Where this stands</h2>
+        <p>The computer has checked, for all four caps, that cutting a cap along any rim-rooted forest makes two faces overlap (0 &lt; s ≤ 2<sup>−128</sup>). The lemmas that lead from this to “the solid has no net” have not yet been checked by a person.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+(function () {
+"use strict";
+var DATA = /*DATA*/null;
+var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+var hud = document.getElementById("hud"), caption = document.getElementById("caption");
+var W = 0, H = 0, mode = "schematic";
+
+document.getElementById("n-v").textContent = DATA.V;
+document.getElementById("n-e").textContent = DATA.E;
+document.getElementById("n-f").textContent = DATA.F;
+document.getElementById("s-height").textContent = "−" + Math.abs(DATA.capHeightLog2);
+document.getElementById("s-dist").textContent = "−" + Math.abs(DATA.minDistLog2).toFixed(1);
+
+var CAPTION = {
+  schematic: "Redrawn to be seen. The faces are joined as in the real solid (which vertex is stacked into which triangle), but the places and heights of the vertices are changed so that they can be seen. Angles and lengths have nothing to do with the real solid; this drawing is not the candidate itself.",
+  real: "The real coordinates (before any squeeze). The details are too small: on each face of the tetrahedron only the three edges from the central vertex r can be seen. Use “Plan of a cap” to magnify the details.",
+  plan: "One cap of the real solid seen from above. The coordinates are kept as integers (in units of 2^-168), so the picture is exact at every magnification. Drag to move, wheel or pinch to zoom."
+};
+
+/* ---- colours ---- */
+var css = {};
+function readCss() {
+  var s = getComputedStyle(document.documentElement);
+  ["--ink", "--ink-2", "--line", "--accent", "--warm", "--plan-face", "--stage"].forEach(function (k) { css[k] = s.getPropertyValue(k).trim(); });
+  css.font = s.getPropertyValue("--font-text").trim();
+  css.mono = s.getPropertyValue("--font-mono").trim();
+}
+/* Colour of a flat face under Mathematica's default lights (fixed to the screen): a 25 x 25 table over the
+   screen components (nx, ny) of the outward normal (python/durer/mma_colors.txt, tools/small/mma_colors.wls). */
+var G = 25, LIGHTEN = 0.3;
+function tableAt(i, j, k) { return parseInt(DATA.colors.substr(((j * G + i) * 3 + k) * 2, 2), 16); }
+function shade(nx, ny) {
+  var fx = (nx + 1) / 2 * (G - 1), fy = (1 - ny) / 2 * (G - 1);
+  var i0 = Math.max(0, Math.min(G - 1, Math.floor(fx))), j0 = Math.max(0, Math.min(G - 1, Math.floor(fy)));
+  var i1 = Math.min(G - 1, i0 + 1), j1 = Math.min(G - 1, j0 + 1), ax = fx - i0, ay = fy - j0, out = [];
+  for (var k = 0; k < 3; k++) {
+    var v = (1 - ax) * (1 - ay) * tableAt(i0, j0, k) + ax * (1 - ay) * tableAt(i1, j0, k) + (1 - ax) * ay * tableAt(i0, j1, k) + ax * ay * tableAt(i1, j1, k);
+    out.push(Math.round(v + (255 - v) * LIGHTEN));
+  }
+  return "rgb(" + out.join(",") + ")";
+}
+
+/* ---- clipping to the canvas (coordinates get huge when zoomed in) ---- */
+var PAD = 40;
+function clipPoly(p) {
+  var planes = [[1, 0, PAD], [-1, 0, W + PAD], [0, 1, PAD], [0, -1, H + PAD]];
+  for (var q = 0; q < 4 && p.length; q++) {
+    var a = planes[q][0], b = planes[q][1], c = planes[q][2], out = [];
+    for (var i = 0; i < p.length; i++) {
+      var P = p[i], Q = p[(i + 1) % p.length], dP = a * P[0] + b * P[1] + c, dQ = a * Q[0] + b * Q[1] + c;
+      if (dP >= 0) out.push(P);
+      if ((dP >= 0) !== (dQ >= 0)) { var t = dP / (dP - dQ); out.push([P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]); }
+    }
+    p = out;
+  }
+  return p;
+}
+function clipSeg(x0, y0, x1, y1) {
+  var t0 = 0, t1 = 1, dx = x1 - x0, dy = y1 - y0;
+  var tests = [[-dx, x0 + PAD], [dx, W + PAD - x0], [-dy, y0 + PAD], [dy, H + PAD - y0]];
+  for (var i = 0; i < 4; i++) {
+    var p = tests[i][0], q = tests[i][1];
+    if (p === 0) { if (q < 0) return null; continue; }
+    var r = q / p;
+    if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [x0 + t0 * dx, y0 + t0 * dy, x0 + t1 * dx, y0 + t1 * dy];
+}
+function line(x0, y0, x1, y1) {
+  if (!isFinite(x0 + y0 + x1 + y1)) return;
+  var s = clipSeg(x0, y0, x1, y1);
+  if (s) { ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); }
+}
+
+/* ---- the solid (three dimensions) ---- */
+var CENTRE = [0.5, 0.5, 0.25], RADIUS = 0.95;
+function prepare(M) {
+  var seen = {}, edges = [];
+  M.faces.forEach(function (f, fi) {
+    for (var i = 0; i < 3; i++) {
+      var u = f[i], v = f[(i + 1) % 3], key = Math.min(u, v) * DATA.V + Math.max(u, v);
+      if (seen[key] === undefined) { seen[key] = edges.length; edges.push({ u: u, v: v, f: fi, g: -1 }); } else edges[seen[key]].g = fi;
+    }
+  });
+  edges.forEach(function (e) { e.rim = e.g < 0 || M.cell[e.f] !== M.cell[e.g]; });
+  M.edges = edges;
+}
+prepare(DATA.models.schematic);
+prepare(DATA.models.real);
+
+function startView() {
+  var az = Math.atan2(1.3, 2.4), el = Math.atan2(2, Math.hypot(1.3, 2.4));   /* ViewPoint -> {1.3, -2.4, 2} */
+  var c = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)], r = [Math.cos(az), Math.sin(az), 0];
+  var up = [c[1] * r[2] - c[2] * r[1], c[2] * r[0] - c[0] * r[2], c[0] * r[1] - c[1] * r[0]];
+  return { R: [r, up, c], zoom: 1, t: CENTRE.slice() };
+}
+var view = startView();
+function mul(A, B) {
+  var C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) C[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j];
+  return C;
+}
+function orthonormal(R) {
+  function nrm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+  var a = nrm(R[0]), d = a[0] * R[1][0] + a[1] * R[1][1] + a[2] * R[1][2];
+  var b = nrm([R[1][0] - d * a[0], R[1][1] - d * a[1], R[1][2] - d * a[2]]);
+  return [a, b, [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]];
+}
+function turn(a, b) {      /* a: about the vertical of the screen, b: about its horizontal */
+  var ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+  var Qy = [[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]], Qx = [[1, 0, 0], [0, cb, -sb], [0, sb, cb]];
+  view.R = orthonormal(mul(Qx, mul(Qy, view.R)));
+}
+function scale3() { return 0.46 * Math.min(W, H) / RADIUS * view.zoom; }
+function shift3(vx, vy) {  /* move the target by (vx, vy) in the plane of the screen */
+  for (var k = 0; k < 3; k++) view.t[k] += view.R[0][k] * vx + view.R[1][k] * vy;
+}
+function drawSolid(M) {
+  var R = view.R, t = view.t, s = scale3(), cx = W / 2, cy = H / 2, n = M.P.length, X = new Array(n), Y = new Array(n);
+  for (var i = 0; i < n; i++) {
+    var p = M.P[i], a = p[0] - t[0], b = p[1] - t[1], c = p[2] - t[2];
+    X[i] = cx + s * (R[0][0] * a + R[0][1] * b + R[0][2] * c);
+    Y[i] = cy - s * (R[1][0] * a + R[1][1] * b + R[1][2] * c);
+  }
+  var front = new Array(M.faces.length);
+  for (var f = 0; f < M.faces.length; f++) {
+    var nn = M.normals[f], nz = R[2][0] * nn[0] + R[2][1] * nn[1] + R[2][2] * nn[2];
+    front[f] = nz > 1e-9;
+    if (!front[f]) continue;
+    var F = M.faces[f], poly = clipPoly([[X[F[0]], Y[F[0]]], [X[F[1]], Y[F[1]]], [X[F[2]], Y[F[2]]]]);
+    if (poly.length < 3) continue;
+    ctx.beginPath();
+    ctx.moveTo(poly[0][0], poly[0][1]);
+    for (var q = 1; q < poly.length; q++) ctx.lineTo(poly[q][0], poly[q][1]);
+    ctx.closePath();
+    var col = shade(R[0][0] * nn[0] + R[0][1] * nn[1] + R[0][2] * nn[2], R[1][0] * nn[0] + R[1][1] * nn[1] + R[1][2] * nn[2]);
+    ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.6;
+    ctx.fill(); ctx.stroke();
+  }
+  var inner = document.getElementById("edges").checked;
+  for (var pass = 0; pass < 2; pass++) {
+    if (pass === 0 && !inner) continue;
+    ctx.beginPath();
+    M.edges.forEach(function (e) {
+      if (e.rim !== (pass === 1)) return;
+      if (!(front[e.f] || (e.g >= 0 && front[e.g]))) return;
+      line(X[e.u], Y[e.u], X[e.v], Y[e.v]);
+    });
+    ctx.strokeStyle = pass === 0 ? "rgba(28,34,48,0.5)" : "rgba(20,25,36,0.95)";
+    ctx.lineWidth = pass === 0 ? 0.7 : 1.5;
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.stroke();
+  }
+  ctx.font = "500 13px " + css.mono; ctx.fillStyle = css["--ink"]; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  DATA.corners.forEach(function (cn) {
+    var x = X[cn.row], y = Y[cn.row], dx = x - (cx + s * dotRow(0)), dy = y - (cy - s * dotRow(1)), l = Math.hypot(dx, dy) || 1;
+    x += 14 * dx / l; y += 14 * dy / l;
+    if (x > 8 && x < W - 8 && y > 8 && y < H - 8) ctx.fillText(cn.name, x, y);
+  });
+  function dotRow(k) { return R[k][0] * (CENTRE[0] - t[0]) + R[k][1] * (CENTRE[1] - t[1]) + R[k][2] * (CENTRE[2] - t[2]); }
+  hud.textContent = "magnification " + (view.zoom < 10 ? view.zoom.toFixed(1) : Math.round(view.zoom)) + "×";
+}
+
+/* ---- the plan of one cap, exact (integers in units of 2^-168) ---- */
+var BITS = DATA.cap.bits, ONE = BigInt(1) << BigInt(BITS);
+var CX = DATA.cap.X.map(function (h) { return BigInt(h); }), CY = DATA.cap.Y.map(function (h) { return BigInt(h); });
+var capEdges = (function () {
+  var seen = {}, out = [];
+  DATA.cap.faces.forEach(function (f) {
+    for (var i = 0; i < 3; i++) {
+      var u = f[i], v = f[(i + 1) % 3], key = Math.min(u, v) * 1000 + Math.max(u, v);
+      if (!seen[key]) { seen[key] = 1; out.push([u, v]); }
+    }
+  });
+  return out;
+})();
+var capNbrs = DATA.names.map(function () { return []; });
+capEdges.forEach(function (e) { capNbrs[e[0]].push(e[1]); capNbrs[e[1]].push(e[0]); });
+function role(name) {
+  if (name === "X" || name === "U" || name === "Y") return 0;
+  if (name === "r" || name === "s" || name === "F") return 1;
+  if (name.indexOf("S_") === 0) return 2;
+  return name.slice(-2) === "_y" ? 3 : 4;
+}
+var order = DATA.names.map(function (_, i) { return i; }).sort(function (a, b) { return role(DATA.names[a]) - role(DATA.names[b]) || a - b; });
+var MAXZ = 84, MINZ = -1;
+var plan;
+function startPlan() { plan = { cx: ONE * BigInt(2) / BigInt(5), cy: ONE * BigInt(2) / BigInt(5), z: 0 }; }
+startPlan();
+function planK() { return 0.8 * Math.min(W, H) * Math.pow(2, plan.z - BITS); }
+function big(x) { return isFinite(x) ? BigInt(Math.round(x)) : BigInt(0); }
+function pow2(k) {
+  return "2" + (k === 1 ? "" : String(k).replace("-", "−").split("").map(function (ch) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(ch)] || "⁻"; }).join(""));
+}
+function drawPlan() {
+  var k = planK(), n = CX.length, X = new Array(n), Y = new Array(n);
+  for (var i = 0; i < n; i++) {
+    X[i] = W / 2 + Number(CX[i] - plan.cx) * k;
+    Y[i] = H / 2 - Number(CY[i] - plan.cy) * k;
+  }
+  var tri = clipPoly([[X[0], Y[0]], [X[1], Y[1]], [X[2], Y[2]]]);
+  if (tri.length >= 3) {
+    ctx.beginPath(); ctx.moveTo(tri[0][0], tri[0][1]);
+    for (var q = 1; q < tri.length; q++) ctx.lineTo(tri[q][0], tri[q][1]);
+    ctx.closePath(); ctx.fillStyle = css["--plan-face"]; ctx.fill();
+  }
+  ctx.beginPath();
+  capEdges.forEach(function (e) { line(X[e[0]], Y[e[0]], X[e[1]], Y[e[1]]); });
+  ctx.strokeStyle = css["--ink-2"]; ctx.lineWidth = 0.9; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  /* vertices: the ones that fall on the same spot share one label */
+  var groups = [];
+  order.forEach(function (i) {
+    if (!(X[i] > -20 && X[i] < W + 20 && Y[i] > -20 && Y[i] < H + 20)) return;
+    for (var g = 0; g < groups.length; g++) if (Math.abs(groups[g].x - X[i]) < 7 && Math.abs(groups[g].y - Y[i]) < 7) { groups[g].more++; return; }
+    groups.push({ x: X[i], y: Y[i], i: i, more: 0 });
+  });
+  var boxes = [];
+  ctx.font = "500 12px " + css.mono; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  var dotCol = [css["--ink"], css["--accent"], css["--warm"], css["--ink-2"], css["--ink-2"]];
+  groups.forEach(function (g) {
+    var r = role(DATA.names[g.i]);
+    ctx.beginPath(); ctx.arc(g.x, g.y, r === 4 ? 2.6 : 3.4, 0, 2 * Math.PI); ctx.fillStyle = dotCol[r]; ctx.fill();
+    var text = DATA.names[g.i] + (g.more ? " and " + g.more + " more" : ""), w = ctx.measureText(text).width;
+    var box = [g.x + 7, g.y - 16, g.x + 7 + w, g.y - 2];
+    if (box[2] > W - 4) { box[0] = g.x - 7 - w; box[2] = g.x - 7; }
+    for (var b = 0; b < boxes.length; b++) if (box[0] < boxes[b][2] + 3 && box[2] > boxes[b][0] - 3 && box[1] < boxes[b][3] + 2 && box[3] > boxes[b][1] - 2) return;
+    boxes.push(box);
+    ctx.fillStyle = r === 1 ? css["--accent"] : r === 2 ? css["--warm"] : css["--ink"];
+    ctx.fillText(text, box[0], g.y - 9);
+  });
+  /* a ruler: a power of two between 60 and 120 pixels long */
+  var px = 0.8 * Math.min(W, H) * Math.pow(2, plan.z), e = Math.floor(Math.log2(120 / px)), len = px * Math.pow(2, e);
+  ctx.beginPath(); ctx.moveTo(14, H - 16); ctx.lineTo(14 + len, H - 16); ctx.moveTo(14, H - 21); ctx.lineTo(14, H - 11); ctx.moveTo(14 + len, H - 21); ctx.lineTo(14 + len, H - 11);
+  ctx.strokeStyle = css["--ink"]; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = css["--ink"]; ctx.font = "500 12px " + css.mono; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+  ctx.fillText("length " + (e === 0 ? "1" : pow2(e)), 14, H - 24);
+  var zr = Math.round(plan.z);
+  hud.textContent = "magnification " + (zr <= 0 ? "1" : pow2(zr)) + "×";
+}
+function planZoomAt(mx, my, dz) {
+  var z1 = Math.max(MINZ, Math.min(MAXZ, plan.z + dz)), f = Math.pow(2, z1 - plan.z), k = planK();
+  plan.cx += big((mx - W / 2) / k * (1 - 1 / f));
+  plan.cy += big(-(my - H / 2) / k * (1 - 1 / f));
+  plan.z = z1;
+}
+function planJump(i) {
+  if (i < 0) { startPlan(); return; }
+  var d = Infinity;
+  capNbrs[i].forEach(function (j) { d = Math.min(d, Math.hypot(Number(CX[j] - CX[i]), Number(CY[j] - CY[i]))); });
+  plan.cx = CX[i]; plan.cy = CY[i];
+  plan.z = Math.max(0, Math.min(MAXZ, Math.log2(0.3 / 0.8) + BITS - Math.log2(d)));
+}
+
+/* ---- drawing and input ---- */
+function draw() {
+  if (!W || !H) return;
+  var dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (mode === "plan") drawPlan(); else drawSolid(DATA.models[mode]);
+}
+function resize() {
+  var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  W = r.width; H = r.height;
+  cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr));
+  draw();
+}
+function zoomAt(mx, my, f) {
+  if (mode === "plan") { planZoomAt(mx, my, Math.log2(f)); return; }
+  var z1 = Math.max(0.4, Math.min(mode === "real" ? 1e6 : 2e4, view.zoom * f)), g = z1 / view.zoom, s = scale3();
+  shift3((mx - W / 2) / s * (1 - 1 / g), -(my - H / 2) / s * (1 - 1 / g));
+  view.zoom = z1;
+}
+function pan(dx, dy) {
+  if (mode === "plan") { var k = planK(); plan.cx -= big(dx / k); plan.cy += big(dy / k); return; }
+  var s = scale3(); shift3(-dx / s, dy / s);
+}
+/* The solid keeps turning about the vertical of the screen while "Turn automatically" is on, and a drag that ends in
+   motion carries on for a moment. Zooming in turns the automatic turning off (one is looking closely). */
+var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var spinBox = document.getElementById("spin"), SPIN = 0.5, MAXVEL = 8;
+var vel = [0, 0], dragging = false, moved = 0, last = 0, running = false;
+function wake() { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } }
+function frame(ts) {
+  var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0;
+  last = ts;
+  var coast = Math.abs(vel[0]) + Math.abs(vel[1]) > 0.02;
+  if (mode === "plan" || dragging || !(coast || spinBox.checked)) { running = false; return; }
+  turn((vel[0] + (spinBox.checked ? SPIN : 0)) * dt, vel[1] * dt);
+  var k = Math.exp(-2.5 * dt);
+  vel = coast ? [vel[0] * k, vel[1] * k] : [0, 0];
+  draw();
+  requestAnimationFrame(frame);
+}
+function stopSpin() { spinBox.checked = false; vel = [0, 0]; }
+spinBox.checked = !reduced;
+spinBox.addEventListener("change", function () { vel = [0, 0]; wake(); });
+var ptrs = {}, count = 0;
+function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener("pointerdown", function (e) {
+  dragging = true; vel = [0, 0]; moved = performance.now();
+  cv.focus({ preventScroll: true });
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (!ptrs[e.pointerId]) count++;
+  ptrs[e.pointerId] = pos(e);
+});
+cv.addEventListener("pointermove", function (e) {
+  if (!ptrs[e.pointerId]) return;
+  var p = pos(e), o = ptrs[e.pointerId], ids = Object.keys(ptrs);
+  if (count === 1) {
+    if (mode === "plan" || e.shiftKey || e.buttons === 2) { pan(p[0] - o[0], p[1] - o[1]); vel = [0, 0]; }
+    else {
+      var a = (p[0] - o[0]) * 0.008, b = (p[1] - o[1]) * 0.008, now = performance.now(), dtm = Math.max(4, now - moved) / 1000;
+      turn(a, b);
+      moved = now;
+      if (!reduced) vel = [0.5 * vel[0] + 0.5 * a / dtm, 0.5 * vel[1] + 0.5 * b / dtm];
+    }
+  } else if (count === 2) {
+    vel = [0, 0];
+    var other = ptrs[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+    var d0 = Math.hypot(o[0] - other[0], o[1] - other[1]), d1 = Math.hypot(p[0] - other[0], p[1] - other[1]);
+    pan((p[0] - o[0]) / 2, (p[1] - o[1]) / 2);
+    if (d0 > 0 && d1 > 0) zoomAt((p[0] + other[0]) / 2, (p[1] + other[1]) / 2, d1 / d0);
+  }
+  ptrs[e.pointerId] = p;
+  draw();
+});
+function release(e) {
+  if (!ptrs[e.pointerId]) return;
+  delete ptrs[e.pointerId]; count--;
+  if (count > 0) return;
+  dragging = false;
+  if (performance.now() - moved > 90) vel = [0, 0];      /* the pointer rested before it was lifted */
+  var l = Math.hypot(vel[0], vel[1]);
+  if (l > MAXVEL) vel = [vel[0] * MAXVEL / l, vel[1] * MAXVEL / l];
+  wake();
+}
+cv.addEventListener("pointerup", release);
+cv.addEventListener("pointercancel", release);
+cv.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+cv.addEventListener("wheel", function (e) {
+  e.preventDefault(); stopSpin();
+  var p = pos(e);
+  zoomAt(p[0], p[1], Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
+  draw();
+}, { passive: false });
+cv.addEventListener("dblclick", function () { reset(); });
+cv.addEventListener("keydown", function (e) {
+  var step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (step) { if (mode === "plan") pan(-40 * step[0], -40 * step[1]); else turn(0.1 * step[0], 0.1 * step[1]); }
+  else if (e.key === "+" || e.key === "=") { stopSpin(); zoomAt(W / 2, H / 2, 1.5); }
+  else if (e.key === "-") { stopSpin(); zoomAt(W / 2, H / 2, 1 / 1.5); }
+  else return;
+  e.preventDefault(); draw();
+});
+function reset() {
+  vel = [0, 0];
+  if (mode === "plan") { startPlan(); jump.value = "-1"; } else { view = startView(); spinBox.checked = !reduced; }
+  draw(); wake();
+}
+document.getElementById("reset").addEventListener("click", reset);
+document.getElementById("zoom-in").addEventListener("click", function () { stopSpin(); zoomAt(W / 2, H / 2, mode === "plan" ? 4 : 1.6); draw(); });
+document.getElementById("zoom-out").addEventListener("click", function () { stopSpin(); zoomAt(W / 2, H / 2, mode === "plan" ? 0.25 : 1 / 1.6); draw(); });
+document.getElementById("edges").addEventListener("change", draw);
+var jump = document.getElementById("jump");
+(function () {
+  var o = document.createElement("option"); o.value = "-1"; o.textContent = "whole cap"; jump.appendChild(o);
+  for (var i = 3; i < DATA.names.length; i++) { o = document.createElement("option"); o.value = String(i); o.textContent = DATA.names[i]; jump.appendChild(o); }
+})();
+jump.addEventListener("change", function () { planJump(parseInt(jump.value, 10)); draw(); });
+function setMode(m) {
+  mode = m;
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", b.dataset.mode === m ? "true" : "false"); });
+  document.getElementById("spin-wrap").hidden = m === "plan";
+  document.getElementById("edges-wrap").hidden = m === "plan";
+  document.getElementById("jump-wrap").hidden = m !== "plan";
+  document.getElementById("legend").hidden = m !== "plan";
+  document.getElementById("reset").textContent = m === "plan" ? "Back to the whole cap" : "Back to the first view";
+  caption.textContent = CAPTION[m];
+  vel = [0, 0];
+  draw(); wake();
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+  b.addEventListener("click", function () { setMode(b.dataset.mode); });
+});
+function retheme() { readCss(); draw(); }
+if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", retheme); }
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+readCss();
+setMode("schematic");
+if (window.ResizeObserver) new ResizeObserver(resize).observe(cv); else addEventListener("resize", resize);
+resize();
+wake();
+})();
+</script>

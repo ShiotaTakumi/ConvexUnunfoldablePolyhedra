@@ -1,0 +1,11 @@
+{
+ "paths_file": "output/cells/cell0/K256/K256_P1536_L12/paths.jsonl",
+ "records": 902,
+ "digits": 560,
+ "squeeze_log2": -256,
+ "overlap_confirmed": 902,
+ "no_overlap": 0,
+ "unsure": 0,
+ "largest_difference_of_depth_log2": 0.0004992243444803535,
+ "kind": "numerical (Python decimal), independent of mope_search"
+}

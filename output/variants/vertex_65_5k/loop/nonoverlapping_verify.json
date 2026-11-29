@@ -1,0 +1,18 @@
+{
+ "forest_file": "output/variants/vertex_65_5k/loop/nonoverlapping.json",
+ "squeeze_log2": -128,
+ "digits": 589,
+ "pairs_tested": 8911,
+ "overlapping_pairs": 0,
+ "separated_pairs": 8911,
+ "unsure_pairs": 0,
+ "closest_separated_pair": {
+  "faces": [
+   38,
+   93
+  ],
+  "margin_log2": -603.7906725444519
+ },
+ "overlapping_examples": [],
+ "kind": "numerical (Python decimal), independent of the C++ code"
+}

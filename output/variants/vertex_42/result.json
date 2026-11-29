@@ -1,0 +1,35 @@
+{
+ "name": "vertex_42",
+ "removed_rows": [
+  42
+ ],
+ "rows": 70,
+ "faces": 135,
+ "solid_vertices": 272,
+ "squeeze_log2": -128,
+ "prec_bits": 1280,
+ "binaries": {
+  "mope_search": "55a80741c5aa4053",
+  "survivor_loop": "9a57b43527d96859"
+ },
+ "exact_checks": "pass",
+ "rooted_forests": "103683139142092782423870508828164998616576",
+ "seed": {
+  "max_len": 10,
+  "nodes": 78346,
+  "paths": 661,
+  "ambiguous_tests": 0
+ },
+ "loop": {
+  "rounds": 300,
+  "forests_drawn": 1500,
+  "paths_added": 1497,
+  "remaining": "3056317285875495618979033576",
+  "stop": "rounds",
+  "ambiguous_pairs_total": 0,
+  "recheck_failures": 0,
+  "zdd_nodes": 547526,
+  "seconds": 57.0409
+ },
+ "verdict": "survives the screening (not a proof)"
+}
