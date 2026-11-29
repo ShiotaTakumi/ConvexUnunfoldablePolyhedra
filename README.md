@@ -113,4 +113,6 @@ Not run here:
 
 - Licence: Apache License 2.0 ([LICENSE](LICENSE)). Material from other projects and the changes made to it are listed in [NOTICE](NOTICE).
 - Where the files come from, what was left out and what was changed for publication: [PROVENANCE.md](PROVENANCE.md).
-- To cite this repository: [CITATION.cff](CITATION.cff).
+- To cite this repository: [CITATION.cff](CITATION.cff). Archived at Zenodo: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651398.svg)](https://doi.org/10.5281/zenodo.24651398)
+  - All versions: <https://doi.org/10.5281/zenodo.24651398>
+  - Version 0.1.0 (2026-11-29): <https://doi.org/10.5281/zenodo.24651399>
