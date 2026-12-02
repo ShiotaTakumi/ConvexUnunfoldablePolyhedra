@@ -31,7 +31,7 @@ Steps 1 to 3 rest on lemmas 0 to 7 and theorems A and B of [docs/proof.md](docs/
 
 The 141-vertex solid is not a tetrahedron with four equal caps, and its argument is different: in any edge unfolding, counting the 8 edges along which its caps meet shows that one of its five caps unfolds in one piece under a condition that forces an overlap. Its three larger caps use the same kind of clauses (paths and leaves) and a cover of their rim-rooted forests; see [docs/vertex141.md](docs/vertex141.md). The 132-vertex solid is built from the same two cap templates on a tetrahedron, and its argument counts the 6 edges of the tetrahedron, along which its four caps meet; the checks of the caps are the same ([docs/vertex132.md](docs/vertex132.md)). The 118-vertex solid has two caps from the larger template and four from the smaller; its argument counts the 10 edges along which its six caps meet ([docs/vertex118.md](docs/vertex118.md)).
 
-| | Barish's solid | 168-vertex candidate | 141-vertex solid | 132-vertex solid | | 118-vertex solid |
+| | Barish's solid | 168-vertex candidate | 141-vertex solid | 132-vertex solid | 118-vertex solid |
 |---|---|---|---|---|---|
 | Vertices, faces | 276, 548 | 168, 332 | 141, 269 | 132, 256 | 118, 214 |
 | Interior vertices of the cap | 68 | 41 | 40 (three caps), 8 (two caps) | 40 (three caps), 8 (one cap) | 40 (two caps), 8 (four caps) |
