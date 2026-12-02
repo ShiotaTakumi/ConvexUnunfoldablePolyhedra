@@ -199,7 +199,7 @@ Local lemma 2 is checked on each of the two weak caps with their actual coordina
 
 For each weak cap the same list of 186 dual paths is used, on the triangulated cap together with the guard. Each path, when developed, has two end triangles, from distinct true faces or the guard, with intersecting open interiors. This is checked with outward-rounded 4096-bit intervals by the separating axis test. The smallest strict inequality is about $2^{-1439}$ for cap 3 and about $2^{-1247}$ for cap 4.
 
-A subset of 54 of the 186 paths suffices: enumerating all 10,264 spanning trees, every tree contains all edges of at least one of them. A spanning tree that contains all edges of a path places the end faces as in the development of that path. So every spanning tree, and hence every gluing tree in the situation of local lemma 2, gives an overlap.
+Each path requires a set of true edges (the edges it crosses). Among these sets, 54 are inclusion-minimal, and they suffice: enumerating all 10,264 spanning trees, every tree contains all edges of at least one of the 54 sets, hence all edges of some verified path. A spanning tree that contains all edges of a path places the end faces as in the development of that path. So every spanning tree, and hence every gluing tree in the situation of local lemma 2, gives an overlap.
 
 ## 6. Running the check
 
