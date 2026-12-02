@@ -148,4 +148,15 @@ vertex141:
 vertex141-design:
 	cd vertex141 && $(PY141) design.py
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design
+# The 132-vertex solid (about 15 seconds). Needs python-flint and drat-trim; set PY132 to a
+# Python that has python-flint (see README.md).
+PY132 ?= python3
+vertex132:
+	cd vertex132 && $(PY132) verify.py
+
+# The frame of the 132-vertex solid recomputed from the shape of the caps (needs mpmath; not part
+# of the argument).
+vertex132-design:
+	cd vertex132 && $(PY132) design.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design

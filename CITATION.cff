@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 type: software
-title: "Convex Ununfoldable Polyhedra: a check of Barish's counterexample to Dürer's conjecture without Lean, a 168-vertex candidate, and a 141-vertex solid (proof draft)"
+title: "Convex Ununfoldable Polyhedra: a check of Barish's counterexample to Dürer's conjecture without Lean, a 168-vertex candidate, and 141- and 132-vertex solids (proof draft)"
 abstract: >-
   Dürer's conjecture says that every convex polyhedron has an edge unfolding without overlap.
   This repository contains (1) a check, without Lean, of the solid with 276 vertices published
   by R. D. Barish as a counterexample: a proof draft, by ZDD counting and exact rational and
   interval arithmetic, that the solid squeezed vertically by any factor 0 < s <= 2^-128 has no
-  net; and (2) a smaller candidate with 168 vertices and 332 faces, with its own coordinates,
-  for which the same computer checks pass; and (3) a closed convex polyhedron with 141 vertices
+  net; (2) a smaller candidate with 168 vertices and 332 faces, with its own coordinates,
+  for which the same computer checks pass; (3) a closed convex polyhedron with 141 vertices
   and rational coordinates, at the fixed height factor 2^-528, whose edge unfoldings all overlap
-  according to computer checks of a different argument. Status: the computer part passes; the lemmas have
+  according to computer checks of a different argument; and (4) a closed convex polyhedron with 132 vertices, built from the same caps on a tetrahedron and checked in the same way. Status: the computer part passes; the lemmas have
   not yet been checked by a person.
 authors:
   - family-names: Shiota
@@ -23,7 +23,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-9786-9751"
 repository-code: "https://github.com/ShiotaTakumi/ConvexUnunfoldablePolyhedra"
 license: Apache-2.0
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-02"
 doi: 10.5281/zenodo.24651398
 identifiers:

@@ -52,6 +52,35 @@ copied here for publication.
   repository.
 - Left out: the notes and intermediate solids of the search for smaller solids.
 
+## The 132-vertex solid (added in version 0.3.0)
+
+- Taken on 2026-12-02 from the working tree of the private repository `DurerProblem` (on top of
+  commit `aa45520`; directory `contrib/TonanKamata/vertex_reduction/closed132/` and the files it
+  reads from neighbouring directories), into `vertex132/`. The directory `closed132/` was not yet
+  committed there. Its files as taken (SHA-256, before the changes listed below):
+
+  | File in `closed132/` | SHA-256 |
+  |---|---|
+  | `construct.py` | `06bf4d7e2b24e56ca718599610b37bc4d9f5fc8216622486a412f17582a46b9f` |
+  | `design.py` | `010947400f887f87e90d1aaefe6615ced5f1c7cdadfa342f514c8ec8fb804f36` |
+  | `strong.py` | `463c2b42f0176c05ff37738b0d747a5c2799685129e8ad30c62453f38a8340fd` |
+  | `verify.py` | `5bcf3d7915874d0dfddb634ae9f20e3595c422a08dab949d238a65af70cde870` |
+  | `weak.py` | `268a1205b4260cfab584348d3bee2142ab6276039667cda2186223b76d5493c6` |
+  | `construction.json` | `df5886fa09625f40e6af2737f6ba3df57b56ffd02e0849ddd7867dc7447b6f07` |
+  | `solid.json.gz` | `6a6fae77f28451f2e20eb44ac4c3d667636fe99390bd8d250a6dab9a451e078f` |
+
+- `verify.py`, `construction.json` and `solid.json.gz` were taken unchanged. The two templates, their
+  clauses and the cover are those of `vertex141/`: `strong_cap/`, `weak_cap/` and the helper files
+  `vectors.py`, `geometry.py`, `design_tools.py`, `chart.py` and `trees.py` are copies of the files
+  in `vertex141/` (only the first line of `vectors.py` differs). The helper functions that
+  `construct.py` imported from `closed141/` were copied into it; in `design.py`, `strong.py` and
+  `weak.py` the imports and paths were changed to match, the check of the cover was moved into
+  `strong.py`, and the command line argument naming the data directory was renamed to `folder`, as
+  for `vertex141/`. No number, coordinate or check was changed: `verify.py` gives the same output as
+  in the private repository, and `design.py` reproduces `construction.json`.
+- `docs/vertex132.md` was written for this repository from the Japanese notes of the private
+  repository.
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are

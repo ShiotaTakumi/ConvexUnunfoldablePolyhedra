@@ -4,18 +4,19 @@ Dürer's conjecture says that every convex polyhedron has an edge unfolding with
 
 > **Status: a proof draft, not a proof.** Everything that a computer checks here passes. The lemmas that connect those checks to the claims **have not yet been checked by a person** (they were written with an AI assistant, Claude). Until they are checked, nothing here should be cited as proved.
 
-This repository, by Takumi Shiota (University of Hyogo) and Tonan Kamata (Japan Advanced Institute of Science and Technology), contains three things.
+This repository, by Takumi Shiota (University of Hyogo) and Tonan Kamata (Japan Advanced Institute of Science and Technology), contains four things.
 
 1. **A check of Barish's solid that does not use Lean.** The solid has 276 vertices and 548 faces. With ZDD counting and exact rational and interval arithmetic we obtain a proof draft that the solid, squeezed vertically by any factor 0 < s ≤ 2^-128, has no net. The computer part passes. Barish states his claim for 0 < s ≤ 2^-32768, which lies inside this range.
 2. **A smaller candidate.** A solid with 168 vertices and 332 faces: a tetrahedron with a cap of 41 interior vertices on each face, where Barish's cap has 68. Its coordinates are ours. The same computer checks pass for 0 < s ≤ 2^-128.
 3. **A 141-vertex solid of another kind.** A closed convex polyhedron with rational coordinates, 141 vertices and 269 faces (260 triangles and 9 quadrilaterals), built on a frame of five vertices whose surface is divided into five caps of two kinds; one of the caps contains the quadrilateral face X D U r₀. Its height factor is fixed at 2^-528; the claim is made for this one solid only. The computer checks that every edge unfolding of it overlaps pass ([docs/vertex141.md](docs/vertex141.md)).
+4. **A 132-vertex solid of the same kind.** A closed convex polyhedron with rational coordinates, 132 vertices and 256 faces (252 triangles and 4 quadrilaterals): a tetrahedron with four caps, three made from the larger cap template of the 141-vertex solid and one from the smaller. Its height factor is fixed at 2^-528; the claim is made for this one solid only. The computer checks that every edge unfolding of it overlaps pass ([docs/vertex132.md](docs/vertex132.md)).
 
 ## How independent this is
 
 - From Barish's repository we used only the coordinate tables: `incoming/barish-02aa6aa/FlatDurer/Coordinates.lean` (Apache License 2.0), read as data.
 - We read the overview in his README. We did not read his Lean proofs, and we did not run them. Lean is not used anywhere in this repository.
 - The 168-vertex candidate is not his template with vertices removed. It is built from formulas ([docs/coordinates.md](docs/coordinates.md), section 9; `python/durer/unit.py`).
-- The 141-vertex solid uses none of his coordinates. It is built by `vertex141/construct.py` from the data in `vertex141/`.
+- The 141- and 132-vertex solids use none of his coordinates. They are built by `vertex141/construct.py` and `vertex132/construct.py` from the data in their directories.
 
 ## The argument
 
@@ -27,26 +28,26 @@ The first two solids are a tetrahedron with the same *cap* glued onto each of it
 
 Steps 1 to 3 rest on lemmas 0 to 7 and theorems A and B of [docs/proof.md](docs/proof.md). The lemmas are the part that a person has not yet checked.
 
-The 141-vertex solid is not a tetrahedron with four equal caps, and its argument is different: in any edge unfolding, counting the 8 edges along which its caps meet shows that one of its five caps unfolds in one piece under a condition that forces an overlap. Its three larger caps use the same kind of clauses (paths and leaves) and a cover of their rim-rooted forests; see [docs/vertex141.md](docs/vertex141.md).
+The 141-vertex solid is not a tetrahedron with four equal caps, and its argument is different: in any edge unfolding, counting the 8 edges along which its caps meet shows that one of its five caps unfolds in one piece under a condition that forces an overlap. Its three larger caps use the same kind of clauses (paths and leaves) and a cover of their rim-rooted forests; see [docs/vertex141.md](docs/vertex141.md). The 132-vertex solid is built from the same two cap templates on a tetrahedron, and its argument counts the 6 edges of the tetrahedron, along which its four caps meet; the checks of the caps are the same ([docs/vertex132.md](docs/vertex132.md)).
 
-| | Barish's solid | 168-vertex candidate | 141-vertex solid |
-|---|---|---|---|
-| Vertices, faces | 276, 548 | 168, 332 | 141, 269 |
-| Interior vertices of the cap | 68 | 41 | 40 (three caps), 8 (two caps) |
-| Rim-rooted forests of the cap | 450781154655071015184042386828186604506624 (about 4.5 × 10^41) | 10460311329042987930029824 (about 1.0 × 10^25) | 2247851612225363333449728 (about 2.2 × 10^24), for the caps with 40 |
-| Clauses (seeds + leaves) | 902 + 27,585 | 546 + 353 | 349 paths + 200 leaves; 186 paths for each cap with 8 |
-| Inequalities (C1) to (C4), all four cells | pass for all 0 < s ≤ 2^-128 | pass for all 0 < s ≤ 2^-128 | overlaps checked on the actual coordinates, height factor 2^-528 only |
-| Forests left by the cover | 0 | 0 | 0 (and 0 of the 10,264 spanning trees for each cap with 8) |
-| Written up in | [docs/proof.md](docs/proof.md) | [docs/small.md](docs/small.md), section 8 | [docs/vertex141.md](docs/vertex141.md) |
-| Results | `output/proof/` | `output/small/unit/` | `vertex141/` (printed by `make vertex141`) |
+| | Barish's solid | 168-vertex candidate | 141-vertex solid | 132-vertex solid |
+|---|---|---|---|---|
+| Vertices, faces | 276, 548 | 168, 332 | 141, 269 | 132, 256 |
+| Interior vertices of the cap | 68 | 41 | 40 (three caps), 8 (two caps) | 40 (three caps), 8 (one cap) |
+| Rim-rooted forests of the cap | 450781154655071015184042386828186604506624 (about 4.5 × 10^41) | 10460311329042987930029824 (about 1.0 × 10^25) | 2247851612225363333449728 (about 2.2 × 10^24), for the caps with 40 | the same as for the 141-vertex solid |
+| Clauses (seeds + leaves) | 902 + 27,585 | 546 + 353 | 349 paths + 200 leaves; 186 paths for each cap with 8 | 349 paths + 200 leaves; 186 paths for the cap with 8 |
+| Inequalities (C1) to (C4), all four cells | pass for all 0 < s ≤ 2^-128 | pass for all 0 < s ≤ 2^-128 | overlaps checked on the actual coordinates, height factor 2^-528 only | overlaps checked on the actual coordinates, height factor 2^-528 only |
+| Forests left by the cover | 0 | 0 | 0 (and 0 of the 10,264 spanning trees for each cap with 8) | 0 (and 0 of the 10,264 spanning trees for the cap with 8) |
+| Written up in | [docs/proof.md](docs/proof.md) | [docs/small.md](docs/small.md), section 8 | [docs/vertex141.md](docs/vertex141.md) | [docs/vertex132.md](docs/vertex132.md) |
+| Results | `output/proof/` | `output/small/unit/` | `vertex141/` (printed by `make vertex141`) | `vertex132/` (printed by `make vertex132`) |
 
 ## What is not done
 
 - The lemmas ([docs/proof.md](docs/proof.md), sections 2 to 8) have not been checked by a person. An AI agent that had not seen them before reviewed them once; that does not replace a person.
 - The code of the checker (`python/durer/certify.py`) and of the ZDD filter (`cpp/survivor_loop/src/branch_filter.hpp`) has not been read by a person.
 - We have not compared our argument with Barish's proof.
-- The lemmas of [docs/vertex141.md](docs/vertex141.md) (the reduction to the two local lemmas, and the overlap lemmas it uses) have not been checked by a person, and the code in `vertex141/` has not been read by a person. For the 141-vertex solid only the height factor 2^-528 is checked.
-- We do not know whether a convex polyhedron with fewer than 141 vertices and no net exists. For the 168-vertex candidate we computed: if any one of the 41 interior vertices of its cap is removed, a rim-rooted forest without overlap appears in the first-order model (`make unit-removal`). That says this cap cannot lose a vertex; it says nothing about other designs.
+- The lemmas of [docs/vertex141.md](docs/vertex141.md) and [docs/vertex132.md](docs/vertex132.md) (the reduction to the two local lemmas, and the overlap lemmas it uses) have not been checked by a person, and the code in `vertex141/` and `vertex132/` has not been read by a person. For the 141- and 132-vertex solids only the height factor 2^-528 is checked.
+- We do not know whether a convex polyhedron with fewer than 132 vertices and no net exists. For the 168-vertex candidate we computed: if any one of the 41 interior vertices of its cap is removed, a rim-rooted forest without overlap appears in the first-order model (`make unit-removal`). That says this cap cannot lose a vertex; it says nothing about other designs.
 
 ## Looking at the candidate
 
@@ -57,7 +58,7 @@ The 141-vertex solid is not a tetrahedron with four equal caps, and its argument
 
 ## Running the checks
 
-Needed: Python 3 (standard library only; tested with 3.12), a C++17 compiler, MPFR and GMP, CMake, git, make. On macOS: `brew install mpfr cmake`. For `make vertex141` only: Python 3.11 or newer with [python-flint](https://pypi.org/project/python-flint/), and [drat-trim](https://github.com/marijnheule/drat-trim) on the command path; for `make vertex141-design` also [mpmath](https://pypi.org/project/mpmath/). With [uv](https://docs.astral.sh/uv/), `make vertex141 PY141="uv run --python 3.12 --with python-flint --with mpmath python"` fetches the two Python packages.
+Needed: Python 3 (standard library only; tested with 3.12), a C++17 compiler, MPFR and GMP, CMake, git, make. On macOS: `brew install mpfr cmake`. For `make vertex141` and `make vertex132` only: Python 3.11 or newer with [python-flint](https://pypi.org/project/python-flint/), and [drat-trim](https://github.com/marijnheule/drat-trim) on the command path; for `make vertex141-design` and `make vertex132-design` also [mpmath](https://pypi.org/project/mpmath/). With [uv](https://docs.astral.sh/uv/), `make vertex141 PY141="uv run --python 3.12 --with python-flint --with mpmath python"` fetches the two Python packages (and likewise with `PY132` for `make vertex132`).
 
 ```bash
 make deps
@@ -83,6 +84,8 @@ make check
 | `make proof-selftest` | Checks that are not part of the argument: exhaustive tests on small caps, the certificates against real unfoldings, the displacement identity, the cover on sampled forests | 2 min |
 | `make vertex141` | The 141-vertex solid: rebuilds the coordinates and compares them with the stored ones, checks convexity exactly, checks the overlaps of all clauses and paths on the actual coordinates, and checks both covers | 15 s |
 | `make vertex141-design` | The 141-vertex solid: recomputes the frame and the stretch factors from the shape of the caps and compares it with the stored rationals (not part of the argument) | 1 s |
+| `make vertex132` | The 132-vertex solid: the same checks as `make vertex141` | 15 s |
+| `make vertex132-design` | The 132-vertex solid: recomputes the frame and the stretch factor from the shape of the caps and compares it with the stored rationals (not part of the argument) | 1 s |
 | `make small`, `make simple` | A second, smaller list of clauses for Barish's solid, and three caps with readable coordinates | 2 min, 7 min |
 
 ### What was run here
@@ -93,6 +96,7 @@ On 2026-11-29 every target of the table was run inside this repository alone (ma
 - `make proof`: on each of the four cells, leaves 27,585 / 27,585 and seeds 902 / 902; the cover leaves 0 forests. The four certificates and `output/proof/cover.json` came out identical, byte for byte, to the ones made in the private working repository.
 - `make unit`: 0 forests left in the first-order model, leaves 353 / 353 and seeds 546 / 546 on each of the four cells, the cover leaves 0 forests. The cap, the clause lists, the summary and the cover result came out identical, byte for byte.
 - On 2026-12-02, `make vertex141` and `make vertex141-design` (Python 3.12 with python-flint and mpmath through uv, drat-trim from Homebrew): the coordinates rebuilt equal the stored ones; 37,113 strict sign checks of convexity; in each of the three caps with 40 interior vertices, 349 paths and 200 leaf clauses verified; in each of the two caps with 8, 0 of the 10,264 spanning trees left; the cover of the rim-rooted forests verified by drat-trim; the frame and the stretch factors match the stored rationals.
+- On 2026-12-02, `make vertex132` and `make vertex132-design` in the same way: the coordinates rebuilt equal the stored ones; 33,020 strict sign checks of convexity; in each of the three caps with 40 interior vertices, 349 paths and 200 leaf clauses verified; in the cap with 8, 0 of the 10,264 spanning trees left; the cover verified by drat-trim; the frame and the stretch factor match the stored rationals. `make check` again: 40 PASS, 0 FAIL.
 - `make unit-removal`: 45 PASS, 0 FAIL. `make proof-selftest`, `make small`, `make simple`: no error.
 
 Not run here:
@@ -118,6 +122,8 @@ Not run here:
 | `output/` | Results: clause lists, certificates, covers, summaries |
 | `docs/vertex141.md` | The 141-vertex solid: construction, the two local lemmas, the global argument, what the computer checks |
 | `vertex141/` | The 141-vertex solid: its data, the scripts that build and check it, and the viewer page |
+| `docs/vertex132.md` | The 132-vertex solid: construction, the counting argument on the tetrahedron, what the computer checks |
+| `vertex132/` | The 132-vertex solid: its data and the scripts that build and check it |
 | `tools/small/` | One-off scripts of the exploration |
 
 ## Licence, sources, citation
