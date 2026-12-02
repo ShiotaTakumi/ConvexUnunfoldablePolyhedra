@@ -19,6 +19,39 @@ copied here for publication.
   | `python/durer/mma_colors.txt` | `b6558518cc8d6f94ba5fde15e12d33a8694b22cd2a46911b2d2eaae1b9b95c5f` |
   | `tools/small/mma_colors.wls` | `c5bd015ee3dfcd63fc313cce535e9f60841105d3f5686adc23d8a83724a9bef2` |
 
+## The 141-vertex solid (added in version 0.2.0)
+
+- Taken on 2026-12-02 from the working tree of the private repository `DurerProblem` (on top of
+  commit `81b095b`; directory `contrib/TonanKamata/vertex_reduction/closed141/` and the files it
+  reads from neighbouring directories), into `vertex141/`. The directory `closed141/` was not yet
+  committed there. Its files as taken (SHA-256, before the changes listed below):
+
+  | File in `closed141/` | SHA-256 |
+  |---|---|
+  | `construct.py` | `fd8e5ce861f652c8bf9d184bd7cd1725503f35b4d4dc9ee55a48ccbe1c63984b` |
+  | `design.py` | `97d91445bdde37534e1581f0b097772c90f231965ee52d5109a54705f3d05e90` |
+  | `strong.py` | `0ccdee5ce893e1ce8f621d6fa69a08f4f9eae5195f1dd8d93f7003c600fda3bb` |
+  | `verify.py` | `7e47beefdd32566a864d13911cd4289c90e52e074d3ff23c956b9c3f7c2d1e97` |
+  | `weak.py` | `5e15fc3d5a15ce6dfd120f79eef09275d7f5bce7c830420b366158b5730a2981` |
+  | `construction.json` | `9b3830ca1b8a6e3b0657235cc39975c7b6242c70e6b00cc24ee59bf2f39899a6` |
+  | `solid.json.gz` | `596aeb3906df14c59d8466199f8b545503c9e9ce719c9bec0a92dae46ac7a618` |
+  | `viewer.html` | `09982e6534c95463b376f685ad85c28f5e13671af05fd41573b77f7f65f96a36` |
+
+- Files were gathered into one directory: the cap with 40 interior vertices and the files of its
+  cover went to `vertex141/strong_cap/`, and the cap with 8 interior vertices and its checking
+  code went to `vertex141/weak_cap/` (`cap.json`, `develop.py` and `tree_cover.py` were renamed
+  from the names used during the search). Helper functions that the scripts imported from other
+  directories were copied into `vectors.py`, `geometry.py`, `design_tools.py`, `chart.py` and
+  `trees.py`; the check of the cover, which was a separate script, was moved into `strong.py`.
+  The paths inside the scripts were changed to match, and the command line argument naming the
+  data directory of `strong.py` and `weak.py` was renamed to `folder`. No number, coordinate or
+  check was changed: `verify.py` gives the same output as in the private repository, and
+  `design.py` reproduces `construction.json`.
+- The texts of `vertex141/viewer.html` were put into English.
+- `docs/vertex141.md` was written for this repository from the Japanese notes of the private
+  repository.
+- Left out: the notes and intermediate solids of the search for smaller solids.
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are

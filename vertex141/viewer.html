@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+<title>141-vertex polyhedron</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html>body{padding:0}</style>
+</head>
+<body>
+<main style="max-width:52rem;margin:0 auto;padding:1rem">
+<div id="ear141-model">
+<style>
+#ear141-model {display:grid;gap:calc(var(--font-size-base,14px)*.7);min-width:0}
+#ear141-model .heading {display:flex;gap:.3em 1em;flex-wrap:wrap;align-items:baseline}
+#ear141-model .model {display:block;width:100%;height:clamp(260px,55vw,410px);cursor:grab;touch-action:none;user-select:none}
+#ear141-model .model:active {cursor:grabbing}
+#ear141-model .model text {fill:var(--foreground);stroke:var(--background);paint-order:stroke;stroke-width:3.8px;stroke-linejoin:round;font:inherit;pointer-events:none}
+#ear141-model .legend {display:flex;align-items:center;flex-wrap:wrap;gap:.4em 1.1em}
+#ear141-model .swatch {display:inline-block;width:.82em;height:.82em;vertical-align:-.04em;margin-right:.32em;background:var(--tone)}
+</style>
+<div class="heading"><h2>The 141-vertex convex polyhedron</h2><span class="text-small text-muted">408 edges · 269 faces</span></div>
+<div class="viz-controls">
+  <label class="form-label">View
+    <select class="form-select" data-mode><option value="structure">Schematic of the structure</option><option value="actual">True proportions</option></select>
+  </label>
+  <label class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" data-edges checked><span class="form-check-label">Show the edges of each face</span></label>
+</div>
+<svg class="model" role="img" aria-label="The 141-vertex solid: a weak cap is attached to each of the edges XD and DU of the quadrilateral face."></svg>
+<div class="legend text-small">
+  <span><i class="swatch" style="--tone:var(--viz-series-2)"></i>Quadrilateral face XDUr0</span>
+  <span><i class="swatch" style="--tone:var(--viz-series-1)"></i>Weak cap on XD</span>
+  <span><i class="swatch" style="--tone:var(--viz-series-3)"></i>Weak cap on DU</span>
+</div>
+<div class="viz-row"><button class="btn" type="button" data-turn="left">Turn left</button><button class="btn" type="button" data-turn="up">Turn vertically</button><button class="btn" type="button" data-turn="reset">Initial view</button></div>
+<div class="text-small text-muted" data-status aria-live="polite"></div>
+<script type="application/json" data-shape>{"S":[[-1.36,-0.1,0],[1.34,-0.13,0],[-0.12,-1.28,0],[-0.08,0.98,0],[0.04,-0.06,1.48],[0.3670068558821325,-0.6135020386265438,0.0],[0.37222027085952175,-0.754608153619927,0.0],[0.5789200409588501,-0.7114842339092053,0.0],[0.2695739112955986,-0.8100450526161601,0.0],[0.5916397470257357,-0.7088305126065221,0.0],[0.6538847410014145,-0.5130878494841262,0.0],[0.4373081159032832,-0.6355028135033732,0.0],[0.393992790883657,-0.6599858063072227,0.0],[0.39943592088969115,-0.6363302194790468,0.0],[0.7528884623621348,-0.4318262416707883,0.0],[0.7726892066342786,-0.4155739201081207,0.0],[0.6308615082928487,-0.48696740013515066,0.0],[0.3399617053717581,-0.7125241389532885,0.0],[0.3287679249166514,-0.7012713497882491,0.0],[0.32652916882563016,-0.6990207919552411,0.0],[0.34076798320813806,-0.6712647267900113,0.0],[0.3622395639048874,-0.6831941001155643,0.0],[0.3666951356115132,-0.6773280923480195,0.0],[0.3653138517995108,-0.6580080770300424,0.0],[0.37767859659149544,-0.877434160505719,0.0],[0.5349448171102064,-0.7503025681053228,0.0],[0.5663980612139484,-0.7248762496252432,0.0],[0.5600876397610015,-0.7288876838799239,0.0],[0.30288837786268397,-0.9365534879075448,0.0],[0.2879303341169215,-0.9483773533879091,0.0],[0.3899129176461519,-0.8654716917348861,0.0],[0.8058516735145725,-0.5401745451211037,0.0],[0.6373340311570294,-0.6696535296437847,0.0],[0.6036305026855204,-0.6955493265483204,0.0],[0.6066281916004668,-0.6922290300337702,0.0],[0.8813645484312459,-0.4809044494460055,0.0],[0.8964671234145803,-0.4690504303109857,0.0],[0.7855839042682254,-0.5538130378887322,0.0],[0.1977641917449538,-0.924947352985094,0.0],[0.2970308738221501,-0.8134186900973257,0.0],[0.31688421023758934,-0.791112957519772,0.0],[0.32871178497308706,-0.7863799337456748,0.0],[0.1699959027474985,-0.9666648685920568,0.0],[0.16444224494800735,-0.9750083717134487,0.0],[0.23555280618500918,-0.8987604646418108,0.0],[-0.21145580629304603,-0.5823540491248033,0.6585574923225107],[-0.1365441955604427,-0.727213143889621,0.5792087771550364],[-0.0526191986782295,-0.6774782748518241,0.7189831343560598],[-0.16080393267994697,-0.7868708610174764,0.48996862237215943],[-0.0474546970849619,-0.6744177348467153,0.7275844440644864],[-0.11574228495379305,-0.4716463942403841,0.8761907680105439],[-0.16414009116868006,-0.6031171408148825,0.6847256511280814],[-0.1738196524116575,-0.6294112901297826,0.646432627751589],[-0.18313851662446118,-0.604960826689823,0.6632385904007272],[-0.10657133174679655,-0.38554763737261494,0.9784619194470912],[-0.1047371411053973,-0.3683278859990611,0.9989161497344006],[-0.1409214263817466,-0.4454098574988263,0.8786451871680004],[-0.17463189982627744,-0.684815252519548,0.5858450274562252],[-0.1861331742206343,-0.6735459059885487,0.5861950974793716],[-0.18843342909950567,-0.6712920366823488,0.5862651114840008],[-0.1953408032043953,-0.642397330598567,0.6103392337619611],[-0.17822239037731769,-0.6540923025772916,0.6152951479520488],[-0.17894048848752575,-0.6479477125888402,0.6211851720512137],[-0.18953956171929642,-0.6281313547636448,0.6316792707752575],[-0.07086532504091546,-0.8532817954947433,0.510650003089206],[-0.055298326201936726,-0.7185202450038999,0.6719691170015167],[-0.05218492643414094,-0.6915679349057309,0.7042329397839786],[-0.0533674837714357,-0.6958554849204845,0.6983950637138514],[-0.07895440323944916,-0.9159927227712757,0.4347133200239671],[-0.08057221887915586,-0.9285349082265817,0.4195259834109188],[-0.07071527359894485,-0.8406686352832271,0.5244074792636484],[-0.023942248117838544,-0.4954933339562816,0.9446884646276682],[-0.04407759041598355,-0.6329621346360069,0.775760923021584],[-0.04810465887561253,-0.6604558947719518,0.7419754147003669],[-0.0482671493232752,-0.6569654347532611,0.7455731573593369],[-0.015559754410017706,-0.4326085254468605,1.0211138216962075],[-0.013883255668453533,-0.4200315637449763,1.0363988931099157],[-0.02735406958556691,-0.5100394546812204,0.9254986163873944],[-0.13880692649843673,-0.9068242927719878,0.3831732730770908],[-0.14499606723675787,-0.7896172394249225,0.503230671359372],[-0.14623389538442208,-0.7661758287555094,0.5272421510158285],[-0.14259138606054084,-0.7610020706900174,0.5365605331767456],[-0.13169043701503608,-0.9504202195279199,0.34345829449888554],[-0.13026713911835588,-0.9591394048791054,0.3355152987832443],[-0.13283392389794488,-0.878924256098882,0.41939412347905536],[0.5700286540603526,-0.2496978915456149,0.6585574923225107],[0.7380294153856037,-0.17602076829955482,0.5792087771550364],[0.6962778785573979,-0.10559014647436551,0.7189831343560598],[0.7992114062854795,-0.19379317977105692,0.48996862237215943],[0.6937086097283117,-0.10125604969576789,0.7275844440644864],[0.4638570124409237,-0.17245810355382557,0.8761907680105439],[0.5994226401922015,-0.20720235857603692,0.6847256511280814],[0.626535765742457,-0.21415120958047923,0.646432627751589],[0.5986623533316706,-0.2236838199007104,0.6632385904007272],[0.3718043525664611,-0.16936949934792114,0.9784619194470912],[0.3533938205915686,-0.16875177850674028,0.9989161497344006],[0.43174227573946056,-0.19593972313342545,0.8786451871680004],[0.686510357553492,-0.21169552646745277,0.5858450274562252],[0.6726164806212533,-0.222380572143916,0.5861950974793716],[0.6698377052348061,-0.2245175812792086,0.5862651114840008],[0.6374942799721374,-0.2321986816562465,0.6103392337619611],[0.6526658314147723,-0.21658522057712182,0.6152951479520488],[0.6458969261870284,-0.21756315939905554,0.6211851720512137],[0.6228638038873842,-0.22794875717393068,0.6316792707752575],[0.8843082824488621,-0.11147774821267929,0.510650003089206],[0.7404038657393504,-0.10558475881007177,0.6719691170015167],[0.7116229823974479,-0.10440616092955024,0.7042329397839786],[0.7161015755647318,-0.1051936887379958,0.6983950637138514],[0.9511510582192493,-0.11495778608319102,0.4347133200239671],[0.9645196133733261,-0.11565379365729325,0.4195259834109188],[0.8706495167166578,-0.11206724207161657,0.5244074792636484],[0.503058282448862,-0.09094890205883312,0.9446884646276682],[0.6492353874784811,-0.1006756869037173,0.775760923021584],[0.6784708084844046,-0.10262104387269408,0.7419754147003669],[0.6746613581734278,-0.10296229241692562,0.7455731573593369],[0.4360695364801184,-0.0872226272203147,1.0211138216962075],[0.4226717872863696,-0.08647737225261098,1.0363988931099157],[0.5183397341079619,-0.09309671531576373,0.9254986163873944],[0.9325116610893087,-0.1677363944220971,0.3831732730770908],[0.8044866885647101,-0.17983507393913084,0.503230671359372],[0.7788816940597904,-0.18225480984253759,0.5272421510158285],[0.7737992660033679,-0.1793702173604077,0.5365605331767456],[0.9808307952107498,-0.15903295010074278,0.34345829449888554],[0.9904946220350375,-0.15729226123647183,0.3355152987832443],[0.9031182775437969,-0.1641153265455898,0.41939412347905536],[-0.36560015588464534,0.3181722525331254,0.545771628994544],[-0.12669524551831646,0.43824629773967255,0.6514653156664069],[-0.18151597817614964,0.6251558846453624,0.34909197194076386],[-0.19978955572876073,0.6874590802805922,0.24830085736554952],[-0.1537685113016368,0.7642049883086514,0.1991309431021044],[-0.046360093530787225,0.3279033515198753,0.8824629773967265],[-0.030795011691348406,0.5084879189399844,0.6653078721745909],[-0.05238503507404521,0.6054637568199532,0.5159236165237725],[0.494676539360873,0.18185697583787996,0.545771628994544],[0.6573655494933749,-0.012887763055339051,0.6514653156664069],[0.8893452844894779,-0.0009099766173031988,0.34909197194076386],[0.9666718628215121,0.0030826188620420875,0.24830085736554952],[1.0653390491036632,-0.0426091192517537,0.1991309431021044],[0.5228059236165239,-0.05538581449727203,0.8824629773967265],[0.7503507404520655,-0.094423226812159,0.6653078721745909],[0.8710522213561965,-0.09326968043647701,0.5159236165237725]],"P":[[-0.6573811213626686,-1.3,2.0706871631374866e-38],[0.6573811213626686,1.2704755145493258,2.0706871631374866e-38],[0.6278566359119944,1.3,2.0706871631374866e-38],[0.6573811213626686,1.2704755145493258,2.0706871631374866e-38],[0.6573811213626686,1.2704755145493258,-2.0706871631374866e-38],[0.6343151171043293,1.2833924769339957,2.0706871631374866e-38],[0.6343165003043527,1.283391751897851,2.0706871631374866e-38],[0.6347344635690333,1.283766631110498,2.0706871631374866e-38],[0.6343164879831392,1.2833917835755704,2.0706871631374866e-38],[0.6355050833382881,1.2844578146588155,2.0706871631374866e-38],[0.6343164814415344,1.283391761686719,2.0706871631374866e-38],[0.6343164815936798,1.283391761619454,2.0706871631374866e-38],[0.634316481608053,1.2833917616470674,2.0706871631374866e-38],[0.634316481600858,1.283391761633265,2.0706871631374866e-38],[0.634496671361715,1.2832908489002555,2.0706871631374866e-38],[0.6344966636241122,1.2832908350831433,2.0706871631374866e-38],[0.6344966674929118,1.2832908419917004,2.0706871631374866e-38],[0.6343164692647204,1.2833917929932097,2.0706871631374866e-38],[0.6343164694134301,1.2833917929245477,2.0706871631374866e-38],[0.6343164694208562,1.2833917929392835,2.0706871631374866e-38],[0.6343164694171407,1.283391792931917,2.0706871631374866e-38],[0.6343164694871514,1.283391792656996,2.0706871631374866e-38],[0.634316469427009,1.2833917926114538,2.0706871631374866e-38],[0.6343164694570572,1.2833917926342366,2.0706871631374866e-38],[0.6354922028258221,1.2844489965282864,2.0706871631374866e-38],[0.6354923077605535,1.2844490591306184,2.0706871631374866e-38],[0.6354923207009504,1.2844490402785724,2.0706871631374866e-38],[0.6354923142254791,1.2844490496998473,2.0706871631374866e-38],[0.6354249566958938,1.2845667604387518,2.0706871631374866e-38],[0.635402163144687,1.2845556035525973,2.0706871631374866e-38],[0.6354135592726536,1.2845611812379318,2.0706871631374866e-38],[0.6354944246466905,1.284446203690497,2.0706871631374866e-38],[0.6354945022483005,1.2844462996056263,2.0706871631374866e-38],[0.6354944852592553,1.2844463152398695,2.0706871631374866e-38],[0.6354944937484587,1.284446307417991,2.0706871631374866e-38],[0.6356585928392269,1.2843263708179506,2.0706871631374866e-38],[0.6356381674071798,1.2842942850488144,2.0706871631374866e-38],[0.6356483792516245,1.2843103274148728,2.0706871631374866e-38],[0.6343164881515934,1.2833917831424766,2.0706871631374866e-38],[0.6343164881502773,1.28339178314586,2.0706871631374866e-38],[0.6343164881502773,1.28339178314586,2.0706871631374866e-38],[0.6343164881502773,1.28339178314586,2.0706871631374866e-38],[0.6342660205559715,1.283521534836676,2.0706871631374866e-38],[0.6342660205559715,1.283521534836676,2.0706871631374866e-38],[0.6342660205559715,1.283521534836676,2.0706871631374866e-38],[0.6343151171043293,1.2833924769339957,6.938350955086663e-39],[0.6343165003043527,1.283391751897851,6.936716147344707e-39],[0.6347344635690333,1.283766631110498,6.718330067573634e-39],[0.6343164879831392,1.2833917835755704,6.936742411831943e-39],[0.6355050833382881,1.2844578146588155,6.315680732995718e-39],[0.6343164814415344,1.283391761686719,6.936738395648332e-39],[0.6343164815936798,1.283391761619454,6.936738221620534e-39],[0.634316481608053,1.2833917616470674,6.936738220941661e-39],[0.634316481600858,1.283391761633265,6.936738221291121e-39],[0.634496671361715,1.2832908489002555,6.720772976265097e-39],[0.6344966636241122,1.2832908350831433,6.720773828115417e-39],[0.6344966674929118,1.2832908419917004,6.72077340219234e-39],[0.6343164692647204,1.2833917929932097,6.936764352336427e-39],[0.6343164694134301,1.2833917929245477,6.936764180885652e-39],[0.6343164694208562,1.2833917929392835,6.936764180752471e-39],[0.6343164694171407,1.283391792931917,6.936764180821918e-39],[0.6343164694871514,1.283391792656996,6.936763987538004e-39],[0.634316469427009,1.2833917926114538,6.936764022860355e-39],[0.6343164694570572,1.2833917926342366,6.936764005226233e-39],[0.6354922028258221,1.2844489965282864,6.323679714488611e-39],[0.6354923077605535,1.2844490591306184,6.323610262433444e-39],[0.6354923207009504,1.2844490402785724,6.323589367980763e-39],[0.6354923142254791,1.2844490496998473,6.323599817953485e-39],[0.6354249566958938,1.2845667604387518,6.441446078152743e-39],[0.635402163144687,1.2845556035525973,6.457665030257466e-39],[0.6354135592726536,1.2845611812379318,6.449555810528454e-39],[0.6354944246466905,1.284446203690497,6.320298227377616e-39],[0.6354945022483005,1.2844462996056263,6.320269889891893e-39],[0.6354944852592553,1.2844463152398695,6.320293091637567e-39],[0.6354944937484587,1.284446307417991,6.320281493550559e-39],[0.6356585928392269,1.2843263708179506,6.110592971825212e-39],[0.6356381674071798,1.2842942850488144,6.1148777898486e-39],[0.6356483792516245,1.2843103274148728,6.112735958377005e-39],[0.6343164881515934,1.2833917831424766,6.936742052747157e-39],[0.6343164881502773,1.28339178314586,6.936742055552506e-39],[0.6343164881502773,1.28339178314586,6.936742055552506e-39],[0.6343164881502773,1.28339178314586,6.936742055552506e-39],[0.6342660205559715,1.283521534836676,7.044321190080186e-39],[0.6342660205559715,1.283521534836676,7.044321190080186e-39],[0.6342660205559715,1.283521534836676,7.044321190080186e-39],[0.6573811213626686,1.2704755145493258,6.902290543791622e-39],[0.6573811213626686,1.2704755145493258,6.900658074562057e-39],[0.6573811213626686,1.2704755145493258,6.685089031727129e-39],[0.6573811213626686,1.2704755145493258,6.900684407824609e-39],[0.6573811213626686,1.2704755145493258,6.28763360900023e-39],[0.6573811213626686,1.2704755145493258,6.900680290625162e-39],[0.6573811213626686,1.2704755145493258,6.90068011689895e-39],[0.6573811213626686,1.2704755145493258,6.90068011636926e-39],[0.6573811213626686,1.2704755145493258,6.900680116644114e-39],[0.6573811213626686,1.2704755145493258,6.684996549658837e-39],[0.6573811213626686,1.2704755145493258,6.684997324923417e-39],[0.6573811213626686,1.2704755145493258,6.684996937293207e-39],[0.6573811213626686,1.2704755145493258,6.900706315282629e-39],[0.6573811213626686,1.2704755145493258,6.900706144116272e-39],[0.6573811213626686,1.2704755145493258,6.900706144061832e-39],[0.6573811213626686,1.2704755145493258,6.900706144091905e-39],[0.6573811213626686,1.2704755145493258,6.900705950079928e-39],[0.6573811213626686,1.2704755145493258,6.900705985026771e-39],[0.6573811213626686,1.2704755145493258,6.900705967580362e-39],[0.6573811213626686,1.2704755145493258,6.295555493364083e-39],[0.6573811213626686,1.2704755145493258,6.29548663658239e-39],[0.6573811213626686,1.2704755145493258,6.295465721125116e-39],[0.6573811213626686,1.2704755145493258,6.295476181564529e-39],[0.6573811213626686,1.2704755145493258,6.413501351010658e-39],[0.6573811213626686,1.2704755145493258,6.429599674316118e-39],[0.6573811213626686,1.2704755145493258,6.421550763993305e-39],[0.6573811213626686,1.2704755145493258,6.292171977381271e-39],[0.6573811213626686,1.2704755145493258,6.292144256415321e-39],[0.6573811213626686,1.2704755145493258,6.292167453347268e-39],[0.6573811213626686,1.2704755145493258,6.292155857631322e-39],[0.6573811213626686,1.2704755145493258,6.082624249001742e-39],[0.6573811213626686,1.2704755145493258,6.08672249024913e-39],[0.6573811213626686,1.2704755145493258,6.084673942226433e-39],[0.6573811213626686,1.2704755145493258,6.900684047799535e-39],[0.6573811213626686,1.2704755145493258,6.900684050612231e-39],[0.6573811213626686,1.2704755145493258,6.900684050612231e-39],[0.6573811213626686,1.2704755145493258,6.900684050612231e-39],[0.6573811213626686,1.2704755145493258,7.008544888296217e-39],[0.6573811213626686,1.2704755145493258,7.008544888296217e-39],[0.6573811213626686,1.2704755145493258,7.008544888296217e-39],[0.6573811213626686,1.2704755145493258,-2.070687163137457e-38],[0.6573811213626686,1.2704755145493258,-2.014066811020417e-38],[0.6573811213626686,1.2704755145493258,-2.0145256420320338e-38],[0.6573811213626686,1.2704755145493258,-2.014575125055022e-38],[0.6573811213626686,1.2704755145493258,-2.0145503761882782e-38],[0.6573811213626686,1.2704755145493258,-2.0144115227793774e-38],[0.6573811213626686,1.2704755145493258,-2.0141187205958e-38],[0.6573811213626686,1.2704755145493258,-2.014265052049144e-38],[0.6573811213626686,1.2704755145493258,-2.070679264092798e-38],[0.6573811213626686,1.2704755145493258,-2.0140590353983304e-38],[0.6573811213626686,1.2704755145493258,-2.0145178635008555e-38],[0.6573811213626686,1.2704755145493258,-2.0145673406892197e-38],[0.6573811213626686,1.2704755145493258,-2.014542594739802e-38],[0.6573811213626686,1.2704755145493258,-2.0144038159458658e-38],[0.6573811213626686,1.2704755145493258,-2.0141110379008832e-38],[0.6573811213626686,1.2704755145493258,-2.014257357285061e-38]],"F":[[0,3,1,5],[1,2,9],[2,0,5],[2,5,8],[5,1,15],[2,6,7],[6,1,7],[5,6,22],[6,2,43],[2,7,29],[7,1,36],[1,6,10],[6,5,12],[5,10,11],[10,6,11],[5,11,13],[11,6,12],[11,12,13],[12,5,13],[1,10,14],[10,5,14],[1,14,15],[14,5,16],[5,15,16],[15,14,16],[6,8,17],[8,5,19],[5,17,18],[17,8,18],[5,18,20],[18,8,19],[18,19,20],[19,5,20],[6,17,21],[17,5,21],[6,21,22],[21,5,23],[5,22,23],[22,21,23],[7,9,26],[9,2,24],[9,24,25],[24,7,25],[9,25,26],[25,7,27],[7,26,27],[26,25,27],[7,24,28],[24,2,28],[7,28,30],[28,2,29],[28,29,30],[29,7,30],[1,9,31],[9,7,33],[7,31,32],[31,9,32],[7,32,34],[32,9,33],[32,33,34],[33,7,34],[1,31,35],[31,7,35],[1,35,36],[35,7,37],[7,36,37],[36,35,37],[2,8,38],[8,6,40],[6,38,39],[38,8,39],[6,39,41],[39,8,40],[39,40,41],[40,6,41],[2,38,42],[38,6,42],[2,42,43],[42,6,44],[6,43,44],[43,42,44],[45,4,0],[49,2,4],[45,0,2],[48,45,2],[55,4,45],[47,46,2],[47,4,46],[62,46,45],[83,2,46],[69,47,2],[76,4,47],[50,46,4],[52,45,46],[51,50,45],[51,46,50],[53,51,45],[52,46,51],[53,52,51],[53,45,52],[54,50,4],[54,45,50],[55,54,4],[56,45,54],[56,55,45],[56,54,55],[57,48,46],[59,45,48],[58,57,45],[58,48,57],[60,58,45],[59,48,58],[60,59,58],[60,45,59],[61,57,46],[61,45,57],[62,61,46],[63,45,61],[63,62,45],[63,61,62],[66,49,47],[64,2,49],[65,64,49],[65,47,64],[66,65,49],[67,47,65],[67,66,47],[67,65,66],[68,64,47],[68,2,64],[70,68,47],[69,2,68],[70,69,68],[70,47,69],[71,49,4],[73,47,49],[72,71,47],[72,49,71],[74,72,47],[73,49,72],[74,73,72],[74,47,73],[75,71,4],[75,47,71],[76,75,4],[77,47,75],[77,76,47],[77,75,76],[78,48,2],[80,46,48],[79,78,46],[79,48,78],[81,79,46],[80,48,79],[81,80,79],[81,46,80],[82,78,2],[82,46,78],[83,82,2],[84,46,82],[84,83,46],[84,82,83],[85,4,2],[89,1,4],[85,2,1],[88,85,1],[95,4,85],[87,86,1],[87,4,86],[102,86,85],[123,1,86],[109,87,1],[116,4,87],[90,86,4],[92,85,86],[91,90,85],[91,86,90],[93,91,85],[92,86,91],[93,92,91],[93,85,92],[94,90,4],[94,85,90],[95,94,4],[96,85,94],[96,95,85],[96,94,95],[97,88,86],[99,85,88],[98,97,85],[98,88,97],[100,98,85],[99,88,98],[100,99,98],[100,85,99],[101,97,86],[101,85,97],[102,101,86],[103,85,101],[103,102,85],[103,101,102],[106,89,87],[104,1,89],[105,104,89],[105,87,104],[106,105,89],[107,87,105],[107,106,87],[107,105,106],[108,104,87],[108,1,104],[110,108,87],[109,1,108],[110,109,108],[110,87,109],[111,89,4],[113,87,89],[112,111,87],[112,89,111],[114,112,87],[113,89,112],[114,113,112],[114,87,113],[115,111,4],[115,87,111],[116,115,4],[117,87,115],[117,116,87],[117,115,116],[118,88,1],[120,86,88],[119,118,86],[119,88,118],[121,119,86],[120,88,119],[121,120,119],[121,86,120],[122,118,1],[122,86,118],[123,122,1],[124,86,122],[124,123,86],[124,122,123],[125,128,3,0],[4,125,0],[131,4,3],[127,126,3],[126,130,132,3],[129,127,3],[128,129,3],[132,131,3],[125,4,126],[4,130,126],[132,130,4,131],[127,125,126],[129,128,125,127],[133,136,1,3],[4,133,3],[139,4,1],[135,134,1],[134,138,140,1],[137,135,1],[136,137,1],[140,139,1],[133,4,134],[4,138,134],[140,138,4,139],[135,133,134],[137,136,133,135]],"owner":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4],"normals":[[0.0,-0.0,1.0],[0.0,0.0,1.0],[-0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[0.0,0.0,1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[-0.0,0.0,-1.0],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[0.11029174639817,0.11029174639817,0.98776083206052],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[1.756812455e-05,-8.98584978e-06,-0.99999999980531],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333],[0.21846671395501,0.0544617106217,0.97432346629333]]}</script>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('ear141-model');
+  const svg = root.querySelector('.model');
+  const mode = root.querySelector('[data-mode]');
+  const edges = root.querySelector('[data-edges]');
+  const status = root.querySelector('[data-status]');
+  const {S, P, F, owner, normals} = JSON.parse(root.querySelector('[data-shape]').textContent);
+  const ns = 'http://www.w3.org/2000/svg';
+  const labels = ['X','U','W','D','T','r₀'];
+  const xyz = (p,q) => p.map((v,i) => v-q[i]);
+  const dot = (p,q) => p.reduce((s,v,i) => s+v*q[i],0);
+  const cross = (p,q) => [p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
+  const unit = p => { const n=Math.hypot(...p);return p.map(v=>v/(n||1)) };
+  const key = (i,j) => i<j ? i+','+j : j+','+i;
+  const clamp = (a,l,h) => Math.min(h,Math.max(l,a));
+  function element(tag,attrs) {
+    const e=document.createElementNS(ns,tag);
+    for (const [name,value] of Object.entries(attrs)) e.setAttribute(name,value);
+    return e;
+  }
+  const center=S.slice(0,5).reduce((a,p)=>a.map((v,j)=>v+p[j]/5),[0,0,0]);
+  const schemNormals=F.map(f=>{
+    const a=S[f[0]];
+    const n=unit(cross(xyz(S[f[1]],a),xyz(S[f[2]],a)));
+    return dot(n,xyz(a,center))<0?n.map(v=>-v):n;
+  });
+  const sides=new Map();
+  F.forEach((f,i)=>f.forEach((a,j)=>{
+    const b=f[(j+1)%f.length], k=key(a,b);
+    if (!sides.has(k)) sides.set(k,{a,b,faces:[]});
+    sides.get(k).faces.push(i);
+  }));
+  const seams=[...sides.values()].filter(e=>owner[e.faces[0]]!==owner[e.faces[1]]);
+  const polys=F.map((_,i)=>element('polygon',{'data-face':i,'stroke-linejoin':'round'}));
+  let yaw,pitch,zoom;
+  function reset() {
+    const structure=mode.value==='structure';
+    yaw=structure?3.0816644984685855:-.42;
+    pitch=structure?-0.4304569728659239:1.18;
+    zoom=1;
+  }
+  function describe() {
+    status.textContent=mode.value==='structure'
+      ?'The schematic keeps how the faces connect and spreads the vertices apart.'
+      :'The rational coordinates at one common scale; vertices that are very close, such as U, D and T, coincide on the screen.';
+  }
+  function draw() {
+    const schematic=mode.value==='structure';
+    const pts=schematic?S:P;
+    const normal=schematic?schemNormals:normals;
+    const w=Math.max(1,svg.clientWidth),h=Math.max(1,svg.clientHeight);
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const cs=Math.cos(yaw),sn=Math.sin(yaw),cz=Math.cos(pitch),sz=Math.sin(pitch);
+    const right=[cs,sn,0],front=[sn*cz,-cs*cz,sz],up=cross(front,right);
+    const xy=pts.map(p=>[dot(p,right),dot(p,up),dot(p,front)]);
+    const box=[0,1].map(j=>[Math.min(...xy.map(p=>p[j])),Math.max(...xy.map(p=>p[j]))]);
+    const [cx,cy]=box.map(([l,r])=>(l+r)/2);
+    const k=zoom*Math.min((w-52)/Math.max(1e-15,box[0][1]-box[0][0]),(h-48)/Math.max(1e-15,box[1][1]-box[1][0]));
+    const screen=xy.map(([x,y])=>[w/2+k*(x-cx),h/2-k*(y-cy)]);
+    const visible=F.map((_,i)=>dot(front,normal[i])>0);
+    const order=F.map((_,i)=>i).filter(i=>visible[i]);
+    const depth=F.map(f=>f.reduce((s,j)=>s+xy[j][2],0)/f.length);
+    order.sort((a,b)=>depth[a]-depth[b]);
+    const frag=document.createDocumentFragment();
+    for (const i of order) {
+      const node=polys[i],f=F[i];
+      const col=i===0?'--viz-series-2':owner[i]===3?'--viz-series-1':owner[i]===4?'--viz-series-3':'--muted-foreground';
+      const tint=i===0?85:owner[i]>=3?64:16;
+      const fill='color-mix(in srgb,var('+col+') '+(tint+7*dot(normal[i],front))+'%,var(--background))';
+      node.setAttribute('points',f.map(j=>screen[j].map(v=>v.toFixed(3)).join(',')).join(' '));
+      node.setAttribute('fill',fill);
+      node.setAttribute('stroke',edges.checked?'color-mix(in srgb,var(--foreground) 34%, '+fill+')':fill);
+      node.setAttribute('stroke-width',edges.checked?'.72':'.5');
+      frag.appendChild(node);
+    }
+    for (const {a,b,faces} of seams) {
+      if (!faces.some(i=>visible[i])) continue;
+      const [x1,y1]=screen[a],[x2,y2]=screen[b];
+      const assigned=key(a,b)==='0,3'||key(a,b)==='1,3';
+      frag.appendChild(element('line',{x1,y1,x2,y2,stroke:assigned?'var(--foreground)':'var(--muted-foreground)','stroke-width':assigned?2.4:1.15,'stroke-linecap':'round'}));
+    }
+    const used=[],visiblePts=new Set(order.flatMap(i=>F[i]));
+    for (const i of [0,1,3,4,2,5]) {
+      if (!visiblePts.has(i)) continue;
+      const [x,y]=screen[i];
+      if (used.some(p=>Math.hypot(x-p[0],y-p[1])<27)) continue;
+      const posX=clamp(x+(x<w*.5?-10:10),9,w-10),posY=clamp(y+(y<h*.5?-9:16),14,h-3);
+      const t=element('text',{x:posX,y:posY,'text-anchor':'middle'});
+      t.textContent=labels[i];frag.appendChild(t);used.push([x,y]);
+    }
+    svg.replaceChildren(frag);
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{view:mode.value},privateContent:{yaw,pitch,zoom,edges:edges.checked}})?.catch(()=>{});
+  }
+  function restore(s) {
+    if (!s || !['structure','actual'].includes(s.modelContent?.view)) return;
+    const p=s.privateContent;
+    if (!p || ![p.yaw,p.pitch,p.zoom].every(Number.isFinite)) return;
+    mode.value=s.modelContent.view;yaw=p.yaw;pitch=p.pitch;zoom=clamp(p.zoom,.6,5);edges.checked=!!p.edges;describe();draw();
+  }
+  mode.onchange=()=>{reset();describe();draw();save()};
+  edges.onchange=()=>{draw();save()};
+  root.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{
+    if (b.dataset.turn==='reset') reset();
+    else if (b.dataset.turn==='left') yaw+=Math.PI/8;
+    else pitch+=Math.PI/8;
+    draw();save();
+  });
+  let drag=null,timer;
+  svg.onpointerdown=e=>{if(drag)return; drag=[e.clientX,e.clientY,e.pointerId];svg.setPointerCapture(e.pointerId)};
+  svg.onpointermove=e=>{
+    if (!drag||e.pointerId!==drag[2]) return;
+    yaw-=(e.clientX-drag[0])*.011;pitch+=(e.clientY-drag[1])*.011;
+    drag=[e.clientX,e.clientY,e.pointerId];draw();
+  };
+  svg.onpointerup=svg.onpointercancel=e=>{if(drag&&e.pointerId===drag[2]){drag=null;save()}};
+  svg.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-.001*e.deltaY),.6,5);draw();clearTimeout(timer);timer=setTimeout(save,170)},{passive:false});
+  reset();describe();draw();restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+  if (typeof ResizeObserver!=='undefined') new ResizeObserver(draw).observe(svg);
+})();
+</script>
+
+</main>
+</body>
+</html>

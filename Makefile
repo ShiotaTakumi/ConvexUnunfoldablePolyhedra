@@ -137,4 +137,15 @@ proof-selftest: build
 	$(PY) -m durer.identity_selftest --template-json data/cells/cell1/template.json --forests 3 --digits 600 --out output/proof/identity_selftest_cell1.json
 	$(PY) -m durer.cover_selftest output/proof/cover_samples/samples.jsonl --out output/proof/cover_selftest.json
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest
+# The 141-vertex solid (docs/vertex141.md; about 15 seconds). Needs python-flint and drat-trim;
+# set PY141 to a Python that has python-flint (see README.md).
+PY141 ?= python3
+vertex141:
+	cd vertex141 && $(PY141) verify.py
+
+# The frame of the 141-vertex solid recomputed from the shape of the caps (needs mpmath; not part
+# of the argument).
+vertex141-design:
+	cd vertex141 && $(PY141) design.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design
