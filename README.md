@@ -148,3 +148,4 @@ Not run here:
   - Version 0.2.0 (2026-12-02): <https://doi.org/10.5281/zenodo.24746953>
   - Version 0.3.0 (2026-12-02): <https://doi.org/10.5281/zenodo.24747879>
   - Version 0.4.0 (2026-12-02): <https://doi.org/10.5281/zenodo.24750191>
+  - Version 0.5.0 (2026-12-03): <https://doi.org/10.5281/zenodo.24767413>
