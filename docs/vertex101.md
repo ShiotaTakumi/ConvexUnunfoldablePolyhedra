@@ -1,9 +1,9 @@
 # A convex polyhedron with 101 vertices and no net
 
-This page describes a convex polyhedron with 101 vertices and rational coordinates for which, by the proof sketch below, every edge unfolding overlaps; its files are in [`vertex101/`](../vertex101/). Like the 132-vertex solid of [`vertex132.md`](vertex132.md), it is a tetrahedron whose four faces are replaced by caps of two kinds, but it has two strong caps and two weak caps instead of three and one (section 3.4). The strong caps use the strong-cap template of [`vertex132.md`](vertex132.md) and [`vertex118.md`](vertex118.md); the two weak caps use two new weak-cap templates. The other solids of the repository are described in the [README](../README.md), in [`proof.md`](proof.md), in [`vertex141.md`](vertex141.md), in [`vertex132.md`](vertex132.md) and in [`vertex118.md`](vertex118.md). This page gives the whole argument, except for the form of the leaf clauses and the overlap lemma behind them, for which it refers to [`proof.md`](proof.md).
+This page describes a convex polyhedron with 101 vertices and rational coordinates for which, by the proof draft below, every edge unfolding overlaps; its files are in [`vertex101/`](../vertex101/). Like the 132-vertex solid of [`vertex132.md`](vertex132.md), it is a tetrahedron whose four faces are replaced by caps of two kinds, but it has two strong caps and two weak caps instead of three and one (section 3.4). The strong caps use the strong-cap template of [`vertex132.md`](vertex132.md) and [`vertex118.md`](vertex118.md); the two weak caps use two new weak-cap templates. The other solids of the repository are described in the [README](../README.md), in [`proof.md`](proof.md), in [`vertex141.md`](vertex141.md), in [`vertex132.md`](vertex132.md) and in [`vertex118.md`](vertex118.md). This page gives the whole argument, except for the form of the leaf clauses and the overlap lemma behind them, for which it refers to [`proof.md`](proof.md).
 
 > [!IMPORTANT]
-> **Status: proof sketch; the finite computation is complete.** All computer checks pass. The local lemmas, the overlap lemmas they use, and their application to this solid have not yet been checked by a person (section 8). The claim is made for one solid only.
+> **Status: proof draft; the finite computation is complete.** All computer checks pass. The local lemmas, the overlap lemmas they use, and their application to this solid have not yet been checked by a person (section 8). The claim is made for one solid only.
 
 ## 1. Edge unfoldings and overlap
 
@@ -17,7 +17,7 @@ Contact of two faces along edges or at points does not count as an overlap. A po
 
 ## 2. The claim
 
-> **Claim (proof sketch).** There is a closed convex polyhedron with rational coordinates and 101 vertices such that every edge unfolding of it overlaps.
+> **Claim (proof draft).** There is a closed convex polyhedron with rational coordinates and 101 vertices such that every edge unfolding of it overlaps.
 
 The claim is made for one solid, built in section 3. Its construction contains a *height factor* (section 3.5), which scales the heights of all cap templates and is fixed at $2^{-528}$; nothing is claimed for other values of the height factor.
 

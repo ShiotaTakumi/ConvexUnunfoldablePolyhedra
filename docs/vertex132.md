@@ -3,7 +3,7 @@
 This page describes a convex polyhedron with 132 vertices and rational coordinates for which every edge unfolding overlaps; its files are in [`vertex132/`](../vertex132/). It is built like the 141-vertex solid of [`vertex141.md`](vertex141.md), with one weak cap fewer (section 3.4); the other solids of the repository are described in the [README](../README.md) and in [`proof.md`](proof.md). This page gives the whole argument, except for the form of the leaf clauses and the overlap lemma behind them, for which it refers to [`proof.md`](proof.md).
 
 > [!IMPORTANT]
-> **Status: proof sketch; its computer part has passed.** All computer checks pass. The lemmas that connect the checks to the claim have not been checked by a person (section 8). The claim is made for one solid only.
+> **Status: proof draft; its computer part has passed.** All computer checks pass. The lemmas that connect the checks to the claim have not been checked by a person (section 8). The claim is made for one solid only.
 
 ## 1. Edge unfoldings and overlap
 
@@ -17,7 +17,7 @@ Contact of two faces along edges or at points does not count as an overlap. A po
 
 ## 2. The claim
 
-> **Claim (proof sketch).** There is a closed convex polyhedron with rational coordinates and 132 vertices such that every edge unfolding of it overlaps.
+> **Claim (proof draft).** There is a closed convex polyhedron with rational coordinates and 132 vertices such that every edge unfolding of it overlaps.
 
 The claim is made for one solid, built in section 3. Its construction contains a *height factor* (section 3.5), which scales the heights of the caps and is fixed at $2^{-528}$; nothing is claimed for other values of the height factor.
 
