@@ -170,4 +170,10 @@ vertex118:
 vertex118-design:
 	cd vertex118 && $(PY118) design.py
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design
+# The 101-vertex solid (about 20 seconds). Needs python-flint and drat-trim; set PY101 to a
+# Python that has python-flint (see README.md).
+PY101 ?= python3
+vertex101:
+	cd vertex101 && $(PY101) verify.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101

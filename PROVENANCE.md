@@ -110,6 +110,57 @@ copied here for publication.
 - `docs/vertex118.md` was written for this repository from the Japanese notes of the private
   repository.
 
+## The 101-vertex solid
+
+- Taken on 2026-12-03 from the private repository `DurerProblem` at commit `46867de` (directory
+  `contrib/TonanKamata/vertex_reduction/closed101/` and the files it reads from neighbouring
+  directories), into `vertex101/`. Its files as taken (SHA-256, before the changes listed below):
+
+  | File in `closed101/` | SHA-256 |
+  |---|---|
+  | `construct.py` | `9b61138bc80e8a795ea8a5b07bfb71421e0d7057a2f53850a59981f2411c3c7e` |
+  | `verify.py` | `17335886084ddd4a6aeec3bde1a0befd2a0dc2fa89321bdb77838ff24dfad1f8` |
+  | `recipe.json` | `eaf12e3bff12f96d0d8aa5adc38d5ae68945916e8f811da168f4b3e600f95267` |
+  | `short.json` | `c13be3b851f00df20090c1c4ecc7889ed642b6e46ba303c22094e06c6fe84197` |
+  | `long.json` | `4f11c7e5680c6d1b432941f05e6bafd549b9441edd17591a48f2f4e2b4bd6b14` |
+  | `weak-certificate.json` | `7caf785ed1c211b4fb090ab56858cbbbb2f109a6a2aae99f65bc3cb9fb986b4f` |
+  | `solid.json.gz` | `fff3cffeb49e81610ef3e2d104a58d2f07a68435e9b0b2df837db232f1823e67` |
+  | `viewer.html` | `20be4c36d550491f3c31f159af298b4727ff064c223d5e0e69c8b9c49a81636d` |
+
+  The scripts of `closed101/` imported their checks from neighbouring directories of the same
+  commit; these files were (SHA-256):
+
+  | File | SHA-256 |
+  |---|---|
+  | `closed102/construct.py` | `e4895dfa147002075cead70806fe5e4710d704ada455f9ee20f6edc768ecd457` |
+  | `closed102/verify.py` | `bb7420f4631f33f03cb2bd638fd117aa27c6494b3726e817ef89c88288b844cb` |
+  | `closed102/strong.py` | `6a5e19d7448770f0525ff98f94e9c1b3b8d2feaa03d8642b28271843c9cd9a0c` |
+  | `closed102/weak.py` | `100257ca0b7967efc86779951053e8e27a31341a055c22b75cb3e002034699ee` |
+  | `three124/lens_polar/verify.py` | `1f162b55f8cf9e55d62164eb4d8605eea039a1b6b81985236117d155a794ca19` |
+
+- `recipe.json`, `short.json`, `long.json`, `weak-certificate.json` and `solid.json.gz` were taken
+  unchanged. The two strong caps are placed from the same template as those of `vertex118/`, and
+  `strong_cap/`, `chart.py` and `weak_cap/develop.py`, `weak_cap/tree_cover.py`,
+  `weak_cap/verify_polygons.py` are copies of the files in `vertex118/` (in `verify_polygons.py`,
+  whose own command line is not used here, the list of case files must now be given, since
+  `vertex101/` has no `weak_cap/cap.json`). Apart from these and the check of the cover in
+  `strong.py` (below), no code was copied from `vertex118/`.
+- The scripts were gathered into the directory, as for `vertex118/`. `construct.py` contains the
+  helper functions it imported from `closed102/construct.py`; it also writes the solid with the
+  keys in the saved order and without a final newline, so that its output is byte for byte the
+  decompressed `solid.json.gz`. `verify.py` contains the check of the four disks from
+  `closed102/verify.py` and the rational hull check from `three124/lens_polar/verify.py`, and
+  also checks that `construct.py` rebuilds the saved solid. `strong.py` is `closed102/strong.py`
+  with the paths changed to `strong_cap/` and with the check of the cover (from `vertex118/strong.py`)
+  moved into it. `weak.py` contains the functions of `closed102/weak.py` that `closed101/verify.py`
+  used (`get_cap` and `test_cap`, the latter without its unused search for new paths) and the
+  replay of `weak-certificate.json` from `closed101/verify.py`; it can also be run on its own. No
+  number, coordinate or check was changed: `verify.py` gives the same results as in the private
+  repository (the lines of the two weak caps also show the uncovered count and the smallest
+  overlap margin).
+- The texts of `vertex101/viewer.html` were put into English.
+- Left out: `closed101/README.md` (the Japanese notes).
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are
