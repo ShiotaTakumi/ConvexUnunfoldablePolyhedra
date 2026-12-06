@@ -161,6 +161,61 @@ copied here for publication.
 - The texts of `vertex101/viewer.html` were put into English.
 - Left out: `closed101/README.md` (the Japanese notes).
 
+## The 100-vertex solid (added in version 0.6.0)
+
+- Taken on 2026-12-06 from the private repository `DurerProblem` at commit `938c47d` (directories
+  `tools/below101/closed100/` and `output/below101/closed100/`), into `vertex100/`. The files as
+  taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/closed100/recipe.json` | `8b26e515cc902a90def523eb33d0876c00ae791c02922dbbc84cdc1e2da06da3` |
+  | `output/below101/closed100/solid.json.gz` | `c58ad8eaaddc756a47cc9ab08c171ff34e7f70a880439223dc0bb3ea86331b06` |
+  | `output/below101/closed100/weak-certificate.json` | `285c8656937183da2b86a7ebac5fb7c7b02fd72c63fcc1774207e6c2c4deecff` |
+  | `output/below101/closed100/strong-paths.jsonl` | `1ef076a23629c7d57211d601f258c1871b7f68ab014b2c2a504802dadb6b2c39` |
+  | `output/below101/closed100/strong-leaves.jsonl` | `167593c87df471b7c6ab83cad5d9dd7f0f02500bb58582dbe5af8a5dfa2837ca` |
+  | `tools/below101/closed100/c100.py` | `59aca4d7a5b9e0a0b15598edd185bcfa9f952ca075cdcb245e5c07a5af3d3d01` |
+  | `tools/below101/closed100/construct100.py` | `706f6861837d6167309ca074aec707a73fd6a4575c8d531e6a23b6ea26f0f0e2` |
+  | `tools/below101/closed100/verify100.py` | `408a2128ecaa1c5ef72099cd8c85731f97944fda65d3a598f553cf9409c59ad1` |
+  | `tools/below101/closed100/recheck_weak.py` | `6d5bd910bde48e7cd20d6d34baf47f816958aae1b29c774ffb18120ce509e0b9` |
+  | `tools/below101/closed100/weakcap.py` | `11b050942f82a5086104b04896e482bc1292119c68ac052fd6bcc9467dee9619` |
+
+- The five data files were taken unchanged; the two clause lists are stored as
+  `vertex100/strong_cap/paths.jsonl` and `vertex100/strong_cap/leaves.jsonl`.
+- In the private repository, `verify100.py` read the strong-cap template and the checks of the
+  caps from the directories from which `vertex101/` was made. Here the same files are taken from
+  `vertex101/`: `strong_cap/cap.json`, `strong_cap/topology.json`, `strong_cap/hinges.py`,
+  `chart.py`, `weak_cap/develop.py`, `weak_cap/tree_cover.py` and `weak_cap/verify_polygons.py`
+  are copies of the files in `vertex101/`. `strong_cap/check.py` and `strong_cap/coverage.drat.gz`
+  of `vertex101/` belong to its own clause list and are not used.
+- The scripts were gathered into the directory, as for `vertex101/`. `construct.py` is
+  `construct100.py` with the helper functions of `c100.py`; it compares its output with the
+  decompressed `solid.json.gz` byte for byte. `verify.py` has the checks of `verify100.py`, with
+  the rational hull check and the check of the four disks in the form of `vertex101/verify.py`.
+  `strong.py` is `vertex101/strong.py` with the rims and the numbers of clauses of this solid and
+  with another check of the cover: the count with the ZDD tool `cpp/survivor_loop`, with the same
+  options as in `verify100.py`, where `vertex101/strong.py` replays a DRAT proof (the mesh file
+  given to the tool holds the coordinates of the template here and those of cap 0 of the solid
+  there; with `--rounds 0` the tool only counts on the graph); it also compares the count of the
+  ZDD before any clause is applied with the determinant. `weak.py` has the
+  functions `first_tree` and `test_cap` of `vertex101/weak.py` unchanged; it reads the weak caps
+  from the solid, as `verify100.py` did, since this solid has no template file of its own for
+  them. `recheck_weak.py` was taken with its imports, its heading, its command-line part and the
+  wording of its output lines changed. No number, coordinate or check was changed: `verify.py` gives the same results as
+  `verify100.py` in the private repository.
+- `design.py` was written for this repository. Its functions `turned_plan` and `stack` follow
+  `weakcap.py`, which read a variant of the weak-cap template kept in the private repository; the
+  first two coordinates of that variant are those of `vertex118/weak_cap/cap.json`, which
+  `design.py` reads instead, and its third coordinates are not used. `design.py` rebuilds the
+  weak-cap template of `recipe.json` exactly.
+- `docs/vertex100.md` was written for this repository from the Japanese notes of the private
+  repository and from `docs/vertex101.md`.
+- Left out: `design100.py`, which solved the frame with rounded rationals, ran the first-order
+  tool `fo_zdd` for the clause lists of the larger caps, and found the paths of the smaller caps
+  with the function `test_cap` of `closed102/weak.py` (the one that is in `vertex101/weak.py`);
+  `weakcap.py` as such (see `design.py` above); `checks.txt`, the output of `verify100.py` there;
+  and the Japanese notes.
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are

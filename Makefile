@@ -176,4 +176,17 @@ PY101 ?= python3
 vertex101:
 	cd vertex101 && $(PY101) verify.py
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101
+# The 100-vertex solid (docs/vertex100.md; about 20 seconds). Needs python-flint and the ZDD tool
+# cpp/survivor_loop of this repository (built here if it is missing); set PY100 to a Python that
+# has python-flint (see README.md). drat-trim is not needed.
+PY100 ?= python3
+vertex100:
+	@test -x cpp/survivor_loop/build/survivor_loop || $(MAKE) build
+	cd vertex100 && $(PY100) verify.py
+
+# Rebuilds the weak-cap template of the 100-vertex solid from that of the 118-vertex solid and
+# prints the angles of its frame (standard library only; not part of the argument).
+vertex100-design:
+	cd vertex100 && $(PY100) design.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
 type: software
-title: "Convex Ununfoldable Polyhedra: a check of Barish's counterexample to Dürer's conjecture without Lean, a 168-vertex candidate, and 141-, 132-, 118- and 101-vertex solids (proof draft)"
+title: "Convex Ununfoldable Polyhedra: a check of Barish's counterexample to Dürer's conjecture without Lean, a 168-vertex candidate, and 141-, 132-, 118-, 101- and 100-vertex solids (proof draft)"
 abstract: >-
   Dürer's conjecture says that every convex polyhedron has an edge unfolding without overlap.
   This repository contains (1) a check, without Lean, of the solid with 276 vertices published
@@ -10,7 +10,7 @@ abstract: >-
   net; (2) a smaller candidate with 168 vertices and 332 faces, with its own coordinates,
   for which the same computer checks pass; (3) a closed convex polyhedron with 141 vertices
   and rational coordinates, at the fixed height factor 2^-528, whose edge unfoldings all overlap
-  according to computer checks of a different argument; (4) a closed convex polyhedron with 132 vertices, built from the same caps on a tetrahedron and checked in the same way; (5) a closed convex polyhedron with 118 vertices, built from the same two kinds of caps (two of the larger, four of the smaller) and checked in the same way; and (6) a closed convex polyhedron with 101 vertices on a tetrahedron, with two caps of the larger kind and two smaller caps, checked in the same way. Status: the computer part passes; the lemmas have
+  according to computer checks of a different argument; (4) a closed convex polyhedron with 132 vertices, built from the same caps on a tetrahedron and checked in the same way; (5) a closed convex polyhedron with 118 vertices, built from the same two kinds of caps (two of the larger, four of the smaller) and checked in the same way; (6) a closed convex polyhedron with 101 vertices on a tetrahedron, with two caps of the larger kind and two smaller caps, checked in the same way; and (7) a closed convex polyhedron with 100 vertices on a tetrahedron, with two caps of the larger kind and two equal smaller caps arranged differently, checked in the same way except that the cover of the larger caps is counted with a ZDD. Status: the computer part passes; the lemmas have
   not yet been checked by a person.
 authors:
   - family-names: Shiota
@@ -23,8 +23,8 @@ authors:
     orcid: "https://orcid.org/0009-0001-9786-9751"
 repository-code: "https://github.com/ShiotaTakumi/ConvexUnunfoldablePolyhedra"
 license: Apache-2.0
-version: "0.5.0"
-date-released: "2026-12-03"
+version: "0.6.0"
+date-released: "2026-12-06"
 doi: 10.5281/zenodo.24651398
 identifiers:
   - type: doi
