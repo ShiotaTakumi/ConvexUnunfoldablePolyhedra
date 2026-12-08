@@ -10,7 +10,7 @@ abstract: >-
   net; (2) a smaller candidate with 168 vertices and 332 faces, with its own coordinates,
   for which the same computer checks pass; (3) a closed convex polyhedron with 141 vertices
   and rational coordinates, at the fixed height factor 2^-528, whose edge unfoldings all overlap
-  according to computer checks of a different argument; (4) a closed convex polyhedron with 132 vertices, built from the same caps on a tetrahedron and checked in the same way; (5) a closed convex polyhedron with 118 vertices, built from the same two kinds of caps (two of the larger, four of the smaller) and checked in the same way; (6) a closed convex polyhedron with 101 vertices on a tetrahedron, with two caps of the larger kind and two smaller caps, checked in the same way; and (7) a closed convex polyhedron with 100 vertices on a tetrahedron, with two caps of the larger kind and two equal smaller caps arranged differently, checked in the same way except that the cover of the larger caps is counted with a ZDD. Status: the computer part passes; the lemmas have
+  according to computer checks of a different argument; (4) a closed convex polyhedron with 132 vertices, built from the same caps on a tetrahedron and checked in the same way; (5) a closed convex polyhedron with 118 vertices, built from the same two kinds of caps (two of the larger, four of the smaller) and checked in the same way; (6) a closed convex polyhedron with 101 vertices on a tetrahedron, with two caps of the larger kind and two smaller caps, checked in the same way; (7) a closed convex polyhedron with 100 vertices on a tetrahedron, with two caps of the larger kind and two equal smaller caps arranged differently, checked in the same way except that the cover of the larger caps is counted with a ZDD; and (8) that 100-vertex solid with the heights of 76 of its vertices changed slightly so that neighbouring triangles become coplanar, a closed convex polyhedron with 100 vertices and 120 faces (58 triangles, 50 quadrilaterals, 10 pentagons and 2 hexagons), for which the checks of the 100-vertex solid are repeated on the solid divided into triangles. Status: the computer part passes; the lemmas have
   not yet been checked by a person.
 authors:
   - family-names: Shiota
@@ -23,8 +23,8 @@ authors:
     orcid: "https://orcid.org/0009-0001-9786-9751"
 repository-code: "https://github.com/ShiotaTakumi/ConvexUnunfoldablePolyhedra"
 license: Apache-2.0
-version: "0.6.0"
-date-released: "2026-12-06"
+version: "0.7.0"
+date-released: "2026-12-08"
 doi: 10.5281/zenodo.24651398
 identifiers:
   - type: doi

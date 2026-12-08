@@ -189,4 +189,16 @@ vertex100:
 vertex100-design:
 	cd vertex100 && $(PY100) design.py
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design
+# The 100-vertex solid with 120 faces (docs/vertex100-faces120.md; about 30 seconds). Needs what
+# `make vertex100` needs.
+vertex100-faces120:
+	@test -x cpp/survivor_loop/build/survivor_loop || $(MAKE) build
+	cd vertex100/faces120 && $(PY100) verify.py
+
+# The greedy search for the flat edges of the solid with 120 faces (about a quarter of an hour;
+# not part of the argument). It writes the files of vertex100/faces120/ again.
+vertex100-faces120-search:
+	@test -x cpp/survivor_loop/build/fo_zdd || $(MAKE) build
+	cd vertex100/faces120 && $(PY100) search.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design vertex100-faces120 vertex100-faces120-search

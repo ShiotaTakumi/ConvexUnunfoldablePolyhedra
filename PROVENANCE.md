@@ -216,6 +216,50 @@ copied here for publication.
   `weakcap.py` as such (see `design.py` above); `checks.txt`, the output of `verify100.py` there;
   and the Japanese notes.
 
+## The 100-vertex solid with 120 faces (added in version 0.7.0)
+
+- Taken on 2026-12-08 from the private repository `DurerProblem` at commit `97f3d1c` (directories
+  `tools/below101/poly100/` and `output/below101/poly100/`), into `vertex100/faces120/`. The files
+  as taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/poly100/flat.json` | `b6de44ac03774ff69c86720d7e4d48152b5e481964f2215f15bbb4b7c35f97ae` |
+  | `output/below101/poly100/solid.json.gz` | `db98fde036c145d3553d29c2dd8ea912dfc63d90bf02ff6b6d449d32dd026b9a` |
+  | `output/below101/poly100/strong-paths.jsonl` | `01691421171c498368b68abc521e9d36f0fe79e29756c6aa0f6ec889f1e8fc76` |
+  | `output/below101/poly100/strong-leaves.jsonl` | `123bbc822a84c9a81a66de966402303f6a922b1b96fbf1cfe90ddf5a75db4642` |
+  | `tools/below101/poly100/poly100.py` | `21ae6c174b26905672eb215462289f190d8b7e8ae8bcee975746444a62233520` |
+
+- The four data files were taken unchanged; the two clause lists are stored as `paths.jsonl` and
+  `leaves.jsonl`. The solid it starts from, `output/below101/closed100/solid.json.gz` there, is
+  `vertex100/solid.json.gz` here (the same bytes).
+- `poly100.py` was divided into three scripts. `flatten.py` has its class `Base` (the linear
+  systems, the convexity test of the search, the merging of the triangles); it compares its output
+  with the decompressed `solid.json.gz` byte for byte. `verify.py` has its checks. `search.py` has
+  its greedy search. The changes:
+  - the hull check is the function `supports` of `vertex100/verify.py`, which accepts polygonal
+    faces, where `poly100.py` had its own; the check that the polygons are the triangles of the
+    100-vertex solid glued along the flat edges, and that only heights changed, is as there;
+  - the check of the four caps is the function `check_decomposition` of `vertex100/verify.py`;
+  - the check of the strong caps reads the template, the development of paths and the helper
+    functions from `vertex100/strong_cap/` and `vertex100/chart.py`, where `poly100.py` read them
+    from the directories from which `vertex101/` was made; the function `geometry` with the
+    gradient polygons taken over the merged faces is the same;
+  - the cover is counted as in `vertex100/strong.py` (the function `check_cover` there, with the
+    clause files of this directory), which also compares the count before any clause with the
+    determinant;
+  - the weak caps are checked by `vertex100/weak.py` and `vertex100/recheck_weak.py`;
+  - `search.py` tests the weak caps with the functions of `vertex100/weak.py` and keeps its
+    working files under `build/faces120/`.
+  No number, coordinate or check was changed: `verify.py` gives the same results as
+  `poly100.py verify` in the private repository.
+- `search.py`, run here on 2026-12-08, wrote the four data files again with the same bytes.
+- The way of making an edge flat by changing the height of one vertex comes from an experiment of
+  one of the authors (Kamata) on a solid with three caps, which is not in this repository.
+- `docs/vertex100-faces120.md` was written for this repository from the Japanese notes of the
+  private repository.
+- Left out: `checks.txt`, the output of `poly100.py verify` there, and the Japanese notes.
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are
