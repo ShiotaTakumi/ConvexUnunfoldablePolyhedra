@@ -260,6 +260,103 @@ copied here for publication.
   private repository.
 - Left out: `checks.txt`, the output of `poly100.py verify` there, and the Japanese notes.
 
+## The 70-vertex solid (added in version 0.8.0)
+
+- The two cap templates of this solid are due to Erik D. Demaine
+  (<https://github.com/edemaine/ununfoldable-convex>, commit
+  `a5c5464dcdaa908c6030629a8cee6452c900f7f4`). The tables copied from that repository are in
+  `incoming/demaine-a5c5464/`; how they were copied and compared is in
+  [incoming/README.md](incoming/README.md), and their status with respect to the licence is in
+  [NOTICE](NOTICE). The four files there are the files of the same directory of the private
+  repository, unchanged.
+- Taken on 2026-12-08 from the private repository `DurerProblem` at commit `02b39b0` (directories
+  `tools/below101/closed70/` and `output/below101/closed70/`), into `vertex70/`. The files as
+  taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/closed70/recipe.json` | `e840a92490428647f444a770112f7eaee534ceda21fbec97e77b4ab910dbdb2d` |
+  | `output/below101/closed70/solid.json.gz` | `972b4a8800e71fd0ff09d530edc490aacbf5f2ad6d21b5e7d805063a5b15422e` |
+  | `output/below101/closed70/cap.json` | `c7929dae993998fa570314ccb03e2404b9b9abc84f44c729a2d120771ef7ee05` |
+  | `output/below101/closed70/weak-certificate.json` | `79b3ceda5149205458bd995a8a91eef1040fc88cfe7bffcf79d86715124688e5` |
+  | `output/below101/closed70/strong-paths.jsonl` | `4b0f2e4f1eef7217863f8b662bfd98336eb98f144c780caedeff8a663eb55d73` |
+  | `output/below101/closed70/strong-leaves.jsonl` | `d1123f1127c1b8cb1cce80a12b8983ade94b587498aeb96de180a02aa15c50e3` |
+  | `tools/below101/closed70/c70.py` | `4796c20fa3c7c46d3831a9af6f893ba1f9b3f73e952795a2d94a69270ce199b2` |
+  | `tools/below101/closed70/construct70.py` | `a55119249b3aaf6072b1c6ca4dd2f33c5ce07628abf9617c41e1745aa0c2aa0c` |
+  | `tools/below101/closed70/design70.py` | `d4a2efe68755c07a43339dcc6d33b5939062b758e27a10713d9ea2d2187a33df` |
+  | `tools/below101/closed70/verify70.py` | `c1d3fab938c58993970a89d89dadef2f7dec4d5a0102138f0fa7e78e8ddaa235` |
+
+- `solid.json.gz`, `weak-certificate.json` and the two clause lists were taken unchanged; the
+  clause lists are stored as `vertex70/strong_cap/paths.jsonl` and
+  `vertex70/strong_cap/leaves.jsonl`.
+- `recipe.json` has the entries of the private file unchanged and one more, `weak_names`, the
+  names of the vertices of the weak-cap template; in the private repository these names were
+  written in `c70.py`.
+- `strong_cap/cap.json` has the names, points, faces and edges of the private `cap.json`
+  unchanged, without its entry `rim` (the rim is the first three vertices). In the private
+  repository the solid was built from the tables of `incoming/demaine-a5c5464/` each time; here
+  `construct.py` reads `strong_cap/cap.json`, and `design.py` checks that this file is what the
+  tables give. `strong_cap/topology.json` was written here from `cap.json` in the form of
+  `vertex100/strong_cap/topology.json`.
+- The scripts were gathered into the directory, as for `vertex100/`. `construct.py` is
+  `construct70.py` with the helper functions of `c70.py`; it compares its output with the
+  decompressed `solid.json.gz` byte for byte. In the private repository `verify70.py` read the
+  checks of the caps from the directories from which `vertex100/` was made; here `verify.py`,
+  `strong.py`, `weak.py` and `recheck_weak.py` are the files of `vertex100/` with the names of the
+  frame, the rims of the caps and the numbers of this solid (28 vertices, 51 faces and 78 edges
+  in a strong cap; 125 paths and 319 leaves; 1,685,848,191,816,256 rim-rooted forests; 151 paths
+  and 63,800 spanning trees in a weak cap), and `chart.py`, `strong_cap/hinges.py` and the three
+  files of `weak_cap/` are copies of the files of `vertex100/`. No number, coordinate or check
+  was changed: `verify.py` gives the same results as `verify70.py` in the private repository,
+  except that `verify70.py` also compared the SHA-256 of two of the copied tables, which
+  `design.py` does here for three.
+- `design.py` was written for this repository from the function `make_recipe` of `design70.py`
+  and the function `strong_cap` of `c70.py`. It rebuilds `strong_cap/cap.json` and `recipe.json`
+  exactly and prints the angles of the frame.
+- `docs/vertex70.md` was written for this repository from the Japanese notes of the private
+  repository and from `docs/vertex100.md`.
+- Left out: the parts of `design70.py` that ran the first-order tool `fo_zdd` for the clause
+  lists of the larger caps and found the paths of the smaller caps with the function `test_cap`
+  of `vertex101/weak.py` in its learning mode; `explore70.py`, the experiments behind the remarks
+  of `docs/vertex70.md`, section 2.6 (SHA-256 of the file there:
+  `1a2c72900404d51ccf4e70d8de68c7e5f5929250fd0b64c37c4dc8d5a8368a53`); `checks.txt`, the output
+  of `verify70.py` there; and the Japanese notes.
+
+## The 70-vertex solid with 88 faces (added in version 0.8.0)
+
+- Taken on 2026-12-08 from the private repository `DurerProblem` at commit `02b39b0` (directories
+  `tools/below101/poly70/` and `output/below101/poly70/`), into `vertex70/faces88/`. The files as
+  taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/poly70/flat.json` | `f146569f86f78c89298b353b151d7276f7cceefae957552bc963056ced38f3f6` |
+  | `output/below101/poly70/solid.json.gz` | `49be7923bd9b7581291e0e9ea776fd98e4cc36bd8895d1335bebc569927fa1a5` |
+  | `output/below101/poly70/strong-paths.jsonl` | `7d2d29aea3104b42edc7b1b6f256d14d920512dd65efe58fc5834a430a3fcc3d` |
+  | `output/below101/poly70/strong-leaves.jsonl` | `09459074f83da648c279b86fce50c47e908e4b225459c74845006802ff0f0098` |
+  | `tools/below101/poly70/poly70.py` | `ecc14ec9c0ed9485a619c809b3816ebfc688a434085739a6f42d23110ca30eb7` |
+
+- The four data files were taken unchanged; the two clause lists are stored as `paths.jsonl` and
+  `leaves.jsonl`. The solid it starts from, `output/below101/closed70/solid.json.gz` there, is
+  `vertex70/solid.json.gz` here (the same bytes). The paths of the weak caps are those of
+  `vertex70/weak-certificate.json`; the private directory holds a copy of that file.
+- In the private repository `poly70.py` loads `poly100.py`, the script from which
+  `vertex100/faces120/` was made, and adds its own search. Here `flatten.py` and `verify.py` are
+  the files of `vertex100/faces120/` with the parent directory `vertex70/` and the numbers of this
+  solid (88 faces: 48 triangles, 32 quadrilaterals, 8 pentagons; 156 edges; 5,848 strict signs;
+  17 flat edges in a strong cap and 7 in a weak cap; 118 paths and 359 leaves). No number,
+  coordinate or check was changed: `verify.py` gives the same results as `poly70.py verify` in
+  the private repository.
+- `search.py` has the search of the command `shuffle` of `poly70.py` (candidates tried in a
+  random order given by a seed), in one process and with the seed 1 as its default; it keeps its
+  working files under `build/faces88/`. The command `search` of `poly70.py` (candidates in sorted
+  order, several processes), which gave 90 faces, was left out, and so was the part that learns
+  new paths for a weak cap, which was never used in the run that gave the stored files.
+- `search.py`, run here on 2026-12-08, wrote the four data files again with the same bytes.
+- `docs/vertex70-faces88.md` was written for this repository from the Japanese notes of the
+  private repository and from `docs/vertex100-faces120.md`.
+- Left out: `checks.txt`, the output of `poly70.py verify` there, and the Japanese notes.
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are

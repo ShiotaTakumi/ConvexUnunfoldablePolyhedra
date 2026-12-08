@@ -3,7 +3,7 @@ Copyright 2026 Takumi Shiota and Tonan Kamata
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This repository includes material from another project.
+This repository includes material from other projects.
 
 1. Durer-Counterexample-Lean4 by Robert D. Barish
    https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4
@@ -28,10 +28,40 @@ This repository includes material from another project.
    README, the Lean proof files and the STL models of that repository are not included. No file of
    that repository was edited.
 
+2. ununfoldable-convex by Erik D. Demaine
+   https://github.com/edemaine/ununfoldable-convex
+   commit a5c5464dcdaa908c6030629a8cee6452c900f7f4 (read on 2026-12-08)
+   No licence file was found in that repository when it was read. The Apache License of this
+   repository does not cover the tables listed below; they are numerical data taken from that
+   repository, reproduced here with attribution so that the checks of the 70-vertex solid can be
+   repeated. Whoever wants to reuse them should refer to that repository and its author.
+
+   Copies made by hand of parts of files of that repository (incoming/README.md says which parts,
+   and how the copies were compared with the originals):
+     incoming/demaine-a5c5464/cap_28v_3rim_stacked.tables.json
+     incoming/demaine-a5c5464/cap_28v_3rim_zerodeg3.tables.json
+     incoming/demaine-a5c5464/polyhedron_87v_bot_cap.rows.json
+     incoming/demaine-a5c5464/polyhedron_87v_bot_cap.t3_faces.json
+
+   Files derived from these tables. They were produced by the programs of this repository and are
+   not part of the original work:
+     vertex70/strong_cap/cap.json, vertex70/strong_cap/topology.json
+                      the cap cap_28v_3rim_stacked with one rim corner moved to 20 times its
+                      position (vertex70/design.py)
+     vertex70/recipe.json
+                      the smaller cap of the 87-vertex solid (8 interior vertices) with a flat rim
+                      and its far corner placed anew, and the frame of the solid
+     vertex70/solid.json.gz, vertex70/faces88/solid.json.gz
+                      the 70-vertex solid and its version with 88 faces
+   The clause lists and the certificate under vertex70/ were computed from these data.
+
+   Changes with respect to the original repository: only the tables above were taken. No program,
+   proof or document of that repository is included, and none of its programs was run.
+
 The following software is not included. `make deps` fetches it at a fixed commit and compiles
 against it:
 
-2. CountingNonoverlappingUnfoldings by Takumi Shiota
+3. CountingNonoverlappingUnfoldings by Takumi Shiota
    https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings
    commit d77be67933149f510d3771762fdafdf9c9604a8d, MIT License
    It contains TdZdd (https://github.com/kunisura/TdZdd, MIT License, Copyright (c) 2014 ERATO

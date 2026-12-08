@@ -326,4 +326,4 @@ All paths are in [`vertex100/`](../vertex100/).
 - The clauses of the strong caps were found with the first-order model of [`small.md`](small.md). The model is not part of the argument, and nothing about it is claimed here.
 - The scripts that solved the frame and that searched for the clauses and the paths are not in this repository (see [PROVENANCE.md](../PROVENANCE.md)); `design.py` checks only the facts listed in section 3.6. Nothing in the argument depends on how these data were found.
 - Only the height factor $2^{-528}$ is checked.
-- We do not know whether a convex polyhedron with fewer than 100 vertices and no net exists.
+- When this page was written we did not know whether a convex polyhedron with fewer than 100 vertices and no net exists. Added on 2026-12-08: E. D. Demaine published a solid with 87 vertices (<https://github.com/edemaine/ununfoldable-convex>; not checked by us), and [`vertex70.md`](vertex70.md) gives a proof draft for a solid with 70 vertices built from his caps.

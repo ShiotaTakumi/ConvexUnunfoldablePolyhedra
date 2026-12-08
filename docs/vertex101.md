@@ -291,4 +291,4 @@ In `short.json` and `long.json`, the last point and the last face describe a gua
 - `drat-trim` is trusted for the cover of the rim-rooted forests, and the CNF encoding of "a rim-rooted forest that satisfies none of the clauses" in `strong_cap/check.py` has not been checked by a person.
 - In the leaf clauses, the replacement of the exact quantities of [`proof.md`](proof.md) by the one-sided enclosures of section 5.1 (in `chart.py`) has not been checked by a person.
 - Only the height factor $2^{-528}$ is checked.
-- We do not know whether a convex polyhedron with fewer than 101 vertices and no net exists.
+- When this page was written we did not know whether a convex polyhedron with fewer than 101 vertices and no net exists. Added on 2026-12-08: see [`vertex100.md`](vertex100.md) (100 vertices) and [`vertex70.md`](vertex70.md) (70 vertices, with the caps of E. D. Demaine).

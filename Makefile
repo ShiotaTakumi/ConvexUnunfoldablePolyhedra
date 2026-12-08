@@ -201,4 +201,28 @@ vertex100-faces120-search:
 	@test -x cpp/survivor_loop/build/fo_zdd || $(MAKE) build
 	cd vertex100/faces120 && $(PY100) search.py
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design vertex100-faces120 vertex100-faces120-search
+# The 70-vertex solid (docs/vertex70.md; about 15 seconds). Its two cap templates are due to
+# Erik D. Demaine (incoming/demaine-a5c5464/). Needs what `make vertex100` needs.
+vertex70:
+	@test -x cpp/survivor_loop/build/survivor_loop || $(MAKE) build
+	cd vertex70 && $(PY100) verify.py
+
+# Rebuilds the strong cap and the recipe of the 70-vertex solid from the tables of
+# incoming/demaine-a5c5464/ and prints the angles of its frame (standard library only; not part of
+# the argument).
+vertex70-design:
+	cd vertex70 && $(PY100) design.py
+
+# The 70-vertex solid with 88 faces (docs/vertex70-faces88.md; about 20 seconds). Needs what
+# `make vertex100` needs.
+vertex70-faces88:
+	@test -x cpp/survivor_loop/build/survivor_loop || $(MAKE) build
+	cd vertex70/faces88 && $(PY100) verify.py
+
+# The greedy search for the flat edges of the solid with 88 faces (about ten minutes; not part of
+# the argument). It writes the files of vertex70/faces88/ again.
+vertex70-faces88-search:
+	@test -x cpp/survivor_loop/build/fo_zdd || $(MAKE) build
+	cd vertex70/faces88 && $(PY100) search.py
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design vertex100-faces120 vertex100-faces120-search vertex70 vertex70-design vertex70-faces88 vertex70-faces88-search
