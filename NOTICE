@@ -58,10 +58,24 @@ This repository includes material from other projects.
    Changes with respect to the original repository: only the tables above were taken. No program,
    proof or document of that repository is included, and none of its programs was run.
 
-The following software is not included. `make deps` fetches it at a fixed commit and compiles
-against it:
+3. UnunfoldablePolyhedra by Takumi Shiota (a working repository of one of the authors)
+   commit be8dbc4
 
-3. CountingNonoverlappingUnfoldings by Takumi Shiota
+   Unmodified copies, placed by their author under the licence of this repository:
+     vertex70/faces88/whole/mope_enum/__init__.py
+     vertex70/faces88/whole/mope_enum/field.py
+     vertex70/faces88/whole/mope_enum/polyhedron.py
+     vertex70/faces88/whole/mope_enum/unfolding.py
+     vertex70/faces88/whole/mope_enum/judge.py
+     vertex70/faces88/whole/mope_enum/recheck.py
+
+   Changes with respect to the original repository: only these six files of its package
+   python/mope_enum were taken. No file was edited.
+
+The following software is not included. `make deps` fetches it at a fixed commit and compiles
+against it (and `make vertex70-faces88-whole-count` runs its program spanning_tree_zdd):
+
+4. CountingNonoverlappingUnfoldings by Takumi Shiota
    https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings
    commit d77be67933149f510d3771762fdafdf9c9604a8d, MIT License
    It contains TdZdd (https://github.com/kunisura/TdZdd, MIT License, Copyright (c) 2014 ERATO

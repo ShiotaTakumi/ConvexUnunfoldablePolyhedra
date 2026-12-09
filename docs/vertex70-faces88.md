@@ -5,6 +5,9 @@ This page describes a convex polyhedron with 70 vertices and 88 faces for which,
 > [!IMPORTANT]
 > **Status: proof draft; the finite computation is complete.** All computer checks pass. The lemmas are those of the 70-vertex solid, read for a solid in which some neighbouring triangles are coplanar; neither the lemmas nor this reading have been checked by a person (section 7). The claim is made for one solid only.
 
+> [!NOTE]
+> Since version 1.0.0 the same solid has a proof that does not use these lemmas: [`vertex70-faces88-whole.md`](vertex70-faces88-whole.md) checks the whole solid by listing overlapping paths of faces and counting spanning trees, and everything it rests on has been checked by a person. The argument of this page stays a proof draft.
+
 ## 1. The claim
 
 Edge unfoldings and overlaps are defined as in [`vertex100.md`](vertex100.md), section 1; the faces are now convex polygons with 3 to 5 sides.

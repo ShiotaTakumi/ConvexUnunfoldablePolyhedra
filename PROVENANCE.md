@@ -357,6 +357,66 @@ copied here for publication.
   private repository and from `docs/vertex100-faces120.md`.
 - Left out: `checks.txt`, the output of `poly70.py verify` there, and the Japanese notes.
 
+## The proof for the 70-vertex solid with 88 faces (added in version 1.0.0)
+
+- Taken on 2026-12-09 from the private repository `DurerProblem` at commit `a6f8595`, into
+  `vertex70/faces88/whole/`. The files as taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `tools/below101/whole/certify88.py` | `150801e7b6062744c4256d39115a36212afeaadcbd5a1b3f77d003c259591fea` |
+  | `tools/below101/whole/count88.py` | `35bb152c8ae4f6fac58f431ec0a02aa2372d3d75ebabd25490d87dff5eabd633` |
+  | `tools/below101/whole/whole.py` | `cde638ef95ebbcc42b0e5c7eb94e873f87f4aaa881d0aedecc40304bc4e6784c` |
+  | `contrib/TonanKamata/convex70/check_convex.py` | `b90100a53c02a247851d0a5b242c34fe43aa74754e08b16a9fa673f3e8dd6e1c` |
+  | `contrib/TonanKamata/convex70/README.md` | `6471077ea6a7e978fbeb0b8539516914270b4cdbf035f78cb294f8b600d6b7fa` |
+  | `build/whole/p88/paths_L26.jsonl` (not committed there; written by the search on 2026-12-09) | `6881642017fa03f4d89675681b87813fdb35f7fa21fd122dde555ca77c08e52b` |
+
+- `convex.py` is `check_convex.py`, unchanged (by T. Kamata, with an AI assistant). Section 4 of
+  `docs/vertex70-faces88-whole.md` is the note `contrib/TonanKamata/convex70/README.md` put into
+  English. The viewer page of that directory was left out.
+- `paths.jsonl.gz` is `paths_L26.jsonl` packed with `gzip -n -9`; the SHA-256 above is that of
+  the unpacked list, which `certify.py` and `count.py` record in their summaries.
+- `certify.py` is `certify88.py` and `count.py` is `count88.py`, with these changes: they read
+  the solid from `vertex70/faces88/solid.json.gz` (the same bytes as
+  `output/below101/poly70/solid.json.gz` there) and the list from `paths.jsonl.gz`; they take
+  `mope_enum` from the copy here instead of a directory of the authors' machine, and the two
+  numbering functions from `numbering.py` instead of `whole.py`; they no longer take the greatest
+  number of faces as an argument; they write a summary of one run, without times, to
+  `certify.json` and `count.json`, and end with an error when a path is not certified or a tree
+  remains. The functions that load the solid, translate the numbering, look for the witness point
+  and test it (`setup`, `candidate`, `certify`, `chunk`, `spanning_trees`) are unchanged except
+  for the two names and three comments.
+- `numbering.py` has the functions `sub`, `cross`, `dot`, `orient` and `edge_list` of `whole.py`,
+  unchanged.
+- `mope_enum/` has six files of the repository `UnunfoldablePolyhedra` of T. Shiota, a working
+  repository of earlier work on enumerating overlapping partial unfoldings, at commit `be8dbc4`
+  (the files were last changed there in commit `8a73128`), unchanged; their comments are in
+  Japanese. Their author places them under the licence of this repository. SHA-256:
+
+  | File | SHA-256 |
+  |---|---|
+  | `mope_enum/__init__.py` | `97a9e37814a4049f31fd81729c5d6976b9b2d09abcff320583d51920de581722` |
+  | `mope_enum/field.py` | `f662205e0f4b12383b933eb510260fd1358e976b540b7bec1bc3b05b3a43ae18` |
+  | `mope_enum/judge.py` | `1cc22385081dd3e986f60182d8ba37eb7affcd31afd7a0962e4dc04643c7aa5b` |
+  | `mope_enum/polyhedron.py` | `0b4674578f5884d5ba9d6fc0ae460f736bc6575b161043790288aba8f656617f` |
+  | `mope_enum/recheck.py` | `6a9013d8a885f0c86952d5fe77a9368077cd41db79b2ab435465145a30664ae3` |
+  | `mope_enum/unfolding.py` | `94ce7c20f8feb893e9f5e1c0def75d095407c079eedcb5476a39cb8cd36c8cad` |
+
+  `field.py` is there because the other modules load it; its exact arithmetic with square roots
+  is not used by `certify.py`. The other files of that package (the enumeration, its drivers and
+  tests) were left out.
+- `certify.json` and `count.json` were written here on 2026-12-09 by
+  `make vertex70-faces88-whole-certify` and `make vertex70-faces88-whole-count`. The numbers
+  agree with the summaries of the private repository (`output/below101/whole/certify88.json`,
+  `count88.json`), which were made with `spanning_tree_zdd` at commit `5cac995` of
+  CountingNonoverlappingUnfoldings; here it is the commit that `make deps` fetches.
+- Left out: the search that found the list (`cpp/solid_loop`, `tools/below101/whole/paths88.py`,
+  `whole.py` apart from the five functions), its logs, the count of the same list by that search
+  program, the record of every path with its witness point (about 14 MB;
+  `make vertex70-faces88-whole-certify` writes it to `build/faces88-whole/`), and the Japanese
+  notes (`docs/below101.md`, section 13.8, from which `docs/vertex70-faces88-whole.md` was
+  written).
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are
