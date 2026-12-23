@@ -202,3 +202,4 @@ Not run here:
   - Version 0.7.0 (2026-12-08): <https://doi.org/10.5281/zenodo.24974582>
   - Version 0.8.0 (2026-12-08): <https://doi.org/10.5281/zenodo.24974592>
   - Version 1.0.0 (2026-12-09): <https://doi.org/10.5281/zenodo.25008386>
+  - Version 1.1.0 (2026-12-23): <https://doi.org/10.5281/zenodo.25560697>
