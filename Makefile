@@ -247,4 +247,24 @@ vertex70-faces88-whole-count:
 
 vertex70-faces88-whole: vertex70-faces88-convex vertex70-faces88-whole-certify vertex70-faces88-whole-count
 
-.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design vertex100-faces120 vertex100-faces120-search vertex70 vertex70-design vertex70-faces88 vertex70-faces88-search vertex70-faces88-convex vertex70-faces88-whole-certify vertex70-faces88-whole-count vertex70-faces88-whole
+# The 62-vertex solid with 78 faces, checked as a whole in the same way (docs/vertex62-faces78-whole.md).
+# convex.py, numbering.py and mope_enum/ are those of vertex70/faces88/whole/.
+
+# The 78 polygons are exactly the faces of the convex hull of the 62 points (exact rationals; about 1 second).
+vertex62-faces78-convex:
+	$(PYWHOLE) vertex70/faces88/whole/convex.py vertex62/faces78/solid.json.gz
+
+# The two end faces of each of the 34,812 listed paths overlap (interval arithmetic, 4096 bits;
+# about 5 minutes on 28 cores).
+vertex62-faces78-whole-certify:
+	cd vertex62/faces78/whole && $(PYWHOLE) certify.py
+
+# No spanning tree of the graph of the solid avoids all listed paths (spanning_tree_zdd of
+# CountingNonoverlappingUnfoldings; about 10 minutes, one core).
+vertex62-faces78-whole-count:
+	@test -x "$(COUNTING_REPO)/cpp/spanning_tree_zdd/build/spanning_tree_zdd" || $(MAKE) deps
+	cd vertex62/faces78/whole && PYTHONPATH=../../../python $(PYWHOLE) count.py
+
+vertex62-faces78-whole: vertex62-faces78-convex vertex62-faces78-whole-certify vertex62-faces78-whole-count
+
+.PHONY: all deps build data check check-fo small simple unit unit-removal proof proof-selftest vertex141 vertex141-design vertex132 vertex132-design vertex118 vertex118-design vertex101 vertex100 vertex100-design vertex100-faces120 vertex100-faces120-search vertex70 vertex70-design vertex70-faces88 vertex70-faces88-search vertex70-faces88-convex vertex70-faces88-whole-certify vertex70-faces88-whole-count vertex70-faces88-whole vertex62-faces78-convex vertex62-faces78-whole-certify vertex62-faces78-whole-count vertex62-faces78-whole

@@ -54,6 +54,14 @@ This repository includes material from other projects.
      vertex70/solid.json.gz, vertex70/faces88/solid.json.gz
                       the 70-vertex solid and its version with 88 faces
    The clause lists and the certificate under vertex70/ were computed from these data.
+     vertex62/faces78/solid.json.gz
+                      the 62-vertex solid with 78 faces: the frame of the 70-vertex solid with caps
+                      that are changed forms of the two templates (in each group of seven vertices
+                      three are replaced by two; positions and heights of the remaining vertices
+                      changed). It was made in the private working repository of the authors.
+   The list of paths and the summaries under vertex62/faces78/whole/ were computed from that solid.
+   As seen on 2026-12-22, that repository has had an Apache License 2.0 file since its commit
+   e29981b of 2026-12-12; the tables here were copied from the earlier commit named above.
 
    Changes with respect to the original repository: only the tables above were taken. No program,
    proof or document of that repository is included, and none of its programs was run.
@@ -71,9 +79,11 @@ This repository includes material from other projects.
 
    Changes with respect to the original repository: only these six files of its package
    python/mope_enum were taken. No file was edited.
+   The scripts of vertex62/faces78/whole/ use the same copies.
 
 The following software is not included. `make deps` fetches it at a fixed commit and compiles
-against it (and `make vertex70-faces88-whole-count` runs its program spanning_tree_zdd):
+against it (and `make vertex70-faces88-whole-count` and `make vertex62-faces78-whole-count` run its
+program spanning_tree_zdd):
 
 4. CountingNonoverlappingUnfoldings by Takumi Shiota
    https://github.com/ShiotaTakumi/CountingNonoverlappingUnfoldings

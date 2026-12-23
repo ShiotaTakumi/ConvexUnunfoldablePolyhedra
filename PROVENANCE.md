@@ -417,6 +417,57 @@ copied here for publication.
   notes (`docs/below101.md`, section 13.8, from which `docs/vertex70-faces88-whole.md` was
   written).
 
+## The 62-vertex solid with 78 faces and its proof (added in version 1.1.0)
+
+- Taken on 2026-12-23 from the private repository `DurerProblem` at commit `3acf5f4`, into
+  `vertex62/faces78/`. The files as taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/below70/poly62/q78/solid.json.gz` | `2220e47b8a9683296a003a013768ff27b75d83aa934aa8c6edb5c8609618875c` |
+  | `build/below70/settle88/q78/paths_L24.jsonl` (not committed there; written by the search on 2026-12-23) | `64d080e8fc507228b702fa441288d74418e2f5d7eebe260698c459a798daeb93` |
+  | `tools/below101/whole/certify88.py` (unchanged since version 1.0.0) | `150801e7b6062744c4256d39115a36212afeaadcbd5a1b3f77d003c259591fea` |
+  | `tools/below101/whole/count88.py` (unchanged since version 1.0.0) | `35bb152c8ae4f6fac58f431ec0a02aa2372d3d75ebabd25490d87dff5eabd633` |
+  | `tools/below101/below70/settle88.py` (runs the two scripts above on another solid; not taken) | `4f83e05d8e964596d822ed643dbf9bd34acd45d70ced344ca85850da6d219376` |
+
+- `solid.json.gz` has the points, the 120 triangles, the 78 polygons and the 42 flat edges of the
+  file above, unchanged, and a list of names for the 62 points (the frame `c`, `r1`, `r2`, `d`;
+  `0:` and `1:` for the two larger caps, with the name of the vertex of Demaine's template where
+  the vertex comes from one, and `*_W1`, `*_W2` for the vertices that replace a triple; `2:` and
+  `3:` for the two smaller caps, `v3` to `v9`). The note and the list of cap names of the
+  original file were dropped. It is packed with a fixed time stamp, so its SHA-256
+  (`9554a6f828839f8deb58aeef9ac94d66460db81437dfc080a045e3df2bf93af7`) differs from the one above.
+- `whole/paths.jsonl.gz` is `paths_L24.jsonl` packed with a fixed time stamp; the SHA-256 above is
+  that of the unpacked list, which `certify.py` and `count.py` record in their summaries.
+- `whole/certify.py` and `whole/count.py` are the files of `vertex70/faces88/whole/` (version
+  1.0.0) with these changes: the first lines of their descriptions; the names of the solid and of
+  the work folder; `numbering.py` and `mope_enum/` are taken from `vertex70/faces88/whole/`
+  instead of the directory of the script; and in `certify.py` the one line marked `FINER GRID`
+  (the witness point is rounded to a grid 512 bits finer;
+  `docs/vertex62-faces78-whole.md`, section 6.2). `diff` against the files of
+  `vertex70/faces88/whole/` shows exactly this.
+- In the private repository the same checks were run by `settle88.py`, which writes copies of
+  `certify88.py` and `count88.py` with only the file names replaced. There the interval check
+  was made in two passes: `certify88.py` as it is certified 27,739 of the 34,812 paths, and a
+  copy with the finer grid certified the other 7,073. Here all 34,812 paths are tested with the
+  finer grid in one run.
+- `whole/certify.json` and `whole/count.json` were written here on 2026-12-23 by
+  `make vertex62-faces78-whole-certify` and `make vertex62-faces78-whole-count`. The numbers
+  agree with the summaries of the private repository
+  (`output/below101/below70/poly62/q78/certify88.json`, `count88.json`), where the count was
+  made with `spanning_tree_zdd` at commit `5cac995` of CountingNonoverlappingUnfoldings; here it
+  is the commit that `make deps` fetches.
+- `convex.py`, `numbering.py` and `mope_enum/` are not copied again; the ones of
+  `vertex70/faces88/whole/` are used.
+- Left out: the programs that built the caps and the solid and searched for them
+  (`tools/below101/below70/` there), the first-order model used in that search, the search that
+  found the list (`cpp/solid_loop`), the other solids made on the way (with 68 and 64 vertices,
+  and with 120, 94, 92, 86 and 84 faces), a second list of paths for this solid and a second
+  implementation of the check (`tools/below101/independent/` there;
+  `docs/vertex62-faces78-whole.md`, section 7), the record of the exchanges with GPT-6.3-Astra,
+  and the Japanese notes (`docs/below101.md`, sections 17.14 to 17.16, from which
+  `docs/vertex62-faces78-whole.md` was written).
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are

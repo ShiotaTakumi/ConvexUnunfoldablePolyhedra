@@ -1,0 +1,11 @@
+{
+ "solid": "vertex62/faces78/solid.json.gz (62 vertices, 78 faces, 138 edges)",
+ "note": "spanning_tree_zdd of CountingNonoverlappingUnfoldings, unchanged: the spanning trees of the graph of the polyhedron, minus those that cut no edge of a listed path",
+ "vertices": 62,
+ "edges": 138,
+ "spanning_trees": "3773527107942286999686805034624",
+ "spanning_trees_matrix_tree": "3773527107942286999686805034624",
+ "paths": 34812,
+ "remaining": "0",
+ "paths_sha256": "64d080e8fc507228b702fa441288d74418e2f5d7eebe260698c459a798daeb93"
+}
