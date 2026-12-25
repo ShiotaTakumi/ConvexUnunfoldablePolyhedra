@@ -60,6 +60,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25560697
     description: "Version 1.1.0"
+  - type: doi
+    value: 10.5281/zenodo.25617597
+    description: "Version 1.2.0"
 keywords:
   - "Dürer's conjecture"
   - edge unfolding
