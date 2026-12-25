@@ -468,6 +468,53 @@ copied here for publication.
   and the Japanese notes (`docs/below101.md`, sections 17.14 to 17.16, from which
   `docs/vertex62-faces78-whole.md` was written).
 
+## The 60-vertex solid with 66 faces and its proof (added in version 1.2.0)
+
+- Taken on 2026-12-25 from the private repository `DurerProblem` at commit `da2eb98`, into
+  `vertex60/faces66/`. The files as taken (SHA-256, before the changes listed below):
+
+  | File | SHA-256 |
+  |---|---|
+  | `output/below101/below70/poly60/j66/solid.json.gz` | `de8174b640eae942a8a5a97c6b57b6b8929f7df4050b25222c681a34b59d90d0` |
+  | `build/below70/settle88/j66/paths_L20.jsonl` (not committed there; written by the search on 2026-12-24) | `4402feaf8eac9b4db3b6787c7192677682d6309b32e28b891b14c018a865b217` |
+  | `tools/below101/whole/certify88.py` (unchanged since version 1.0.0) | `150801e7b6062744c4256d39115a36212afeaadcbd5a1b3f77d003c259591fea` |
+  | `tools/below101/whole/count88.py` (unchanged since version 1.0.0) | `35bb152c8ae4f6fac58f431ec0a02aa2372d3d75ebabd25490d87dff5eabd633` |
+  | `tools/below101/below70/settle88.py` (runs the two scripts above on another solid; unchanged since version 1.1.0; not taken) | `4f83e05d8e964596d822ed643dbf9bd34acd45d70ced344ca85850da6d219376` |
+
+- `solid.json.gz` has the points, the 116 triangles, the 66 polygons and the 50 flat edges of the
+  file above, unchanged, and a list of names for the 60 points (the frame `c`, `r1`, `r2`, `d`;
+  `0:` and `1:` for the two larger caps, with the names `r`, `l`, `w_H2`, `H_1` to `H_6` and `F1`
+  to `F12` of the working files; `2:` and `3:` for the two smaller caps, `v3` to `v9`). The note
+  and the separate data of the two caps in the original file were dropped. It is packed with a
+  fixed time stamp, so its SHA-256
+  (`41f3a860ea2010b1f8f28b35ed1c4bc83d4162b5e5a19364211464f790f4b4a5`) differs from the one above.
+- `whole/paths.jsonl.gz` is `paths_L20.jsonl` packed with a fixed time stamp; the SHA-256 above is
+  that of the unpacked list, which `certify.py` and `count.py` record in their summaries.
+- `whole/certify.py` and `whole/count.py` are the files of `vertex62/faces78/whole/` (version
+  1.1.0) with the first lines of their descriptions, the names and numbers of the solid and the
+  work folder replaced; the computation is the same, with the line marked `FINER GRID`. `diff`
+  against the files of `vertex62/faces78/whole/` shows exactly this.
+- In the private repository the same checks were run by `settle88.py`, which writes copies of
+  `certify88.py` and `count88.py` with only the file names replaced. There the interval check
+  was made in two passes: `certify88.py` as it is certified 12,349 of the 16,724 paths, and a
+  copy with the finer grid certified the other 4,375. Here all 16,724 paths are tested with the
+  finer grid in one run.
+- `whole/certify.json` and `whole/count.json` were written here on 2026-12-25 by
+  `make vertex60-faces66-whole-certify` and `make vertex60-faces66-whole-count`. The numbers
+  agree with the summaries of the private repository
+  (`output/below101/below70/poly60/j66/certify88.json`, `count88.json`), where the count was
+  made with `spanning_tree_zdd` at commit `5cac995` of CountingNonoverlappingUnfoldings; here it
+  is the commit that `make deps` fetches.
+- `convex.py`, `numbering.py` and `mope_enum/` are not copied again; the ones of
+  `vertex70/faces88/whole/` are used.
+- Left out: the programs that built the caps and the solid and searched for them, the first-order
+  model used in that search, the search that found the list (`cpp/solid_loop`), the other solids
+  with 60 vertices made on the way (with 116, 80, 76, 72 and 70 faces), a second list of paths for
+  this solid and a second implementation of the check (`tools/below101/independent/` there;
+  `docs/vertex60-faces66-whole.md`, section 7), the record of the exchanges with GPT-6.3-Astra,
+  and the Japanese notes (`docs/below101.md`, sections 17.18 and 17.19, from which
+  `docs/vertex60-faces66-whole.md` was written).
+
 ## What was left out
 
 - Notes of one of the authors on Barish's Lean formalization, and an experiment with Lean. They are
